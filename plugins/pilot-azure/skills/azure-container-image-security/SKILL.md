@@ -1,7 +1,7 @@
 ---
 name: azure-container-image-security
-description: Reviews container image security for AKS/ACA workloads — the image-build-time layer above azure-aks-governance's pod-spec runtime checks. Flags no base-image vulnerability scanning in the build pipeline, images running as root with no non-root user configured, a full OS base image used where a distroless/minimal image would shrink the attack surface, and no image-signing/provenance verification before deployment. Outputs findings with pilot-azure container-image-security standard IDs.
-when_to_use: container image scanning, Trivy, Defender for Containers, non-root container, distroless image, USER instruction Dockerfile, image signing, Notary, cosign, image provenance, ACR vulnerability scan
+description: Reviews container image security for AKS/ACA workloads — the image-build-time layer above
+when_to_use: container image scanning, Trivy, Defender for Containers, non-root container, distroless image
 ---
 
 ## Standard IDs

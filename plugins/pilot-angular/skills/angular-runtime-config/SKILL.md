@@ -1,7 +1,7 @@
 ---
 name: angular-runtime-config
-description: Reviews runtime environment configuration for containerized Angular SPAs — the frontend mirror of dotnet-dynamic-configuration. Flags API URLs/flags baked into environment.ts at build time (one Docker image per environment), no runtime config.json + APP_INITIALIZER pattern, config fetched too late for interceptors, secrets in client-visible config, no startup error handling for an unreachable config endpoint, and unclear build-vs-runtime precedence. Outputs pilot-angular runtime-config standard IDs.
-when_to_use: runtime config, config.json, APP_INITIALIZER, provideAppInitializer, environment.ts, build-time config, one image many environments, Docker image per environment, feature flags, container config injection, reverse proxy config, startup config fetch, config precedence
+description: Reviews runtime environment configuration for containerized Angular SPAs — the frontend mirror of
+when_to_use: runtime config, config.json, APP_INITIALIZER, provideAppInitializer, environment.
 applies_to: angular
 ---
 

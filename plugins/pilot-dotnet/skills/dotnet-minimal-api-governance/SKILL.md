@@ -1,7 +1,7 @@
 ---
 name: dotnet-minimal-api-governance
-description: Reviews Minimal APIs vs MVC Controllers usage. Flags no team convention for endpoint style, fat inline lambdas holding business logic, cross-cutting concerns re-implemented per endpoint instead of IEndpointFilter/route groups, missing typed results breaking OpenAPI, no MapGroup strategy, and no migration path between styles. Outputs pilot-dotnet minimal-api-governance standard IDs.
-when_to_use: Minimal API, MapGet, MapPost, MapGroup, IEndpointFilter, TypedResults, Results<T1,T2>, Controller vs Minimal API, endpoint filter, route group, OpenAPI Minimal API, migrating to Minimal APIs, RequireAuthorization endpoint, mixing controllers and minimal apis
+description: Reviews Minimal APIs vs MVC Controllers usage. Flags no team convention for endpoint style
+when_to_use: Minimal API, MapGet, MapPost, MapGroup, IEndpointFilter, TypedResults, Results<T1,T2>
 ---
 
 ## Standard IDs

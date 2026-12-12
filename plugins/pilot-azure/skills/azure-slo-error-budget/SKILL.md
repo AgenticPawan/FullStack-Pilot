@@ -1,7 +1,7 @@
 ---
 name: azure-slo-error-budget
-description: Reviews proactive reliability target-setting — the SLO/error-budget layer above incident-response-runbook's reactive severity SLAs. Flags no defined SLO for a customer-facing service, no error-budget policy gating release velocity when the budget is exhausted, SLIs that don't match what users actually experience, and no dashboard surfacing current budget consumption. Outputs findings with pilot-azure slo-error-budget standard IDs.
-when_to_use: SLO, service level objective, error budget, SLI, service level indicator, error budget policy, release freeze, reliability target, availability target
+description: Reviews proactive reliability target-setting — the SLO/error-budget layer above incident-response-runbook's
+when_to_use: SLO, service level objective, error budget, SLI, service level indicator, error budget policy, release freeze
 ---
 
 ## Standard IDs

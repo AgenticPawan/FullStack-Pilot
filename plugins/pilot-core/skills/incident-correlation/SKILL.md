@@ -1,7 +1,7 @@
 ---
 name: incident-correlation
-description: Takes multiple error artifacts — a .NET exception, a SQL timeout, an Angular HTTP error, an Azure alert body — and correlates them into a single request-chain timeline. Outputs correlation/request ID (if found), layer-by-layer event sequence, which layer introduced the failure vs. which propagated it, and a confidence rating (High/Medium/Low). Loaded exclusively by fsp-incident-responder.
-when_to_use: correlate errors, request chain, where did this fail, trace this incident, multiple error artifacts, exception plus timeout, cross-layer failure, incident timeline, root cause chain, which layer failed, what happened, error correlation
+description: Takes multiple error artifacts — a .NET exception, a SQL timeout, an Angular HTTP error
+when_to_use: correlate errors, request chain, where did this fail, trace this incident, multiple error artifacts
 ---
 
 ## Purpose

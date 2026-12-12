@@ -1,7 +1,7 @@
 ---
 name: sql-data-retention-purge
-description: "Designs and audits SQL Server data retention and purge policies: temporal table SYSTEM_VERSIONING with retention period, soft-delete with retention date columns, scheduled or partition-switch-based purge jobs, compliance archiving (GDPR right-to-erasure, right-to-be-forgotten), and PII column scrubbing before archive. Ensures purge jobs respect multitenancy isolation."
-when_to_use: data retention, purge, gdpr erasure, soft delete purge, temporal table cleanup, partition switch delete, pii scrubbing, right to erasure, archive, data lifecycle, retention policy, cleanup job, scheduled delete
+description: "Designs and audits SQL Server data retention and purge policies: temporal table SYSTEM_VERSIONING with
+when_to_use: data retention, purge, gdpr erasure, soft delete purge, temporal table cleanup, partition switch delete
 ---
 
 ## Standard IDs

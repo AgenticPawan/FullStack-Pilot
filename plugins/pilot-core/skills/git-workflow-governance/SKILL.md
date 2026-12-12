@@ -1,7 +1,7 @@
 ---
 name: git-workflow-governance
-description: Reviews branching strategy, PR size/review policy, and merge hygiene — distinct from always-conventional-commits, which governs message format only. Flags no documented branching strategy, no PR size guidance, no branch protection on the default branch, long-lived branches with no rebase cadence, and no squash/merge/rebase policy. Outputs pilot-core git-workflow-governance standard IDs.
-when_to_use: branching strategy, trunk-based development, GitFlow, GitHub Flow, PR size, pull request size limit, branch protection, required reviewers, direct push to main, long-lived branch, feature branch drift, merge conflict, squash merge, rebase merge, merge commit policy, git bisect, git blame
+description: Reviews branching strategy, PR size/review policy
+when_to_use: branching strategy, trunk-based development, GitFlow, GitHub Flow, PR size, pull request size limit
 ---
 
 ## Standard IDs

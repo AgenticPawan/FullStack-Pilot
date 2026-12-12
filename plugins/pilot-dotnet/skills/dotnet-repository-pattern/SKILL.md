@@ -1,7 +1,7 @@
 ---
 name: dotnet-repository-pattern
-description: Reviews when and how the repository pattern should sit over EF Core — flags interfaces that leak IQueryable<T> to callers, generic IRepository<T> wrappers with no added value over DbContext.Set<T>(), missing Unit of Work coordination across multiple repositories, absent Specification pattern for reusable complex queries, and repository method names that leak SQL-specific concepts. Outputs findings with pilot-dotnet repository-pattern standard IDs.
-when_to_use: repository pattern, IRepository, IQueryable leak, Unit of Work, IUnitOfWork, Specification pattern, DbContext.Set, generic repository, domain method naming, EF Core abstraction
+description: Reviews when and how the repository pattern should sit over EF Core — flags interfaces that leak
+when_to_use: repository pattern, IRepository, IQueryable leak, Unit of Work, IUnitOfWork, Specification pattern, DbContext.
 ---
 
 ## Standard IDs

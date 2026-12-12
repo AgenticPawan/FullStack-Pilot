@@ -1,7 +1,7 @@
 ---
 name: sql-backup-recovery
-description: Reviews backup integrity and restore-drill discipline — distinct from azure-dr-multiregion's cross-region infra replication and sql-index-maintenance's ongoing index health. Flags no scheduled restore-drill verifying a backup is actually restorable, no backup-integrity check (CHECKSUM/RESTORE VERIFYONLY), no documented point-in-time-restore test cadence, and backup retention that doesn't match the RPO documented elsewhere. Outputs findings with pilot-sql backup-recovery standard IDs.
-when_to_use: backup verification, restore drill, RESTORE VERIFYONLY, point-in-time restore, backup integrity, backup retention, disaster recovery test, RPO validation, database recovery testing
+description: Reviews backup integrity and restore-drill discipline — distinct from azure-dr-multiregion's cross-region
+when_to_use: backup verification, restore drill, RESTORE VERIFYONLY, point-in-time restore, backup integrity
 ---
 
 ## Standard IDs

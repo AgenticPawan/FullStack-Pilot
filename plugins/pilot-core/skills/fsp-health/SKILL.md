@@ -1,7 +1,7 @@
 ---
 name: fsp-health
-description: "Generate a graded A–F health report across Build, Tests, Security, Dependencies, Architecture, and Observability for the full stack."
-when_to_use: /fsp-health, health report, project health, health check, grade my project, stack health, technical debt overview, overall status, what needs fixing, project score, is the project healthy
+description: "Generate a graded A–F health report across Build, Tests, Security, Dependencies, Architecture
+when_to_use: /fsp-health, health report, project health, health check, grade my project, stack health
 ---
 
 Load the `stack-health` skill and produce a health report card for the current project.

@@ -1,7 +1,7 @@
 ---
 name: spec-validation
-description: Takes a .claude/pilot/specs/*.md spec and a diff or PR description, then validates the implementation against the original spec. Outputs a checklist marking each AC-n as Implemented, Partial, Missing, or Scope Creep, with evidence citations from the diff. Loaded by fsp-tpo-intake when invoked with a PR or diff argument. Outputs SV-* standard IDs.
-when_to_use: validate spec, does this PR match the spec, spec compliance, scope creep check, acceptance criteria coverage, AC implemented, PR vs spec, spec drift, requirements coverage, check against spec, what did they actually build
+description: Takes a .claude/pilot/specs/*.md spec and a diff or PR description
+when_to_use: validate spec, does this PR match the spec, spec compliance, scope creep check, acceptance criteria coverage
 ---
 
 ## Purpose

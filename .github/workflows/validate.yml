@@ -38,10 +38,17 @@ jobs:
         # Required for `claude plugin validate --strict` below.
         # Pin this once a stable release tag is published; for now uses latest npm release.
 
+      - name: Token budget (default-on plugins)
+        run: node scripts/count-tokens.mjs --budget-check --default-only
+        # Fails if the combined description+when_to_use text across all skills in
+        # default-enabled plugins exceeds 32,000 chars (≈ 8,000 tokens).
+        # Skills in opt-in plugins (pilot-advanced, pilot-rag) are excluded from this count
+        # because they are not loaded at session start unless the user opts in.
+
       - name: Plugin validate (strict)
         run: |
           set -e
-          for plugin in plugins/pilot-core plugins/pilot-angular plugins/pilot-dotnet plugins/pilot-sql plugins/pilot-azure plugins/pilot-rag; do
+          for plugin in plugins/pilot-core plugins/pilot-angular plugins/pilot-dotnet plugins/pilot-sql plugins/pilot-azure plugins/pilot-rag plugins/pilot-advanced; do
             echo "Validating $plugin ..."
             claude plugin validate "./$plugin" --strict
           done

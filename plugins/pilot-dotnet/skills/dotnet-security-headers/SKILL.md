@@ -1,7 +1,7 @@
 ---
 name: dotnet-security-headers
-description: Hardens ASP.NET Core HTTP response security headers and request-binding safety. Flags missing HSTS/Strict-Transport-Security, missing X-Content-Type-Options, missing clickjacking protection (X-Frame-Options/frame-ancestors), anti-forgery/CSRF tokens absent on cookie-authenticated state-changing endpoints, permissive polymorphic JSON deserialization of untrusted input, and request models bound directly to EF entities (mass-assignment/over-posting).
-when_to_use: security headers, HSTS, Strict-Transport-Security, X-Content-Type-Options, nosniff, X-Frame-Options, frame-ancestors, clickjacking, anti-forgery, antiforgery, CSRF token, XSRF-TOKEN, JSON deserialization, TypeNameHandling, polymorphic deserialization, mass assignment, over-posting, bind to entity, insecure deserialization
+description: Hardens ASP.NET Core HTTP response security headers and request-binding safety.
+when_to_use: security headers, HSTS, Strict-Transport-Security, X-Content-Type-Options, nosniff, X-Frame-Options
 ---
 
 ## Standard IDs

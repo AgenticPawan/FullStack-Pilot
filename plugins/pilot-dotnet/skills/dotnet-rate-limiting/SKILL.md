@@ -1,7 +1,7 @@
 ---
 name: dotnet-rate-limiting
-description: Reviews ASP.NET Core rate-limiting coverage. Flags login/auth endpoints with no rate limiting (brute-force/credential-stuffing exposure), the background-jobs admin controller lacking a rate limit on its trigger endpoint, no application-layer AddRateLimiter baseline for public APIs, and rate-limit rejections that omit a Retry-After header. Outputs findings with pilot-dotnet rate-limiting standard IDs.
-when_to_use: rate limiting, AddRateLimiter, brute force, credential stuffing, login throttling, Retry-After header, fixed window limiter, sliding window limiter, token bucket limiter, concurrency limiter, 429 too many requests
+description: Reviews ASP.NET Core rate-limiting coverage. Flags login/auth endpoints with no rate limiting
+when_to_use: rate limiting, AddRateLimiter, brute force, credential stuffing, login throttling, Retry-After header
 ---
 
 ## Standard IDs

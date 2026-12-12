@@ -1,7 +1,7 @@
 ---
 name: dotnet-error-handling
-description: Reviews ASP.NET Core error-handling architecture. Flags missing centralized exception-handling middleware (IExceptionHandler), error responses that don't follow the RFC 7807 ProblemDetails shape, exception detail (stack traces, messages) leaked to clients in production, and business/domain-rule failures thrown as generic exceptions instead of typed domain exceptions mapped to specific ProblemDetails types. Outputs findings with pilot-dotnet error-handling standard IDs.
-when_to_use: exception handling, IExceptionHandler, ProblemDetails, RFC 7807, global exception middleware, UseExceptionHandler, error response shape, stack trace leak, domain exception, business rule exception, error contract
+description: Reviews ASP.NET Core error-handling architecture. Flags missing centralized exception-handling middleware
+when_to_use: exception handling, IExceptionHandler, ProblemDetails, RFC 7807, global exception middleware
 ---
 
 ## Standard IDs

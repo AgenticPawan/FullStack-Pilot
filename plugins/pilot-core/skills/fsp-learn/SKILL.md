@@ -1,7 +1,7 @@
 ---
 name: fsp-learn
-description: Distil durable, project-specific knowledge from the current session into reviewable knowledge files. Never commits.
-when_to_use: /fsp-learn, learn conventions, distil knowledge, save lessons, learn from session, update conventions, knowledge distillation, capture patterns, session lessons, what did we learn, conventions update
+description: Distil durable, project-specific knowledge from the current session into reviewable knowledge files.
+when_to_use: /fsp-learn, learn conventions, distil knowledge, save lessons, learn from session, update conventions
 ---
 
 # /fsp-learn — Session Knowledge Distillation

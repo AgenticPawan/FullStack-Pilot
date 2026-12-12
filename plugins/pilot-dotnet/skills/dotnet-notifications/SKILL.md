@@ -1,7 +1,7 @@
 ---
 name: dotnet-notifications
-description: Reviews SMS/push notification delivery, distinct from dotnet-email-service's email scope. Flags provider SDKs called directly instead of behind INotificationSender, synchronous sends blocking the request path, no retry/backoff, per-channel opt-out with no shared preference store, no delivery-status tracking, and PII in visible push payloads. Outputs pilot-dotnet notifications standard IDs.
-when_to_use: SMS notification, push notification, Twilio, Firebase Cloud Messaging, APNs, notification preference, opt out, delivery status, notification queue, INotificationSender, notification retry, transactional SMS, push payload PII
+description: Reviews SMS/push notification delivery, distinct from dotnet-email-service's email scope.
+when_to_use: SMS notification, push notification, Twilio, Firebase Cloud Messaging, APNs, notification preference, opt out
 ---
 
 ## Standard IDs

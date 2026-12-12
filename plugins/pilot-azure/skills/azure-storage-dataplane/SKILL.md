@@ -1,7 +1,7 @@
 ---
 name: azure-storage-dataplane
-description: Reviews Azure Storage data-plane governance — the client-access side complementing dotnet-document-io's uploads and the secret-guard hook's public-access block. Flags client access via account-key/shared-key SAS instead of Entra user-delegation SAS or managed identity, SAS tokens minted with long or no expiry, storage reachable over the public network with no private endpoint, no lifecycle-management policy, and blob soft-delete plus versioning left disabled. Outputs pilot-azure standard IDs (STG-*).
-when_to_use: Azure Blob Storage, storage data plane, user delegation SAS, account key SAS, shared key access, SAS expiry, blob private endpoint, lifecycle management policy, blob soft delete, blob versioning, storage tiering, immutability policy, DefaultAzureCredential blob, storage RBAC
+description: Reviews Azure Storage data-plane governance — the client-access side complementing dotnet-document-io's
+when_to_use: Azure Blob Storage, storage data plane, user delegation SAS, account key SAS, shared key access, SAS expiry
 ---
 
 ## Purpose

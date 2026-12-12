@@ -1,7 +1,7 @@
 ---
 name: rag-security
-description: Security hardening for the pilot-rag scaffold — governs the live /ask endpoint and Qdrant store other rag skills build. Covers prompt injection via indexed content, /ask authZ + abuse (auth, rate limiting, topK/question caps), PII/secret handling in Qdrant (redaction before embedding, deletion path, no anonymous DB access), and answer/error leakage. Applies across /fsp-rag-init phases 3-5; run as a review at the end.
-when_to_use: rag security, prompt injection indexed content, /ask endpoint auth, rate limiting RAG, topK cap question length cap, Qdrant public access, secret redaction before embedding, PII in vector store, embedding leakage, delete points re-ingest, not-found guard, error leakage stack trace, log question context secrets, RAG hardening review, exfiltrate corpus enumeration
+description: Security hardening for the pilot-rag scaffold — governs the live /ask endpoint and Qdrant store other rag
+when_to_use: rag security, prompt injection indexed content, /ask endpoint auth, rate limiting RAG
 ---
 
 ## Purpose

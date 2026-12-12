@@ -1,7 +1,7 @@
 ---
 name: dotnet-data-protection
-description: Reviews ASP.NET Core / EF Core data protection for PII. Flags PII columns stored in plaintext with no column-level encryption where the data is highly sensitive, soft-delete that never scrubs PII on a GDPR-style erasure request, PII logged in plaintext via structured logging, and entities/columns with no documented data-classification tagging. Ties to dotnet-audit-fields and dotnet-authorization's earlier PII hardening. Outputs findings with pilot-dotnet data-protection standard IDs.
-when_to_use: PII, data protection, column encryption, EF Core value converter, Always Encrypted, GDPR, right to erasure, data classification, PII logging, sensitive data masking, encrypt at rest
+description: Reviews ASP.NET Core / EF Core data protection for PII. Flags PII columns stored in plaintext with no
+when_to_use: PII, data protection, column encryption, EF Core value converter, Always Encrypted, GDPR, right to erasure
 ---
 
 ## Standard IDs

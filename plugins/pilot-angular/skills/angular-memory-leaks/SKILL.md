@@ -1,7 +1,7 @@
 ---
 name: angular-memory-leaks
-description: Detects and prevents Angular memory leaks. Covers subscription leaks, takeUntilDestroyed() (v16+), async pipe preference, DestroyRef, detached change-detector trees, DOM event listeners left attached, and NgZone.runOutsideAngular misuse. Includes a leak-hunt checklist.
-when_to_use: memory leak, subscription cleanup, unsubscribe, takeUntil, destroyRef, component not destroyed, event listener cleanup, change detector detached, ngzone leak, subscription management, async pipe, leak hunt
+description: Detects and prevents Angular memory leaks. Covers subscription leaks, takeUntilDestroyed() (v16+)
+when_to_use: memory leak, subscription cleanup, unsubscribe, takeUntil, destroyRef, component not destroyed
 applies_to: angular>=16
 ---
 

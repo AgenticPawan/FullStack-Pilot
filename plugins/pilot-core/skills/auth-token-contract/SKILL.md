@@ -1,7 +1,7 @@
 ---
 name: auth-token-contract
-description: Reviews the cross-cutting auth contract tying angular-authentication (SPA OIDC/PKCE) to dotnet-authentication (token validation) plus the permissions-only rule shared by angular-security and dotnet-authorization. Flags audience/issuer/scope mismatch between SPA and API, claim-name drift between issuance and permission checks, token lifetime/renew misalignment, and client-only gating with no server enforcement. Outputs pilot-core auth-token-contract standard IDs.
-when_to_use: auth contract, OIDC flow end to end, token audience mismatch, issuer validation, scope mismatch, claim name drift, permission claim, access token lifetime, silent renew alignment, 401 contract, bearer token audience, client-only gating, SPA to API auth seam, permissions-only across layers, Entra ID audience scope
+description: Reviews the cross-cutting auth contract tying angular-authentication (SPA OIDC/PKCE) to dotnet-authentication
+when_to_use: auth contract, OIDC flow end to end, token audience mismatch, issuer validation, scope mismatch
 ---
 
 ## Standard IDs

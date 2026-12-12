@@ -1,7 +1,7 @@
 ---
 name: angular-routing-architecture
-description: Reviews Angular Router architecture beyond permission guards (owned by angular-security) — resolvers, typed route data, nested composition. Flags detail data fetched in ngOnInit instead of a Resolver, magic-string route data, deep routes with no lazy boundary, missing wildcard/redirect strategy, guards duplicated across siblings instead of applied at a parent, and components ignoring paramMap changes. Outputs pilot-angular routing-architecture standard IDs.
-when_to_use: Resolver, route resolver, route data, breadcrumb, route title, lazy loading route, loadChildren, loadComponent, wildcard route, 404 route, 403 route, canActivateChild, paramMap, snapshot params, sibling route navigation, nested routes, route architecture
+description: Reviews Angular Router architecture beyond permission guards (owned by angular-security) — resolvers
+when_to_use: Resolver, route resolver, route data, breadcrumb, route title, lazy loading route, loadChildren
 applies_to: angular
 ---
 

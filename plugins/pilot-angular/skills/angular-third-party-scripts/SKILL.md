@@ -1,7 +1,7 @@
 ---
 name: angular-third-party-scripts
-description: Reviews third-party script governance — CDN-loaded scripts, analytics/chat-widget tags — that angular-security's CSP work doesn't fully close on its own. Flags a CDN-loaded script with no Subresource Integrity (SRI) hash, a third-party tag added with no documented allow-list/review process, a third-party script granted broader CSP allowances than it needs, and no monitoring for a third-party script's behavior changing after initial approval. Outputs findings with pilot-angular third-party-scripts standard IDs.
-when_to_use: Subresource Integrity, SRI hash, CDN script, third-party script, analytics tag, chat widget, tag manager, third-party script review, CSP script-src, script supply chain
+description: Reviews third-party script governance — CDN-loaded scripts
+when_to_use: Subresource Integrity, SRI hash, CDN script, third-party script, analytics tag, chat widget, tag manager
 applies_to: angular>=17
 ---
 

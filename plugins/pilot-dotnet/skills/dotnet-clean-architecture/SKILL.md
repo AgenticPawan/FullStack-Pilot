@@ -1,7 +1,7 @@
 ---
 name: dotnet-clean-architecture
-description: Audits layering in a Domain/Application/Infrastructure/Api Clean Architecture solution. Flags Domain projects referencing infrastructure packages, business logic living in controllers instead of Application handlers, Domain entities leaking through API responses, Application code depending on concrete Infrastructure types, and missing dependency-inversion registration at the composition root. Outputs findings with pilot-dotnet clean-architecture standard IDs.
-when_to_use: clean architecture, layering violation, dependency direction, domain layer, application layer, infrastructure layer, fat controller, business logic in controller, DTO mapping, entity leaking, dependency inversion, composition root, Program.cs registration, onion architecture
+description: Audits layering in a Domain/Application/Infrastructure/Api Clean Architecture solution.
+when_to_use: clean architecture, layering violation, dependency direction, domain layer, application layer
 ---
 
 ## Standard IDs

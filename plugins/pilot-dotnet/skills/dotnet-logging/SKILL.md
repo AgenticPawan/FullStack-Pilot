@@ -1,7 +1,7 @@
 ---
 name: dotnet-logging
-description: Reviews ASP.NET Core logging architecture as distinct from dotnet-observability's tracing/health-check focus. Flags no centralized logging abstraction/sink configuration (Console-only in production), no environment-gated log-level policy, log enrichers missing correlation ID/environment/version context, PII/secrets logged in message arguments, and high-volume endpoints with no sampling strategy driving up ingestion cost. Outputs findings with pilot-dotnet logging standard IDs.
-when_to_use: Serilog, ILogger, structured logging, log level, LogInformation, LogWarning, enricher, log sink, Seq, ELK, Application Insights logs, log sampling, PII in logs, log redaction, logging policy
+description: Reviews ASP.NET Core logging architecture as distinct from dotnet-observability's tracing/health-check focus.
+when_to_use: Serilog, ILogger, structured logging, log level, LogInformation, LogWarning, enricher, log sink, Seq, ELK
 ---
 
 ## Standard IDs

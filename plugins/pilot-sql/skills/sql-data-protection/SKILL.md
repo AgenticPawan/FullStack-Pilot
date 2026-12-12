@@ -1,7 +1,7 @@
 ---
 name: sql-data-protection
-description: Reviews SQL Server-side protection for PII columns — the database counterpart to dotnet-data-protection's application-layer checks. Flags highly sensitive columns with no Always Encrypted configuration, no Dynamic Data Masking on columns visible to lower-privilege roles, Transparent Data Encryption not verified as enabled, and backups/restores that don't preserve the same encryption and masking guarantees as production. Outputs findings with pilot-sql data-protection standard IDs.
-when_to_use: Always Encrypted, Dynamic Data Masking, TDE, Transparent Data Encryption, column encryption SQL Server, masked column, backup encryption, PII column SQL, data at rest encryption
+description: Reviews SQL Server-side protection for PII columns — the database counterpart to dotnet-data-protection's
+when_to_use: Always Encrypted, Dynamic Data Masking, TDE, Transparent Data Encryption, column encryption SQL Server
 ---
 
 ## Standard IDs

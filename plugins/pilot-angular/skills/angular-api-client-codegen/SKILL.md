@@ -1,7 +1,7 @@
 ---
 name: angular-api-client-codegen
-description: Reviews how an Angular app consumes its .NET backend's API contract. Flags hand-typed TypeScript interfaces re-declared per feature instead of generating a typed client from the backend's OpenAPI/Swagger spec (NSwag/openapi-typescript), a generated client checked in but never regenerated against the current API version, hand-written HttpClient calls duplicating what the generated client already provides, and no CI step failing the build when the frontend model drifts from the backend contract. Outputs findings with pilot-angular api-client-codegen standard IDs.
-when_to_use: NSwag, OpenAPI client, openapi-typescript, swagger codegen, generated API client, hand-typed interface drift, DTO drift frontend backend, nswag.json, OpenAPI spec generation, typed HTTP client generation
+description: Reviews how an Angular app consumes its .NET backend's API contract.
+when_to_use: NSwag, OpenAPI client, openapi-typescript, swagger codegen, generated API client, hand-typed interface drift
 ---
 
 ## Standard IDs

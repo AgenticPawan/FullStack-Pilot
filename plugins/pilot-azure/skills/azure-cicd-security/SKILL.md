@@ -1,7 +1,7 @@
 ---
 name: azure-cicd-security
-description: Reviews GitHub Actions deployment workflow security beyond azure-bicep-patterns' what-if check. Flags long-lived service-principal secrets used instead of OIDC federated credentials, missing environment protection rules/approval gates on production deploys, deployment identities granted broader roles than the resources they touch, and secrets referenced directly in workflow YAML instead of GitHub encrypted secrets or Key Vault. Outputs findings with pilot-azure cicd-security standard IDs.
-when_to_use: GitHub Actions Azure login, OIDC federated credential, azure/login action, service principal secret, environment protection rules, deployment approval gate, least-privilege deployment identity, workflow secrets, GITHUB_TOKEN permissions
+description: Reviews GitHub Actions deployment workflow security beyond azure-bicep-patterns' what-if check.
+when_to_use: GitHub Actions Azure login, OIDC federated credential, azure/login action, service principal secret
 ---
 
 ## Standard IDs

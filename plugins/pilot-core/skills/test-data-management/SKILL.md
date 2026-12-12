@@ -1,7 +1,7 @@
 ---
 name: test-data-management
-description: Reviews how lower environments get realistic test data safely — closing the gap left if a raw prod backup lands in a less-protected environment. Flags no anonymization/masking in prod-to-lower refreshes, no synthetic-seeding alternative, lower environments with weaker access control than the production data they hold, and no policy for what's safe to copy. Outputs pilot-core test-data-management standard IDs.
-when_to_use: test data, data anonymization, data masking, synthetic data seeding, prod data copy, database refresh, staging data refresh, PII in lower environments, test fixtures, data subsetting
+description: Reviews how lower environments get realistic test data safely — closing the gap left if a raw prod backup
+when_to_use: test data, data anonymization, data masking, synthetic data seeding, prod data copy, database refresh
 ---
 
 ## Standard IDs

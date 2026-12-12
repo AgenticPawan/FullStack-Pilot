@@ -1,7 +1,7 @@
 ---
 name: azure-cost-finops
-description: Goes beyond the WAF-COST pillar checklist into concrete FinOps tooling — budgets with alert thresholds, autoscale right-sizing playbooks, and cost-anomaly detection. Flags no Azure Budget resource with action-group alerting, autoscale rules with no documented right-sizing review cadence, no cost-anomaly alerts configured, and orphaned/unused resources with no automated cleanup policy. Outputs findings with pilot-azure cost-finops standard IDs.
-when_to_use: Azure Budget, cost alert, autoscale right-sizing, cost anomaly detection, FinOps, orphaned resources, unused resource cleanup, budget threshold, cost management, reserved instances, savings plan
+description: Goes beyond the WAF-COST pillar checklist into concrete FinOps tooling — budgets with alert thresholds
+when_to_use: Azure Budget, cost alert, autoscale right-sizing, cost anomaly detection, FinOps, orphaned resources
 ---
 
 ## Standard IDs

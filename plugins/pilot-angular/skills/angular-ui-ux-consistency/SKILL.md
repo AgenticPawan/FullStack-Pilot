@@ -1,7 +1,7 @@
 ---
 name: angular-ui-ux-consistency
-description: Reviews visual/UI-UX implementation consistency in Angular apps — spacing/typography scale discipline, mobile-first responsive layout, visual hierarchy between primary/secondary actions, cross-feature component consistency, and a design-to-code fidelity check. Distinct from angular-a11y (ARIA/keyboard), angular-theming (color tokens only), and angular-shared-ui-kit (dialog/toast architecture only).
-when_to_use: UI/UX review, visual design, spacing scale, design tokens, typography scale, font scale, responsive design, mobile-first, breakpoints, visual hierarchy, button hierarchy, primary secondary action, component visual consistency, design system, Figma, design-to-code, pixel-perfect, layout review, inconsistent spacing, inconsistent styling
+description: Reviews visual/UI-UX implementation consistency in Angular apps — spacing/typography scale discipline
+when_to_use: UI/UX review, visual design, spacing scale, design tokens, typography scale, font scale, responsive design
 ---
 
 ## Standard IDs

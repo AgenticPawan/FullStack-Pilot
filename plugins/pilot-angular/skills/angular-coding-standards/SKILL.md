@@ -1,7 +1,7 @@
 ---
 name: angular-coding-standards
-description: General Angular coding-standards enforcement — naming conventions, standalone-first architecture (v17+), service extraction for business logic, strict TypeScript compiler options, barrel-file risk, and signal-based input()/output() adoption (v17.1+). Version-gated checks read .claude/pilot/stack-profile.json (angular.majorVersion) when present; otherwise ask or infer from angular.json/package.json.
-when_to_use: coding standards, naming convention, file naming, kebab-case, NgModule, standalone component, feature module, service extraction, business logic in component, strict mode, strictTemplates, tsconfig, barrel file, index.ts re-export, circular import, input decorator, output decorator, signal input
+description: General Angular coding-standards enforcement — naming conventions, standalone-first architecture (v17+)
+when_to_use: coding standards, naming convention, file naming, kebab-case, NgModule, standalone component, feature module
 applies_to: angular>=15
 ---
 

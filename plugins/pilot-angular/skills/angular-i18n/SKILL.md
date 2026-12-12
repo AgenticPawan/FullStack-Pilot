@@ -1,7 +1,7 @@
 ---
 name: angular-i18n
-description: Reviews Angular internationalization architecture — the frontend counterpart to dotnet-localization's XML-default-plus-DB-override model. Flags hardcoded UI strings with no i18n library wired, translation keys that don't share a common key space with the .NET DB-override table, locale-unaware date/number/currency formatting, missing RTL layout support, and locale switches that require a full page reload. Outputs findings with pilot-angular i18n standard IDs.
-when_to_use: i18n, internationalization, localization Angular, angular localize, translation key, locale switching, RTL, right to left, DatePipe locale, CurrencyPipe locale, transloco, ngx-translate, dir attribute
+description: Reviews Angular internationalization architecture — the frontend counterpart to dotnet-localization's
+when_to_use: i18n, internationalization, localization Angular, angular localize, translation key, locale switching, RTL
 applies_to: angular>=17
 ---
 

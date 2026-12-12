@@ -1,7 +1,7 @@
 ---
 name: dotnet-outbox-pattern
-description: Reviews distributed-messaging conventions once a Clean Architecture solution starts publishing domain events to Service Bus/Event Grid. Flags a message published directly inside the same transaction as the business write with no transactional outbox, message consumers that aren't idempotent despite at-least-once delivery, no dead-letter handling for poison messages, and outbox rows never cleaned up after successful publish. Outputs findings with pilot-dotnet outbox-pattern standard IDs.
-when_to_use: outbox pattern, transactional outbox, domain event publishing, Service Bus, Event Grid, idempotent consumer, dead letter queue, message deduplication, at-least-once delivery, distributed transaction, eventual consistency
+description: Reviews distributed-messaging conventions once a Clean Architecture solution starts publishing domain events
+when_to_use: outbox pattern, transactional outbox, domain event publishing, Service Bus, Event Grid, idempotent consumer
 ---
 
 ## Standard IDs

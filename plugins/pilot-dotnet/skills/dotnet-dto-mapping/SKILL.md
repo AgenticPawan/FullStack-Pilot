@@ -1,7 +1,7 @@
 ---
 name: dotnet-dto-mapping
-description: Reviews the boundary between EF Core entities and API contracts. Flags EF entities returned/bound directly through controllers or GraphQL instead of dedicated DTOs, hand-rolled field-by-field mapping duplicated across handlers instead of one AutoMapper/Mapster profile, mapping profiles with no unit test asserting every DTO member is covered, and DTOs that eagerly include navigation-property graphs the caller never asked for. Outputs findings with pilot-dotnet dto-mapping standard IDs.
-when_to_use: AutoMapper, Mapster, mapping profile, DTO vs entity, entity leaking through API, IMapper, ProjectTo, Adapt, over-fetching, navigation property serialization, CreateMap, entity to DTO, response contract
+description: Reviews the boundary between EF Core entities and API contracts.
+when_to_use: AutoMapper, Mapster, mapping profile, DTO vs entity, entity leaking through API, IMapper, ProjectTo, Adapt
 ---
 
 ## Standard IDs

@@ -1,7 +1,7 @@
 ---
 name: dotnet-shared-libraries
-description: Reviews internal shared/common class libraries (e.g. Company.Shared) for structure and string-extension conventions — flags ad-hoc string extensions scattered outside a central StringExtensions class, missing null-guards on extension "this" parameters, god-utility libraries mixing unrelated concerns, informal versioning via copy-paste or cross-solution ProjectReference instead of a versioned NuGet package, and duplicated utility logic reimplemented per-project. Outputs findings with pilot-dotnet shared-libraries standard IDs.
-when_to_use: shared library, common library, StringExtensions, extension method, null guard, god utility, NuGet package, semantic versioning, ProjectReference, slug generation, truncate ellipsis, mask email, mask phone
+description: Reviews internal shared/common class libraries (e.g. Company.
+when_to_use: shared library, common library, StringExtensions, extension method, null guard, god utility, NuGet package
 ---
 
 ## Standard IDs

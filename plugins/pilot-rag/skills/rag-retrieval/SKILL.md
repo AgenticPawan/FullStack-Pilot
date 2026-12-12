@@ -1,7 +1,7 @@
 ---
 name: rag-retrieval
-description: Phase 4 of the pilot-rag scaffold. Builds the RagPilot.Api /ask SSE endpoint and RagPilot.Core retrieval loop — embed question, Qdrant topK search with heuristic sourceType filtering, a 0.35 cosine score floor with a fixed not-found answer (model forbidden off-corpus), a 6000-token prompt budget, streamed tokens, a trailing sources event, plus /health and /index/stats. Use for /fsp-rag-init Phase 4.
-when_to_use: rag retrieval, /ask endpoint, SSE stream, embed question, Qdrant search topK, sourceType filter heuristics, score floor 0.35 cosine, not found in indexed sources, system prompt forbid own knowledge, context budget 6000 tokens truncate lowest scored, GetStreamingResponseAsync, sources event filePath symbol score, /health /index/stats, CORS Angular dev origin, phase 4 rag
+description: Phase 4 of the pilot-rag scaffold. Builds the RagPilot.Api /ask SSE endpoint and RagPilot.
+when_to_use: rag retrieval, /ask endpoint, SSE stream, embed question, Qdrant search topK, sourceType filter heuristics
 ---
 
 ## Purpose
