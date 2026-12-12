@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-12T09:59:05.881Z",
+  "generated_at": "2026-12-13T00:00:00.000Z",
   "totals": {
-    "skills": 175,
+    "skills": 186,
     "agents": 28,
     "hooks": 18
   },
@@ -17,7 +17,7 @@
       "hooks": 0
     },
     "pilot-azure": {
-      "skills": 13,
+      "skills": 18,
       "agents": 3,
       "hooks": 0
     },
@@ -37,7 +37,7 @@
       "hooks": 1
     },
     "pilot-sql": {
-      "skills": 9,
+      "skills": 15,
       "agents": 4,
       "hooks": 1
     }
