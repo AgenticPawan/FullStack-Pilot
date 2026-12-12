@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/AgenticPawan/FullStack-Pilot/schemas/findings.v1.json",
+  "title": "FullStack Pilot Findings",
+  "description": "Schema for .claude/pilot/audit/findings.json — the structured output of /fsp-audit and reviewer agents.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["id", "severity", "title"],
+    "additionalProperties": true,
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique finding identifier, e.g. F-001 or F-sql-injection",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_\\-]{0,63}$"
+      },
+      "severity": {
+        "type": "string",
+        "description": "P0 = critical/security; P1 = high; P2 = medium; P3 = low/style",
+        "enum": ["P0", "P1", "P2", "P3"]
+      },
+      "title": {
+        "type": "string",
+        "description": "Short one-line description of the finding",
+        "minLength": 5,
+        "maxLength": 200
+      },
+      "description": {
+        "type": "string",
+        "description": "Full finding detail — what was found, why it matters, recommended fix",
+        "maxLength": 4096
+      },
+      "file": {
+        "type": "string",
+        "description": "Repo-relative path of the file the finding is in (optional)",
+        "maxLength": 512
+      },
+      "line": {
+        "type": "integer",
+        "description": "1-indexed line number the finding anchors to (optional)",
+        "minimum": 1
+      },
+      "ruleId": {
+        "type": "string",
+        "description": "Standard rule ID, e.g. CWE-89, MT-003, ATS-002, AZURE_FLOATING_IMAGE_TAG",
+        "maxLength": 128
+      },
+      "agent": {
+        "type": "string",
+        "description": "Agent or reviewer that produced the finding, e.g. dotnet-reviewer",
+        "maxLength": 64
+      },
+      "remediationPlan": {
+        "type": "string",
+        "description": "Human-readable remediation steps or guidance",
+        "maxLength": 2048
+      },
+      "status": {
+        "type": "string",
+        "description": "Tracking status for the finding",
+        "enum": ["open", "in-progress", "resolved", "accepted-risk", "wont-fix"]
+      }
+    }
+  },
+  "minItems": 0,
+  "maxItems": 2000
+}

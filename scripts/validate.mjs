@@ -613,7 +613,66 @@ for (const filePath of walk(ROOT)) {
 
 if (mcpCount === 0) info('no .mcp.json files found');
 
-// ─── 5. Hook tests ────────────────────────────────────────────────────────────
+// ─── 5. findings.json schema (optional — validates if schema + findings both present) ───────────
+
+console.log('\n── findings.json schema ──────────────────────────────────');
+{
+  const schemaPath = path.join(ROOT, 'schemas', 'findings.v1.json');
+  if (!fs.existsSync(schemaPath)) {
+    info('schemas/findings.v1.json not found — skipping findings schema check');
+  } else {
+    const { ok: schemaOk, data: schema, error: schemaErr } = readJSON(schemaPath);
+    if (!schemaOk) {
+      fail(`schemas/findings.v1.json: invalid JSON — ${schemaErr}`);
+    } else {
+      pass('schemas/findings.v1.json: valid JSON');
+      // Validate every findings.json found anywhere under the root (project artifacts)
+      let findingsChecked = 0;
+      for (const filePath of walk(path.join(ROOT, '.claude'))) {
+        if (path.basename(filePath) !== 'findings.json') continue;
+        const { ok, data, error } = readJSON(filePath);
+        if (!ok) {
+          fail(`${path.relative(ROOT, filePath)}: invalid JSON — ${error}`);
+          findingsChecked++;
+          continue;
+        }
+        if (!Array.isArray(data)) {
+          fail(`${path.relative(ROOT, filePath)}: must be a JSON array`);
+          findingsChecked++;
+          continue;
+        }
+        // Validate each item against the schema's required fields and enum constraints
+        const VALID_SEVERITIES = new Set(['P0', 'P1', 'P2', 'P3']);
+        const VALID_STATUSES = new Set(['open', 'in-progress', 'resolved', 'accepted-risk', 'wont-fix']);
+        let itemErrors = 0;
+        for (let i = 0; i < data.length; i++) {
+          const item = data[i];
+          if (typeof item !== 'object' || item === null) {
+            fail(`${path.relative(ROOT, filePath)}[${i}]: must be an object`);
+            itemErrors++;
+          } else {
+            if (typeof item.id !== 'string' || !item.id.trim())
+              fail(`${path.relative(ROOT, filePath)}[${i}]: missing or empty "id"`), itemErrors++;
+            if (!VALID_SEVERITIES.has(item.severity))
+              fail(`${path.relative(ROOT, filePath)}[${i}]: "severity" must be P0|P1|P2|P3, got: ${item.severity}`), itemErrors++;
+            if (typeof item.title !== 'string' || item.title.length < 5)
+              fail(`${path.relative(ROOT, filePath)}[${i}]: "title" missing or too short`), itemErrors++;
+            if (item.status && !VALID_STATUSES.has(item.status))
+              fail(`${path.relative(ROOT, filePath)}[${i}]: "status" must be one of open|in-progress|resolved|accepted-risk|wont-fix`), itemErrors++;
+          }
+          if (itemErrors > 10) { warn(`${path.relative(ROOT, filePath)}: stopping validation after 10 errors`); break; }
+        }
+        if (itemErrors === 0) {
+          pass(`${path.relative(ROOT, filePath)}: valid — ${data.length} finding(s)`);
+        }
+        findingsChecked++;
+      }
+      if (findingsChecked === 0) info('no findings.json files found under .claude/ (OK — none generated yet)');
+    }
+  }
+}
+
+// ─── 6. Hook tests ────────────────────────────────────────────────────────────
 
 console.log('\n── hook tests ────────────────────────────────────────────');
 
