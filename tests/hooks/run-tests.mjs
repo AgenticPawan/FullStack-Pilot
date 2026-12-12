@@ -791,6 +791,50 @@ check('allows dotnet build (non-destructive build command)',
 check('allows rm -rf node_modules (expected cleanup target)',
   runHook('bash-guard.js', bash('rm -rf node_modules')), false);
 
+// ── eval/ path exclusion tests ────────────────────────────────────────────────
+
+console.log('\n  eval-path-exclusion');
+
+// eval/ contains seeded defects for the evaluation harness — hooks must skip it.
+check('dangerous-patterns skips SQL interpolation inside eval/ tree (abs path)',
+  runHook('dangerous-patterns.js', pre('Write',
+    join(ROOT, 'eval/sample-app/SampleApp.Api/Controllers/UsersController.cs'),
+    'return _db.Users.FromSqlRaw($"SELECT * FROM Users WHERE Email = \'{email}\'");')),
+  false);
+
+check('dangerous-patterns skips floating image tag inside eval/ tree (abs path)',
+  runHook('dangerous-patterns.js', pre('Write',
+    join(ROOT, 'eval/sample-app/infra/container-app.bicep'),
+    "image: 'mcr.microsoft.com/dotnet/aspnet:latest'")),
+  false);
+
+check('dangerous-patterns still blocks floating tag OUTSIDE eval/ (regression guard)',
+  runHook('dangerous-patterns.js', pre('Write',
+    join(ROOT, 'plugins/pilot-azure/infra/prod.bicep'),
+    "image: 'mcr.microsoft.com/dotnet/aspnet:latest'")),
+  true);
+
+{
+  // migration-verifier eval exclusion
+  const SQL_SCRIPTS_DIR2 = join(ROOT, 'plugins/pilot-sql/hooks/scripts');
+  const SQL_PLUGIN_ROOT2 = join(ROOT, 'plugins/pilot-sql');
+  const r = spawnSync('node', [join(SQL_SCRIPTS_DIR2, 'migration-verifier.js')], {
+    input: JSON.stringify(pre('Write',
+      join(ROOT, 'eval/sample-app/SampleApp.Api/Data/Migrations/20240101_Initial.cs'),
+      'migrationBuilder.DropTable("LegacyUsers");')),
+    encoding: 'utf8',
+    timeout: 8000,
+    env: { ...process.env, CLAUDE_PLUGIN_ROOT: SQL_PLUGIN_ROOT2 },
+  });
+  let json = null;
+  try { json = JSON.parse(r.stdout || ''); } catch (_) {}
+  const decision = json?.hookSpecificOutput?.permissionDecision;
+  const ok = r.status === 0 && decision !== 'deny';
+  if (ok) { console.log('    ✓ migration-verifier skips DropTable inside eval/ tree'); passed++; }
+  else { console.error('    ✗ migration-verifier skips DropTable inside eval/ tree');
+    console.error(`      decision=${decision || 'none'}`); failed++; }
+}
+
 // ── Summary ───────────────────────────────────────────────────────────────────
 
 console.log(`\n  ${'─'.repeat(50)}`);
