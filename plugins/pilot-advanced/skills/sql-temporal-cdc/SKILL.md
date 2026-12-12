@@ -2,6 +2,7 @@
 name: sql-temporal-cdc
 description: Reviews SQL Server change-capture — the data-side foundation dotnet-outbox-pattern, dotnet-audit-trail, and zero-downtime-deployment assume. Flags audit history via hand-rolled triggers/shadow tables instead of system-versioned temporal tables, CDC/Change Tracking with no cleanup/retention, downstream sync polling timestamp columns instead of Change Tracking/CDC, temporal history not covered by tenant filters or retention, and CDC capture instances not refreshed after a schema change. Outputs pilot-sql standard IDs (CDC-*).
 when_to_use: temporal tables, system-versioned table, SYSTEM_VERSIONING, Change Data Capture, CDC, Change Tracking, audit history table, outbox change capture, cleanup retention CDC, capture instance schema change, history table tenant filter, point in time query FOR SYSTEM_TIME
+enforcement: advisory
 ---
 
 ## Purpose

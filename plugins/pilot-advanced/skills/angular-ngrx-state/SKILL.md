@@ -2,6 +2,7 @@
 name: angular-ngrx-state
 description: Governs classic NgRx Store/Effects usage in large or legacy Angular codebases and when NgRx is still the right call versus Signals covered by `angular-signals-and-state`. Flags full NgRx boilerplate for simple local state, unmemoized selectors recomputing on every emission, Effects with no catchError killing the whole effects stream, direct store.subscribe() reintroducing manual subscription management, eagerly-registered root state instead of lazy feature state, and no documented policy for NgRx/Signals coexistence. Outputs findings with pilot-angular ngrx-state standard IDs.
 when_to_use: NgRx, Store, Effects, createSelector, memoized selector, store.subscribe, provideState, forFeature, StoreModule.forRoot, reducer, action, NgRx vs signals, signal store, legacy state management, effects catchError
+enforcement: advisory
 ---
 
 ## Standard IDs

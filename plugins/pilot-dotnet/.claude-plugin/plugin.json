@@ -5,7 +5,8 @@
   "version": "0.30.0",
   "dependencies": [
     {
-      "name": "pilot-core"
+      "name": "pilot-core",
+      "version": ">=0.35.0"
     }
   ],
   "description": "C# / ASP.NET Core governance: Clean Architecture, SOLID/DRY, permissions-only authorization, authentication, security headers (HSTS/CSP/anti-forgery/safe deserialization), multitenancy, EF Core patterns, API versioning/pagination/idempotency, resilience (Polly), observability, ProblemDetails error handling, caching, messaging (outbox, saga, Service Bus), background jobs, feature flags, SignalR, gRPC, BFF, testing, data protection, and NuGet governance. Ships @dotnet-reviewer, @dotnet-implementor, and @dotnet-support",

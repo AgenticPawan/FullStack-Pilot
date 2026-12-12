@@ -2,6 +2,7 @@
 name: data-residency-compliance
 description: Reviews data-residency/sovereignty — where regulated data may legally live and move — over sql-data-protection's at-rest controls and azure-dr-multiregion's replication. Flags regulated data deployed outside the required boundary, replication/failover copying it out of geography, backups/logs/telemetry in a non-compliant region, no residency requirement per data classification, and personal data to a third party with no residency guarantee. Outputs pilot-core data-residency-compliance standard IDs.
 when_to_use: data residency, data sovereignty, GDPR region, data boundary, geo restriction, region pinning, cross-region replication compliance, EU data boundary, backup region residency, log data residency, personal data location, regulated data geography, in-country data storage, Schrems, sovereign cloud
+enforcement: advisory
 ---
 
 ## Standard IDs

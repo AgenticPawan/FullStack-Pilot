@@ -2,6 +2,7 @@
 name: azure-edge-waf
 description: Reviews the edge tier fronting an Angular SPA + public API — Azure Front Door or App Gateway with a Web Application Firewall (WAF) policy. The edge network firewall, NOT azure-waf-review (which is the Well-Architected Framework review). Flags a public API/SPA with no edge WAF, a policy left in Detection mode never switched to Prevention, no managed OWASP rule set, no edge rate limit, the origin reachable directly bypassing the edge, and TLS below 1.2 or no HTTPS redirect. Outputs pilot-azure azure-edge-waf standard IDs.
 when_to_use: Azure Front Door, Application Gateway, Web Application Firewall, WAF policy, edge security, OWASP core rule set, Detection Prevention mode, edge rate limiting, L7 DDoS, TLS 1.2 HTTPS redirect, origin lockdown, private origin, SPA edge CDN, bot protection, geo filtering
+enforcement: advisory
 ---
 
 ## Standard IDs

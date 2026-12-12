@@ -2,6 +2,7 @@
 name: distributed-tracing-correlation
 description: Reviews W3C traceparent correlation — the seam the per-layer observability skills each cover on one side only. Flags no traceparent from the SPA, a bespoke correlation-ID header instead of traceparent, context dropped at async boundaries, SQL/downstream calls not in the request trace, and no trace id in errors or logs. Outputs distributed-tracing-correlation standard IDs.
 when_to_use: distributed tracing, trace correlation, W3C trace context, traceparent, tracestate, correlation id header, Activity ActivitySource, OpenTelemetry, Application Insights operation_Id, end to end trace, span parent child, trace propagation, async boundary trace, Service Bus trace context, Hangfire background job trace, EF Core query span, TraceId SpanId log enrichment, trace id in ProblemDetails, one user action one trace
+enforcement: advisory
 ---
 
 ## Standard IDs

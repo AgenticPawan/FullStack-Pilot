@@ -2,6 +2,7 @@
 name: incident-response-runbook
 description: Defines what happens after an azure-observability alert fires — the response layer this marketplace's observability/alerting skills wire up but don't govern. Flags an alert with no linked runbook, no severity-to-response-time SLA, no blameless-postmortem template/process, and no tracked action-item follow-through after an incident closes. Outputs findings with pilot-core incident-response standard IDs.
 when_to_use: incident response, runbook, postmortem, blameless postmortem, on-call, severity SLA, action item tracking, alert response, incident commander, retrospective template
+enforcement: advisory
 ---
 
 ## Standard IDs

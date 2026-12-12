@@ -2,6 +2,7 @@
 name: dotnet-email-service
 description: Reviews transactional email sending in ASP.NET Core APIs. Flags email logic scattered inline instead of behind an IEmailSender abstraction, synchronous send-in-request-path blocking on external providers, duplicated HTML template branding instead of a shared layout, missing retry/backoff around transient provider failures, missing plain-text fallback parts, and unencoded user data interpolated into HTML templates (injection risk). Outputs findings with pilot-dotnet email-service standard IDs.
 when_to_use: transactional email, email sender, SMTP, SendGrid, IEmailSender, email queue, background email, email retry, Polly email, HTML email template, email layout, multipart alternative, plain text fallback, email injection, email templating
+enforcement: advisory
 ---
 
 ## Standard IDs

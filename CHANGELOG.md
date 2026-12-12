@@ -3,6 +3,63 @@
 All notable changes to FullStack Pilot are documented here. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## v1.1.0 — 2026-12-13
+
+pilot-azure 0.21.0, pilot-sql 0.22.0, pilot-core 0.39.x (hook defects). Post-release gap-closure pass driven by the December 2026 external critic review.
+
+### Added
+
+**11 new skills — 5 Azure + 6 SQL**
+
+`pilot-azure` (0.21.0):
+- `azure-defender-posture` (DFP-001..DFP-007) — Defender for Cloud CSPM, secure score, alert triage, Defender for Servers/Containers/SQL plan governance
+- `azure-managed-identity-federation` (MIF-001..MIF-007) — workload identity, OIDC federation, `DefaultAzureCredential` ordering, service-principal retirement path
+- `azure-network-topology` (NET-001..NET-008) — hub-spoke VNET, NSG flow logging, UDR, peering governance, forced tunnelling
+- `azure-policy-as-code` (PAC-001..PAC-007) — policy definition/initiative authored in Bicep, CI compliance scanning, remediation tasks, exemption governance
+- `azure-private-endpoints` (PE-001..PE-007) — Private Link enforcement on PaaS services, DNS Private Zone wiring, Bicep patterns, public-network-access deny gate
+
+`pilot-sql` (0.22.0):
+- `sql-change-tracking` (CHT-001..CHT-006) — CT enablement, EF Core `EntityEntry` integration, sync tokens, cleanup policy
+- `sql-columnstore-partitioning` (CSP-001..CSP-007) — columnstore indexes for analytics workloads, table partitioning, segment elimination
+- `sql-connection-resilience` (CRS-001..CRS-006) — `EnableRetryOnFailure`, pool sizing, deadlock detection and retry, transient-fault classification
+- `sql-efcore-advanced-mappings` (EFA-001..EFA-007) — owned entities, shadow properties, value converters, table splitting, keyless entities
+- `sql-query-store-governance` (QSG-001..QSG-007) — plan regression detection, `sp_query_store_force_plan`, auto-correction policy, QS health checks
+- `sql-temporal-tables` (TMP-001..TMP-006) — system-versioned temporal tables, history-table configuration, EF Core 8+ `TemporalTable()` mapping, audit queries
+
+**Community & documentation**
+- `docs/GOVERNANCE.md` — project scope, decision model, RFC process, co-maintainer path
+- `docs/ROADMAP.md` — planned items with `[seeking contributor]` open items
+- `docs/MIGRATION.md` — upgrade steps for each breaking change scenario
+- `docs/QUICKSTART.md` — ≤15-minute getting-started walkthrough
+- `docs/SKILLS-MAP.md` — topic-to-skill lookup across all 186 skills
+- `docs/CONTRIBUTING.md` — external contributor section (claim, turnaround SLA, maintainer path)
+- `.github/PULL_REQUEST_TEMPLATE.md` — standard PR checklist template
+- `docs/REVIEW-2026-12.md` — December 2026 external review snapshot
+
+**Eval quality gate hardening**
+- `eval/score.mjs` — `--threshold=N` flag; CI exits 1 when recall score < threshold
+- `eval/baseline-findings.json` — committed golden output (10 findings, T-001..T-010)
+- `eval/e2e/check-gate.mjs` — 13 hook-gate tests (no API key required): bash-guard, migration-verifier, dangerous-patterns deny/allow assertions; runs on every push
+- `eval/e2e/run-audit.mjs` — determinism gate (requires `ANTHROPIC_API_KEY`): calls the API N times against the sample app and asserts recall consistency
+- `.github/workflows/validate.yml` — "Eval quality gate" step (`--threshold=80`) added
+
+### Fixed
+
+**6 hook defects (pilot-core)**
+- `pre-action-boundary-check.js` — `permissionDecision` was emitted at the top level (ignored); moved inside `hookSpecificOutput` per the hooks spec. Production boundary blocks now actually fire.
+- `migration-verifier.js` — `DESTRUCTIVE_RE` was matching the `Down()` body, blocking safe rollbacks. Introduced `extractUpBody()` (brace-matching) so only the `Up()` body is scanned. Added `RAW_SQL_DROP_RE` to catch `migrationBuilder.Sql("DROP TABLE …")` in `Up()`, which the previous check missed.
+- `test-analyzer.js` / `post-scaffold-build.js` — switched to `tool_response.stdout` / `tool_response.stderr` (Bash PostToolUse actual format), with fallback to legacy shapes. PostToolUse hooks were silently receiving empty strings and never reporting.
+- `bash-guard.js` — full refactor: `splitSegments()` splits on `&&`, `||`, `;`, `|` before tokenizing; `resolveProgAndArgs()` skips `sudo`/`env`/`nohup`/`nice`/`doas` prefixes. Compound commands and `sudo`-prefixed invocations no longer bypass guards.
+- `bash-guard.js` / `antipattern-guard.js` / `dangerous-patterns.js` / `migration-verifier.js` / `pre-action-boundary-check.js` — removed `permissionDecision: 'defer'` from all `warn`-action paths; advisories now emit only `systemMessage` so non-interactive (`-p`) sessions are not halted.
+
+**COUNTS.json** — stale skill counts corrected (pilot-sql 9→15, pilot-azure 13→18, totals 175→186) to reflect the 11 skills added this release.
+
+### Breaking
+
+None. All `/fsp-*` commands, skill IDs, hook output formats, and `plugin.json` fields are unchanged from 0.39.0.
+
+---
+
 ## pilot-core 0.39.0 — 2026-12-12 (remediation/critical-review-2026-07 — Phases 1–5)
 
 Six-phase remediation from the December 2026 critical code review. Closes P0 guard bypasses,

@@ -2,6 +2,7 @@
 name: fsp-security-scanning-dast
 description: Integrates ZAP (OWASP Zed Attack Proxy) baseline DAST scan into CI against a staging slot. Governs ZAP job setup in GitHub Actions, scan scope, alert thresholds, findings.json output for /fsp-audit, and suppression management. Cross-references ci-secret-scanning for the SAST complement.
 when_to_use: DAST, dynamic application security testing, ZAP, OWASP ZAP, baseline scan, active scan, CI security scan, staging security test, automated security test, penetration test CI, alert threshold, ZAP rules, scan policy, security scan job
+enforcement: advisory
 ---
 
 ## Standard IDs

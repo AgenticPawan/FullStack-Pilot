@@ -2,6 +2,7 @@
 name: sql-tsql-testing
 description: Reviews automated testing of T-SQL logic that lives in the database — the one testing surface dotnet-testing and angular-testing don't reach. Flags stored procedures, functions, and triggers carrying business logic with no tSQLt test, tests that hit real tables instead of tSQLt FakeTable/SpyProcedure isolation, T-SQL tests not wired into CI, error/RAISERROR paths with no assertion (happy-path-only), and per-test data setup duplicated instead of a shared fixture. Outputs pilot-sql standard IDs (TSQ-*).
 when_to_use: tSQLt, T-SQL unit test, stored procedure testing, function testing, trigger testing, FakeTable, SpyProcedure, AssertEquals, database test isolation, SQL test CI, RAISERROR assertion, sql business logic testing, testable stored procedure
+enforcement: advisory
 ---
 
 ## Purpose

@@ -2,6 +2,7 @@
 name: angular-motion-accessibility
 description: Reviews Angular animation/motion accessibility per WCAG 2.2 (2.3.3 Animation from Interactions, 2.2.2 Pause/Stop/Hide) — the motion dimension angular-a11y doesn't cover. Flags animations with no prefers-reduced-motion fallback, auto-playing carousels/parallax without pause controls, route transitions moving focus early, hardcoded timing/easing with no shared token, and layout-affecting animation properties instead of compositor-friendly ones. Outputs pilot-angular motion-accessibility standard IDs.
 when_to_use: prefers-reduced-motion, animation accessibility, WCAG 2.3.3, WCAG 2.2.2, auto-play carousel, parallax, pause control, route transition animation, angular animations, motion design token, transform vs top left, layout thrash, jank, easing timing
+enforcement: advisory
 ---
 
 ## Standard IDs

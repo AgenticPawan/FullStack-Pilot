@@ -2,6 +2,7 @@
 name: dotnet-reporting-etl
 description: Reviews scheduled reporting and batch/ETL pipelines — distinct from dotnet-document-io's on-request exports. Flags batch jobs run inline in web requests, full-table in-memory reads, ETL with no idempotency/checkpoints, hardcoded recipients/schedules, no alerting on silent failures, and report queries hitting OLTP with no replica separation. Outputs pilot-dotnet reporting-etl standard IDs.
 when_to_use: scheduled report, ETL pipeline, batch job, Hangfire, background job, report generation, data warehouse load, nightly job, cron job, IAsyncEnumerable streaming, chunked read, checkpoint, idempotent ETL, resumable job, reporting database, read replica, OLTP contention, report recipient list, job monitoring, silent job failure, dead job alerting
+enforcement: advisory
 ---
 
 ## Standard IDs

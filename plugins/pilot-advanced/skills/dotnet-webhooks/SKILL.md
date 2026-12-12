@@ -2,6 +2,7 @@
 name: dotnet-webhooks
 description: Reviews outbound webhook delivery to third-party subscribers in ASP.NET Core — distinct from dotnet-outbox-pattern's internal domain-event messaging. Flags payloads sent with no HMAC signature, no retry/backoff policy for a failing subscriber endpoint, no delivery-attempt log or dead-letter handling for a permanently-down subscriber, no replay-attack protection, subscriber-provided callback URLs not validated against SSRF, and no way for a subscriber to rotate their signing secret without downtime. Outputs findings with pilot-dotnet webhooks standard IDs.
 when_to_use: webhook, outbound webhook, HMAC signature, webhook signing secret, webhook retry, dead letter webhook, webhook delivery log, SSRF callback URL, subscriber endpoint, replay attack webhook, signing secret rotation, webhook subscriber
+enforcement: advisory
 ---
 
 ## Standard IDs

@@ -2,6 +2,7 @@
 name: fullstack-e2e-testing
 description: Reviews end-to-end user-journey test coverage across the deployed SPA + API + SQL stack — the tier the per-layer testing skills each only half-cover. Flags no E2E suite driving a full critical journey through a real browser, E2E tests mocking the API instead of a real backend, shared mutable test data with no per-run isolation, no pre-deploy CI gate, and flaky tests masked with retries/skips instead of fixed. Outputs pilot-core fullstack-e2e-testing standard IDs.
 when_to_use: end to end testing, E2E, Playwright, Cypress, user journey test, full stack test, browser automation, smoke test deployed environment, test data isolation, seeded test data, flaky test quarantine, e2e ci gate, integration across layers, contract drift caught by e2e, deployed environment verification
+enforcement: advisory
 ---
 
 ## Standard IDs

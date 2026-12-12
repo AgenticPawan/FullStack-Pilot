@@ -2,6 +2,7 @@
 name: azure-signalr-scaleout
 description: Reviews the Azure infrastructure that scales real-time SignalR — the provisioning side dotnet-realtime RT-002 assumes. Flags a multi-replica app hosting SignalR with no Azure SignalR Service or Redis backplane resource, Default/Serverless service-mode mismatch, the service wired by access key instead of managed identity, fixed capacity with no autoscale (or a free-tier SKU in production), and a SignalR Service reachable publicly with no private endpoint. Outputs pilot-azure standard IDs (SRS-*).
 when_to_use: Azure SignalR Service, SignalR scale-out, real-time backplane Bicep, signalr serverless mode, upstream endpoint, Web PubSub, Redis backplane ACA, SignalR unit capacity autoscale, SignalR managed identity, SignalR private endpoint, WebSocket scaling Azure, multi-replica SignalR broadcast
+enforcement: advisory
 ---
 
 ## Purpose

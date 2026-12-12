@@ -2,6 +2,7 @@
 name: dotnet-yarp-gateway
 description: Governs self-hosted reverse-proxy gateways built with YARP (Yet Another Reverse Proxy). Covers tenant routing, header propagation, rate limits at the edge, observability wiring, and the decision boundary between YARP and Azure API Management or the Backend-for-Frontend pattern.
 when_to_use: YARP, reverse proxy, gateway, proxy middleware, route config, cluster config, tenant routing, header forwarding, X-Forwarded-For, rate limit at edge, YARP transform, backend-for-frontend proxy, API aggregation gateway, load balancer, YARP health check
+enforcement: advisory
 ---
 
 ## Standard IDs

@@ -2,6 +2,7 @@
 name: dotnet-grpc
 description: Reviews gRPC service-to-service communication in ASP.NET Core (Grpc.AspNetCore, Grpc.Net.Client) — contract versioning via .proto, streaming, interceptors, deadlines, and transport security. Flags missing client deadlines, breaking .proto field-number changes, no retry/resilience policy for transient failures, unredacted sensitive data logged via interceptors, plaintext internal traffic with no mTLS, and streaming calls with no cancellation wired to client disconnect. Outputs findings with pilot-dotnet grpc standard IDs.
 when_to_use: gRPC, Grpc.AspNetCore, Grpc.Net.Client, proto file, protobuf, gRPC deadline, gRPC interceptor, server streaming, client streaming, gRPC retry policy, gRPC mTLS, CallOptions, field number breaking change
+enforcement: advisory
 ---
 
 ## Standard IDs

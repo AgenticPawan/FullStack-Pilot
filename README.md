@@ -198,10 +198,18 @@ Opt-in servers are version-pinned in `plugins/pilot-core/.mcp.json.example`. Cop
 ## Validate locally
 
 ```shell
-node scripts/validate.mjs
+# Full suite (lint + hook tests + routing tests + hook-gate E2E)
+npm test
+
+# Individual steps
+npm run lint          # schema + frontmatter + CI checks only
+npm run test:hooks    # 118 hook unit tests
+npm run test:routing  # 30 skill-routing assertion tests
+npm run test:gate     # 13 hook-gate E2E tests (no API key required)
+npm run eval          # recall scorer against baseline (requires eval/baseline-findings.json)
 ```
 
-Checks `marketplace.json`, every `plugin.json`, every `SKILL.md` frontmatter (description ≤ 1024 chars), and every `hooks.json` for schema correctness and script existence. Exits non-zero on any failure.
+`npm run lint` checks `marketplace.json`, every `plugin.json`, every `SKILL.md` frontmatter (description ≤ 1024 chars), and every `hooks.json` for schema correctness and script existence. Exits non-zero on any failure.
 
 ## Limits
 

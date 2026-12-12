@@ -2,6 +2,7 @@
 name: sql-hadr-failover
 description: Reviews database-tier high availability and failover — distinct from sql-backup-recovery's restore drills and azure-dr-multiregion's app/infra replication. Flags a single-instance database behind an SLA that needs HA, a connection string not targeting the AG listener / failover-group endpoint, read-only workloads not routed to a readable secondary, no documented data-tier RPO/RTO, and failover never actually tested. Outputs pilot-sql sql-hadr-failover standard IDs.
 when_to_use: high availability, HADR, Always On, availability group, AG listener, failover group, Azure SQL failover, read replica, ApplicationIntent ReadOnly, read scale-out, automatic failover, RPO RTO database, geo-replication SQL, synchronous commit, failover test, connection string listener
+enforcement: advisory
 ---
 
 ## Standard IDs

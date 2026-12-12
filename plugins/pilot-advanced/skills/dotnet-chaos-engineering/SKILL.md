@@ -2,6 +2,7 @@
 name: dotnet-chaos-engineering
 description: Reviews whether resilience policies established elsewhere (dotnet-resilience's Polly retry/circuit-breaker, dotnet-outbox-pattern's idempotent consumers, dotnet-connection-pool-tuning's pool sizing) are actually verified under real fault injection, rather than existing only as configuration nobody has tested. Flags no chaos-testing practice at all, chaos experiments run only in a lab environment never resembling production load, no game-day/scheduled chaos exercise cadence, and chaos findings that don't feed back into the runbooks/SLOs they should inform. Outputs findings with pilot-dotnet chaos-engineering standard IDs.
 when_to_use: chaos engineering, fault injection, Polly Simmy, Azure Chaos Studio, game day, resilience testing, chaos experiment, failure injection testing
+enforcement: advisory
 ---
 
 ## Standard IDs

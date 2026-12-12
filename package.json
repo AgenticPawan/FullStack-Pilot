@@ -1,0 +1,29 @@
+{
+  "name": "fullstack-pilot",
+  "version": "1.1.0",
+  "description": "Claude Code plugin marketplace for full-stack Microsoft shops (Angular, .NET, SQL Server, Azure)",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "lint": "node scripts/validate.mjs",
+    "test:hooks": "node tests/hooks/run-tests.mjs",
+    "test:routing": "node tests/routing/run-routing-tests.mjs",
+    "test:gate": "node eval/e2e/check-gate.mjs",
+    "test": "node scripts/validate.mjs && node tests/hooks/run-tests.mjs && node tests/routing/run-routing-tests.mjs && node eval/e2e/check-gate.mjs",
+    "count": "node scripts/count-artifacts.mjs",
+    "count:check": "node scripts/count-artifacts.mjs --check",
+    "tokens": "node scripts/count-tokens.mjs --default-only --budget-check",
+    "eval": "node eval/score.mjs eval/baseline-findings.json --threshold=80"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AgenticPawan/FullStack-Pilot"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "AgenticPawan",
+    "url": "https://github.com/AgenticPawan"
+  }
+}

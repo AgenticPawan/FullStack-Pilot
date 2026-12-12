@@ -2,6 +2,7 @@
 name: azure-aks-governance
 description: Reviews AKS-specific governance for shops running Azure Kubernetes Service instead of Container Apps. Flags pods with no Pod Security Standards enforcement, containers with no resource requests/limits (noisy-neighbor and OOM-kill risk), no NetworkPolicy restricting pod-to-pod traffic, and workload identity not used for pod-to-Azure-resource authentication. Outputs findings with pilot-azure aks-governance standard IDs.
 when_to_use: AKS, Azure Kubernetes Service, Pod Security Standards, resource requests limits, NetworkPolicy, workload identity, pod security admission, Kubernetes governance, noisy neighbor, OOM kill, namespace isolation
+enforcement: advisory
 ---
 
 ## Standard IDs
