@@ -3,6 +3,55 @@
 All notable changes to FullStack Pilot are documented here. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## pilot-core 0.39.0 — 2026-12-12 (remediation/critical-review-2026-07 — Phases 1–5)
+
+Six-phase remediation from the December 2026 critical code review. Closes P0 guard bypasses,
+adds evaluation harness, slims the catalog to fit within the 32k-char token budget, adds pipeline
+trustworthiness tooling, and ships release-engineering automation.
+
+### Added
+
+**Phase 1 — Safety (guard bypass fixes)**
+- `bash-guard.js` rewritten with tokenized arg parsing — force-push, az delete, rm -rf, DROP TABLE
+  guards are now position-independent (flag after remote/refspec no longer bypasses)
+- `secret-guard.js` extended with JSON quoted-password and .env unquoted-secret patterns
+- `dangerous-patterns.json`: no-sql-interpolation escalated from `warn` → `deny`
+- 92→96 hook tests (20 bash-guard bypass tests, 4 secret-guard bypass tests, 4 eval-exclusion tests)
+- `SECURITY.md` with "What hooks do not catch" threat model section
+- `docs/BASELINE.md` recording pre-remediation state
+
+**Phase 2 — Evaluation harness**
+- `eval/sample-app/` — minimal .NET 8 + Angular 19 app with 10 intentionally seeded defects
+- `eval/tasks.json` — 20 scored tasks (10 review, 6 feature, 3 bug-fix, 1 upgrade pair)
+- `eval/score.mjs` — recall/precision scorer (compatible with findings.json format)
+- `eval/README.md` — how to run; gate ≥15-point recall gain with plugins
+- `eval/e2e/README.md` — planned e2e scripts for Phase 4b (requires paid API access)
+- Hook path exclusions in `dangerous-patterns.js` and `migration-verifier.js` for `eval/` tree
+
+**Phase 3 — Catalog slim**
+- `plugins/pilot-advanced/` (new opt-in plugin, `defaultEnabled: false`) — 33 specialised skills
+  moved from pilot-core, pilot-angular, pilot-azure, pilot-dotnet, and pilot-sql
+- 142 remaining SKILL.md description+when_to_use trimmed to ≤220 chars per skill
+- Default-on listing: 134 skills, 26,283 chars (≈6,571 tokens) — under 32,000-char budget
+- `scripts/count-tokens.mjs` — per-skill char/token count with `--default-only` and `--budget-check` flags
+- `.github/workflows/validate.yml` token-budget step (enforces 32k-char limit at CI)
+- `tests/routing/run-routing-tests.mjs` — 30 routing assertion tests (all pass)
+
+**Phase 4 — Pipeline trustworthiness**
+- `schemas/findings.v1.json` — JSON Schema for `.claude/pilot/audit/findings.json`
+- `scripts/validate.mjs` section 5: validates any findings.json against the schema
+
+**Phase 5 — Release engineering**
+- `scripts/count-artifacts.mjs` — counts skills/agents/hooks from file tree; writes `docs/COUNTS.json`
+- `scripts/count-artifacts.mjs --check` — CI step that fails if README counts diverge from file tree
+- `.github/workflows/validate.yml`: artifact count check and routing test steps added; GitHub Actions
+  pins replaced with commit SHA references (checkout v4.2.2, setup-node v4.1.0)
+- `CHANGELOG.md` this entry
+
+### Changed
+- `plugins/pilot-core/plugin.json` bumped to 0.39.0
+- README plugin table updated to match post-Phase-3 skill counts (pilot-advanced row added)
+
 ## pilot-core 0.36.0, pilot-rag 0.8.0, pilot-angular 0.27.0, pilot-dotnet 0.30.0, pilot-sql 0.21.0, pilot-azure 0.20.0 — 2026-07-21 (gap-closure & developer-loop upgrade — W1–W6)
 
 Six-workstream gap-closure pass targeting hooks depth, developer-loop enforcement, skill

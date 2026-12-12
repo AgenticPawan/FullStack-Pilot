@@ -93,16 +93,17 @@ Three agents are optimised for specific enterprise roles rather than stack layer
 
 | Plugin | Skills | Agents | Highlights |
 |---|---|---|---|
-| `pilot-core` | 44 | 13 | `/fsp-init`→`/fsp-build` pipeline skills, `/fsp-checkpoint` · `/fsp-verify` · `/fsp-health`, delivery-team agents, `@fsp-upgrade-planner` · `@fsp-threat-modeler` · `@fsp-debugger`, persona agents (`@fsp-feature-builder` · `@fsp-incident-responder` · `@fsp-tpo-intake`), cross-stack seam review, incident correlation, spec validation, DORA metrics, MCP discovery, CI secret scanning, REST API standards, SLO load testing, git governance, incident-response runbook, license compliance, supply-chain policy |
-| `pilot-angular` | 33 | 3 | Signals & NgRx, a11y (WCAG 2.2 AA), motion/reduced-motion, performance budgets, security (XSS/CSP/permissions-only guards), HTTP resilience, SSR, real-time/SignalR, i18n, PWA, visual regression, zoneless migration, v15→v20 upgrade path |
-| `pilot-dotnet` | 59 | 3 | Clean Architecture, permissions-only auth, multitenancy, soft delete, audit fields, transactional outbox, Saga orchestration, gRPC, GraphQL, BFF, chaos engineering, .NET Aspire governance, OpenAPI governance, NuGet Central Package Management |
-| `pilot-sql` | 12 | 4 | Migration safety, injection defense, schema design, temporal tables/CDC, data retention & GDPR purge, HADR failover (Always On AGs, Azure SQL failover groups), data protection (TDE / DDM / Always Encrypted), index maintenance, backup/restore drills; `@db-migration-planner` for expand/contract sequencing |
-| `pilot-azure` | 18 | 3 | CAF naming, security baseline, WAF review, AKS governance, Container Apps, APIM policy, edge WAF, Key Vault + App Config, FinOps guardrails, multi-region DR, container image security, SLO/error-budget policy |
+| `pilot-core` | 37 | 13 | `/fsp-init`→`/fsp-build` pipeline skills, `/fsp-checkpoint` · `/fsp-verify` · `/fsp-health`, delivery-team agents, `@fsp-upgrade-planner` · `@fsp-threat-modeler` · `@fsp-debugger`, persona agents (`@fsp-feature-builder` · `@fsp-incident-responder` · `@fsp-tpo-intake`), cross-stack seam review, incident correlation, spec validation, DORA metrics, MCP discovery, CI secret scanning, REST API standards, git governance, supply-chain policy |
+| `pilot-angular` | 27 | 3 | Signals & state, a11y (WCAG 2.2 AA), performance budgets, security (XSS/CSP/permissions-only guards), HTTP resilience, i18n, testing, zoneless migration, v15→v20 upgrade path |
+| `pilot-dotnet` | 48 | 3 | Clean Architecture, permissions-only auth, multitenancy, soft delete, audit fields, transactional outbox, BFF, CQRS, OpenAPI governance, NuGet Central Package Management |
+| `pilot-sql` | 9 | 4 | Migration safety, injection defense, schema design, data retention & GDPR purge, data protection (TDE / DDM / Always Encrypted), index maintenance, backup/restore drills; `@db-migration-planner` for expand/contract sequencing |
+| `pilot-azure` | 13 | 3 | CAF naming, security baseline, WAF review, Container Apps, Key Vault + App Config, FinOps guardrails, container image security, SLO/error-budget policy |
 | `pilot-rag` | 8 | 2 | `/fsp-rag-init` scaffolds a local self-hosted RAG system into `./pilot-rag/` — Microsoft.Extensions.AI abstraction (swap Ollama↔Azure OpenAI by appsettings only), Qdrant, five chunkers with idempotent ingestion, SSE `/ask` with score floor and source citation, Angular Signals chat UI, 80% retrieval hit-rate gate |
+| `pilot-advanced` _(opt-in)_ | 33 | 0 | Specialised skills: gRPC, GraphQL, chaos engineering, Saga orchestration, YARP gateway, .NET Aspire, DAST security scanning, SignalR scale-out, AKS governance, SQL HADR/failover, temporal tables/CDC, Angular SSR, PWA, visual regression, NgRx, landing-zone topology, multi-region DR. Install alongside your stack plugins when needed. |
 
 ## Hooks — always-on enforcement
 
-pilot-core ships 16 hook scripts covering every hook event type; pilot-sql adds a migration safety verifier:
+The repo ships 18 hooks across pilot-core, pilot-sql, and pilot-rag; pilot-sql adds a migration safety verifier:
 
 **pilot-core** — session lifecycle
 

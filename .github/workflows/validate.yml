@@ -11,10 +11,12 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        # Pinned: actions/checkout v4.2.2 — 2024-10-23
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        # Pinned: actions/setup-node v4.1.0 — 2024-10-23
+        uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af
         with:
           node-version: '22'
 
@@ -44,6 +46,15 @@ jobs:
         # default-enabled plugins exceeds 32,000 chars (≈ 8,000 tokens).
         # Skills in opt-in plugins (pilot-advanced, pilot-rag) are excluded from this count
         # because they are not loaded at session start unless the user opts in.
+
+      - name: Artifact count check
+        run: node scripts/count-artifacts.mjs --check
+        # Fails if skill/agent/hook counts in README.md do not match the file tree.
+        # Also writes docs/COUNTS.json for the release artifact.
+
+      - name: Routing tests
+        run: node tests/routing/run-routing-tests.mjs
+        # Verifies that key when_to_use keywords route to the expected skill within top-3.
 
       - name: Plugin validate (strict)
         run: |
