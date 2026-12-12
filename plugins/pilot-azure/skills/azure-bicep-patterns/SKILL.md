@@ -1,6 +1,6 @@
 ---
 name: azure-bicep-patterns
-description: "Reviews Bicep files for production-readiness: module decomposition vs monolithic templates
+description: "Reviews Bicep files for production-readiness: module decomposition vs monolithic templates"
 when_to_use: Bicep patterns, Bicep modules, Bicep parameterization, what-if deployment, Bicep secure parameter
 ---
 

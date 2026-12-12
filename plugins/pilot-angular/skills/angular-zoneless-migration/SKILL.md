@@ -1,6 +1,6 @@
 ---
 name: angular-zoneless-migration
-description: "Guides migration from Zone.js to Angular's zoneless change detection: bootstrapping swap
+description: "Guides migration from Zone.js to Angular's zoneless change detection: bootstrapping swap"
 when_to_use: zoneless, zone.js removal, provideZonelessChangeDetection, provideExperimentalZonelessChangeDetection
 ---
 

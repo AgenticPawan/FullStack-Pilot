@@ -1,6 +1,6 @@
 ---
 name: audit-orchestration
-description: "Four-phase security-audit orchestrator: (1) detect available scanners and mark coverage gaps; (2) run each
+description: "Four-phase security-audit orchestrator: (1) detect available scanners and mark coverage gaps; (2) run each"
 when_to_use: Invoke via /fsp-audit. Use when the user requests a security audit, vulnerability scan, OWASP review
 user-invocable: false
 disable-model-invocation: true

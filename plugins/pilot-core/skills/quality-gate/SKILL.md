@@ -1,6 +1,6 @@
 ---
 name: quality-gate
-description: "Seven-phase verification pipeline Claude runs before declaring any feature done across the full Angular/.
+description: "Seven-phase verification pipeline Claude runs before declaring any feature done across the full stack."
 when_to_use: done, ready to ship, before PR, feature complete, /fsp-verify, quality gate, final check, verify
 ---
 

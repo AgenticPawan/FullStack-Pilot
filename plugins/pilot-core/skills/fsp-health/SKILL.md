@@ -1,6 +1,6 @@
 ---
 name: fsp-health
-description: "Generate a graded A–F health report across Build, Tests, Security, Dependencies, Architecture
+description: "Generate a graded A–F health report across Build, Tests, Security, Dependencies, Architecture."
 when_to_use: /fsp-health, health report, project health, health check, grade my project, stack health
 ---
 

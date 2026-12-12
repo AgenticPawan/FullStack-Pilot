@@ -1,6 +1,6 @@
 ---
 name: dotnet-performance
-description: "Reviews ASP.NET Core and EF Core code for runtime performance regressions: sync-over-async blocking that
+description: "Reviews ASP.NET Core and EF Core code for runtime performance regressions: sync-over-async blocking that"
 when_to_use: performance review, thread pool starvation, .Result, .Wait(), blocking call, ValueTask, IAsyncEnumerable
 ---
 

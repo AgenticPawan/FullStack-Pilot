@@ -1,6 +1,6 @@
 ---
 name: project-instincts
-description: "Three-tier project learning system for multi-stack codebases. Instincts (`.claude/instincts.
+description: "Three-tier project learning system for multi-stack codebases. Instincts (`.claude/instincts."
 when_to_use: learn from this, remember this pattern, show instincts, what have you learned, list instincts
 ---
 

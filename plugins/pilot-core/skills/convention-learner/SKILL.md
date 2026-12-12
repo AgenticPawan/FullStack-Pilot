@@ -1,6 +1,6 @@
 ---
 name: convention-learner
-description: "Samples the current codebase (≤50 files, ignore lists apply) and writes detected house conventions — naming
+description: "Samples the current codebase (≤50 files, ignore lists apply) and writes detected house conventions — naming"
 when_to_use: Run via /fsp-learn --conventions or when the user asks to detect conventions, learn naming patterns
 user-invocable: false
 disable-model-invocation: true

@@ -1,6 +1,6 @@
 ---
 name: sql-performance-review
-description: "Reviews .NET + EF Core query patterns for SQL Server performance: detects non-SARGable predicates (function
+description: "Reviews .NET + EF Core query patterns for SQL Server performance: detects non-SARGable predicates (function"
 when_to_use: SQL performance, slow query, N+1, missing index, SARGable, implicit conversion, AsNoTracking, Include
 ---
 

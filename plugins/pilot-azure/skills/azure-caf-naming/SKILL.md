@@ -1,6 +1,6 @@
 ---
 name: azure-caf-naming
-description: "Enforces Azure Cloud Adoption Framework naming and tagging conventions: validates resource names match the
+description: "Enforces Azure Cloud Adoption Framework naming and tagging conventions: validates resource names match the"
 when_to_use: CAF naming, Cloud Adoption Framework, resource naming, Azure naming convention, CAF abbreviation
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: sql-migration-safety
-description: "Reviews EF Core migration files before deployment: detects destructive operations (DROP COLUMN, DROP TABLE
+description: "Reviews EF Core migration files before deployment: detects destructive operations (DROP COLUMN, DROP TABLE"
 when_to_use: EF Core migration, migration safety, DROP COLUMN, DROP TABLE, destructive migration, irreversible migration
 ---
 

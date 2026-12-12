@@ -1,6 +1,6 @@
 ---
 name: sql-data-retention-purge
-description: "Designs and audits SQL Server data retention and purge policies: temporal table SYSTEM_VERSIONING with
+description: "Designs and audits SQL Server data retention and purge policies: temporal table SYSTEM_VERSIONING with"
 when_to_use: data retention, purge, gdpr erasure, soft delete purge, temporal table cleanup, partition switch delete
 ---
 

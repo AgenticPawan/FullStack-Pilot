@@ -1,6 +1,6 @@
 ---
 name: dotnet-openapi-governance
-description: "Audits and generates versioned OpenAPI specs in ASP.NET Core: spec format
+description: "Audits and generates versioned OpenAPI specs in ASP.NET Core: spec format"
 when_to_use: openapi, swagger, nswag, swashbuckle, api spec, versioned spec, problem details, breaking change
 ---
 

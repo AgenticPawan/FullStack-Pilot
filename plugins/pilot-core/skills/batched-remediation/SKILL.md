@@ -1,6 +1,6 @@
 ---
 name: batched-remediation
-description: "Batched remediation pipeline. Reads audit findings.json, filters one severity tier (--batch P0-P3)
+description: "Batched remediation pipeline. Reads audit findings.json, filters one severity tier (--batch P0-P3)."
 when_to_use: Invoke via /fsp-fix. Use when the user asks to fix, remediate, or patch findings from a prior audit.
 user-invocable: false
 disable-model-invocation: true

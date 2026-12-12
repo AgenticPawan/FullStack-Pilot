@@ -1,6 +1,6 @@
 ---
 name: angular-performance
-description: "Angular rendering performance: OnPush change detection, zoneless (v18+ experimental, v20 stable)
+description: "Angular rendering performance: OnPush change detection, zoneless (v18+ experimental, v20 stable)"
 when_to_use: performance, change detection, OnPush, zoneless, @defer, lazy loading, code splitting, bundle size, budget
 applies_to: angular>=17
 ---

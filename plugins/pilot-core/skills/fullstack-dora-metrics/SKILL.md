@@ -1,6 +1,6 @@
 ---
 name: fullstack-dora-metrics
-description: "Instruments and baselines the four DORA metrics (deployment frequency, lead time for changes
+description: "Instruments and baselines the four DORA metrics (deployment frequency, lead time for changes)"
 when_to_use: dora metrics, deployment frequency, lead time, change failure rate, mean time to restore, mttr
 ---
 

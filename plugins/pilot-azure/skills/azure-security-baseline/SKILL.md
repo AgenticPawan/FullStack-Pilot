@@ -1,6 +1,6 @@
 ---
 name: azure-security-baseline
-description: "Checks Azure Bicep resources against the Microsoft security baseline: blocks public blob storage
+description: "Checks Azure Bicep resources against the Microsoft security baseline: blocks public blob storage"
 when_to_use: Azure security, managed identity, Key Vault, private endpoint, public storage, RBAC, least privilege
 ---
 

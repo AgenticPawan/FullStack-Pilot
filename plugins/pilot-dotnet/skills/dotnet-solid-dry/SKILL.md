@@ -1,6 +1,6 @@
 ---
 name: dotnet-solid-dry
-description: "Reviews C# for SOLID/DRY violations: god services (SRP), type-switch chains (OCP)
+description: "Reviews C# for SOLID/DRY violations: god services (SRP), type-switch chains (OCP)"
 when_to_use: SOLID principles, single responsibility, SRP violation, open closed principle, OCP, switch on type
 ---
 

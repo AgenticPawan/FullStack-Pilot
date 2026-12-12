@@ -1,6 +1,6 @@
 ---
 name: sql-injection-defense
-description: "Detects SQL injection risks in .NET + EF Core: flags FromSqlRaw with non-static string arguments
+description: "Detects SQL injection risks in .NET + EF Core: flags FromSqlRaw with non-static string arguments"
 when_to_use: SQL injection, FromSqlRaw, FromSqlInterpolated, raw SQL, stored procedure, EXEC, sp_executesql
 ---
 

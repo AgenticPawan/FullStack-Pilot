@@ -1,6 +1,6 @@
 ---
 name: stack-health
-description: "Grades the full-stack project A–F across six dimensions: Build health, Test coverage proxy, Security posture
+description: "Grades the full-stack project A–F across six dimensions: Build health, Test coverage proxy, Security posture"
 when_to_use: health check, project health, how is the project, grade my project, /fsp-health, quality report
 ---
 

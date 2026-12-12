@@ -1,6 +1,6 @@
 ---
 name: angular-security
-description: "Angular security hardening: XSS template-binding hygiene, DomSanitizer bypass policy, nonce-based CSP
+description: "Angular security hardening: XSS template-binding hygiene, DomSanitizer bypass policy, nonce-based CSP"
 when_to_use: XSS, innerHTML, DomSanitizer, CSP, Content Security Policy, Trusted Types, CSRF, cross-site scripting
 applies_to: angular
 ---
