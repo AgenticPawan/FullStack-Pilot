@@ -67,3 +67,11 @@ jobs:
         # Catches issues our custom parser tolerates (e.g. unquoted colon-space in values)
         # that would silently drop all frontmatter fields at runtime. --strict treats
         # warnings (unrecognised fields, missing metadata) as errors.
+
+      - name: Eval quality gate
+        run: node eval/score.mjs eval/baseline-findings.json --threshold=80
+        # Scores the committed baseline-findings.json against eval/tasks.json.
+        # Fails CI if recall+precision drops below 80/100 — protects against skill edits
+        # degrading reviewer detection quality. To regenerate baseline-findings.json after
+        # adding new eval tasks, run a reviewer agent against eval/sample-app and commit
+        # the output. See eval/README.md for the regeneration workflow.

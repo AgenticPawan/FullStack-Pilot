@@ -48,6 +48,11 @@ trustworthiness tooling, and ships release-engineering automation.
   pins replaced with commit SHA references (checkout v4.2.2, setup-node v4.1.0)
 - `CHANGELOG.md` this entry
 
+### Breaking
+
+None. All `/fsp-*` commands, skill IDs, hook output formats, and `plugin.json` fields are
+unchanged from 0.36.0.
+
 ### Changed
 - `plugins/pilot-core/plugin.json` bumped to 0.39.0
 - README plugin table updated to match post-Phase-3 skill counts (pilot-advanced row added)
@@ -137,6 +142,10 @@ extension, rules-catalog, MCP binding, and CI instrumentation.
   case-insensitive).
 - `validate.yml` already carries `claude plugin validate --strict` per plugin from prior session.
 
+### Breaking
+
+None. All skill IDs, hook output formats, and `plugin.json` fields are unchanged.
+
 ### Bumped
 - pilot-core: 0.33.0 (W1) → 0.34.0 (W2) → 0.35.0 (W3) → **0.36.0** (W4)
 - pilot-rag: 0.6.0 (W2) → 0.7.0 (W3) → **0.8.0** (W5)
@@ -148,6 +157,17 @@ extension, rules-catalog, MCP binding, and CI instrumentation.
 ---
 
 ## pilot-core 0.30.0, pilot-rag 0.5.0 — 2026-07-19 (Phase 1 — spec alignment)
+
+### Breaking
+
+**pilot-core:** Removed 10 `commands/fsp-*.md` files. If any of your custom hooks or
+scripts reference these paths directly (e.g. `commands/fsp-build.md`), update them to
+the equivalent `skills/fsp-build/SKILL.md`. The `/fsp-*` slash-command routes are
+unchanged — users invoking commands via the Skill tool are unaffected.
+
+**pilot-rag:** `defaultEnabled` changed from `true` (implicit) to `false` (explicit).
+Existing installations that relied on pilot-rag loading automatically must now opt in:
+`/plugin install pilot-rag@fullstack-pilot`.
 
 ### pilot-core 0.30.0
 

@@ -1,10 +1,35 @@
 # FullStack Pilot
 
-> 175 governance skills and 28 agents for [Claude Code](https://claude.ai/code) — Angular · .NET · SQL Server · Azure
+> 186 governance skills and 28 agents for [Claude Code](https://claude.ai/code) — Angular · .NET · SQL Server · Azure
 
 <p align="center">
   <img src="docs/architecture.svg" alt="FullStack Pilot architecture diagram" width="900">
 </p>
+
+## Quickstart
+
+```shell
+# 1. Register and install
+/plugin marketplace add AgenticPawan/FullStack-Pilot
+/plugin install pilot-core@fullstack-pilot
+/plugin install pilot-dotnet@fullstack-pilot   # add others for your stack
+exit   # then: claude
+
+# 2. Detect your stack
+/fsp-init                       # writes .claude/pilot/stack-profile.json
+
+# 3. First audit
+/fsp-audit                      # writes AUDIT-REPORT.md + findings.json
+
+# 4. Fix P0 findings on a reviewable branch
+/fsp-fix --batch P0
+
+# 5. Add reviewer agents to your PR workflow
+@dotnet-reviewer / @angular-reviewer / @sql-reviewer / @infra-reviewer
+```
+
+See [docs/QUICKSTART.md](docs/QUICKSTART.md) for the full walkthrough and
+[docs/SKILLS-MAP.md](docs/SKILLS-MAP.md) for a topic-to-skill lookup.
 
 ## The problem
 
@@ -38,6 +63,13 @@ exit   # then: claude
 # or load a single plugin directly:
 # claude --plugin-dir ./plugins/pilot-core
 ```
+
+## Versioning
+
+Plugins are on **0.x** during the initial public phase. Minor versions (`0.x → 0.x+1`) may
+include breaking changes — check the `### Breaking` section in [CHANGELOG.md](CHANGELOG.md)
+before upgrading. Patch versions are always backward-compatible. See [docs/MIGRATION.md](docs/MIGRATION.md)
+for upgrade steps per scenario.
 
 ## The governance pipeline
 
@@ -209,6 +241,21 @@ If `/fsp-init` detects Angular 15/16 or .NET 6/7 it prints an EOL advisory rathe
 | [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) | PR process, skill authoring guide |
 | [SECURITY.md](SECURITY.md) | Vulnerability reporting |
 | [CHANGELOG.md](CHANGELOG.md) | Release history |
+
+## Contributing & community
+
+Contributions welcome — especially SQL Server DBA expertise, Azure networking depth, and
+eval harness improvements. See [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) for the PR
+process and [docs/GOVERNANCE.md](docs/GOVERNANCE.md) for decision-making and the path to
+co-maintainer. Open items are in [docs/ROADMAP.md](docs/ROADMAP.md).
+
+| Doc | What's in it |
+|---|---|
+| [docs/GOVERNANCE.md](docs/GOVERNANCE.md) | Project scope, decision model, RFC process, co-maintainer path |
+| [docs/ROADMAP.md](docs/ROADMAP.md) | Planned items, `[seeking contributor]` open items |
+| [docs/MIGRATION.md](docs/MIGRATION.md) | Upgrade steps for each breaking change scenario |
+| [docs/QUICKSTART.md](docs/QUICKSTART.md) | Full getting-started walkthrough |
+| [docs/SKILLS-MAP.md](docs/SKILLS-MAP.md) | Topic-to-skill lookup across all 180+ skills |
 
 ## License
 

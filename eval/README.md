@@ -41,6 +41,34 @@ cases confirms the ≥15-point recall gain required by the remediation plan.
 
 ---
 
+## CI quality gate (`baseline-findings.json`)
+
+`eval/baseline-findings.json` is a committed golden-output file: 10 findings that correctly
+match the 10 review tasks (T-001 through T-010) in `tasks.json`. CI runs:
+
+```bash
+node eval/score.mjs eval/baseline-findings.json --threshold=80
+```
+
+This gate is **deterministic** — it does not call the AI. It verifies the scorer logic and
+the baseline file are consistent. If you edit `tasks.json` (add tasks, change patterns) or
+add new seeded defects to the sample-app, regenerate the baseline:
+
+```bash
+# 1. Run a reviewer session against the sample-app and save findings
+#    (use @dotnet-reviewer, @angular-reviewer, @sql-reviewer, @infra-reviewer in a Claude Code session)
+# 2. Save the output as a findings.json and score it to confirm ≥80:
+node eval/score.mjs <new-findings.json>
+# 3. When satisfied, overwrite the committed baseline:
+cp <new-findings.json> eval/baseline-findings.json
+# 4. Commit: feat(eval): update baseline findings for <reason>
+```
+
+The `--threshold=80` gate ensures that any change reducing coverage below 80/100 is caught
+in CI before it ships. Raise the threshold as skill quality improves.
+
+---
+
 ## Alternative: manual findings scorer
 
 If you prefer the original `/fsp-audit` approach, generate a findings JSON and score it manually.

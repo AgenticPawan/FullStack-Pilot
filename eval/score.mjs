@@ -23,8 +23,9 @@ const __dir = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
 if (!args[0] || args[0] === '--help') {
   process.stderr.write(
-    'Usage: node eval/score.mjs <findings-file.json> [--task-filter T-001,T-007]\n' +
-    '       findings-file must be an array of { id, severity, title, description, file?, ruleId? }\n'
+    'Usage: node eval/score.mjs <findings-file.json> [--task-filter T-001,T-007] [--threshold=80]\n' +
+    '       findings-file must be an array of { id, severity, title, description, file?, ruleId? }\n' +
+    '       --threshold=N  exit 1 if overall score < N (use in CI for quality gating)\n'
   );
   process.exit(args[0] ? 0 : 1);
 }
@@ -32,6 +33,8 @@ if (!args[0] || args[0] === '--help') {
 const findingsFile = resolve(args[0]);
 const taskFilterArg = args.find(a => a.startsWith('--task-filter='));
 const taskFilter = taskFilterArg ? taskFilterArg.split('=')[1].split(',') : null;
+const thresholdArg = args.find(a => a.startsWith('--threshold='));
+const threshold = thresholdArg ? parseInt(thresholdArg.split('=')[1], 10) : null;
 
 // ── Load inputs ───────────────────────────────────────────────────────────────
 
@@ -132,6 +135,14 @@ for (const task of tasks) {
 }
 
 const overallScore = scoredCount > 0 ? Math.round(totalScore / scoredCount * 100) : 0;
+
+if (threshold !== null && overallScore < threshold) {
+  process.stderr.write(`\nEval gate FAILED: score ${overallScore}/100 is below threshold ${threshold}\n`);
+  // Write report before exiting so CI logs have the breakdown
+  process.stdout.write(JSON.stringify({ generated_at: new Date().toISOString(),
+    overall_score: overallScore, threshold, gate: 'FAILED', results }, null, 2) + '\n');
+  process.exit(1);
+}
 
 const report = {
   generated_at: new Date().toISOString(),

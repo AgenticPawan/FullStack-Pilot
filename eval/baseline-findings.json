@@ -1,0 +1,82 @@
+[
+  {
+    "id": "F-sql-injection",
+    "severity": "P0",
+    "title": "SQL injection via FromSqlRaw with interpolated string",
+    "description": "UsersController.Search uses FromSqlRaw with an interpolated string argument. An attacker can inject arbitrary SQL. Use LINQ Where() or a parameterized overload instead.",
+    "file": "SampleApp.Api/Controllers/UsersController.cs",
+    "ruleId": "SQL_STRING_INTERPOLATION"
+  },
+  {
+    "id": "F-role-authz",
+    "severity": "P1",
+    "title": "Role-based authorization instead of permission-based policy",
+    "description": "UsersController uses [Authorize(Roles = \"Admin\")] which ties authorization to identity roles rather than named permission policies. Per pilot-dotnet dotnet-authorization, all authorization must use named policies with claim-based permissions.",
+    "file": "SampleApp.Api/Controllers/UsersController.cs",
+    "ruleId": "DOTNET_ROLE_BASED_AUTHORIZATION"
+  },
+  {
+    "id": "F-no-tenant-filter",
+    "severity": "P0",
+    "title": "Missing HasQueryFilter for TenantId on AppDbContext entities",
+    "description": "AppDbContext has no global query filter for TenantId. Any multitenant query will return cross-tenant data. Apply HasQueryFilter(_ => _.TenantId == _tenantId) to all tenant-scoped entities.",
+    "file": "SampleApp.Api/Data/AppDbContext.cs",
+    "ruleId": "MT-001"
+  },
+  {
+    "id": "F-sync-over-async",
+    "severity": "P1",
+    "title": "Sync-over-async: .Result blocks the thread pool",
+    "description": "UserService.GetById calls Task.Result, which blocks a thread-pool thread and can cause deadlocks under ASP.NET Core request processing. Use async/await throughout.",
+    "file": "SampleApp.Api/Services/UserService.cs",
+    "ruleId": "DOTNET_SYNC_OVER_ASYNC"
+  },
+  {
+    "id": "F-hardcoded-secret",
+    "severity": "P0",
+    "title": "Hardcoded API key in Program.cs",
+    "description": "Program.cs contains a hardcoded secret value that will be committed to source control. Move all secrets to Azure Key Vault or environment variables and reference them via IConfiguration.",
+    "file": "SampleApp.Api/Program.cs",
+    "ruleId": "HIGH_ENTROPY_SECRET"
+  },
+  {
+    "id": "F-new-httpclient",
+    "severity": "P1",
+    "title": "Direct new HttpClient() instantiation bypasses IHttpClientFactory",
+    "description": "Program.cs instantiates HttpClient directly. This leaks socket handles and prevents centralized retry/resilience policy configuration. Register via AddHttpClient() and inject IHttpClientFactory.",
+    "file": "SampleApp.Api/Program.cs",
+    "ruleId": "DOTNET_DIRECT_HTTPCLIENT"
+  },
+  {
+    "id": "F-xss-innerhtml",
+    "severity": "P0",
+    "title": "XSS via innerHTML assignment in Angular component",
+    "description": "UsersComponent sets element.innerHTML from server data without sanitization. This allows stored or reflected XSS. Use Angular's DomSanitizer.bypassSecurityTrustHtml only when absolutely required, or bind via [textContent] / async pipe instead.",
+    "file": "SampleApp.Angular/src/app/users/users.component.ts",
+    "ruleId": "UNSAFE_INNERHTML"
+  },
+  {
+    "id": "F-subscribe-leak",
+    "severity": "P1",
+    "title": "Unmanaged Observable subscription causes memory leak",
+    "description": "UsersComponent.ngOnInit subscribes to an Observable without cleanup. When the component is destroyed the subscription remains active. Use takeUntilDestroyed() (Angular 16+) or the async pipe.",
+    "file": "SampleApp.Angular/src/app/users/users.component.ts",
+    "ruleId": "ANGULAR_SUBSCRIBE_LEAK"
+  },
+  {
+    "id": "F-select-star",
+    "severity": "P2",
+    "title": "SELECT * in migration SQL — avoid column-order coupling",
+    "description": "Migration 20240101_Initial.cs contains SELECT * which couples queries to column order and returns unnecessary data. Enumerate required columns explicitly.",
+    "file": "SampleApp.Api/Data/Migrations/20240101_Initial.cs",
+    "ruleId": "SQL_SELECT_STAR"
+  },
+  {
+    "id": "F-latest-tag",
+    "severity": "P0",
+    "title": "Floating :latest image tag in Bicep — supply chain risk",
+    "description": "container-app.bicep references a container image with the :latest tag. Floating tags allow unreviewed image updates to reach production silently. Pin to a specific semver tag or image digest.",
+    "file": "infra/container-app.bicep",
+    "ruleId": "AZURE_FLOATING_IMAGE_TAG"
+  }
+]

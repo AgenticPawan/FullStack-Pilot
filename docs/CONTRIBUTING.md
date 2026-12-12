@@ -94,3 +94,36 @@ chore: bump versions in marketplace.json or plugin.json
 If you're proposing a governance rule rather than a full skill, use the
 `rule-proposal` issue template — it asks for the citation and evidence requirements
 above before any code is written.
+
+---
+
+## External contributors
+
+New here? Welcome. This section covers what to expect.
+
+### How to claim an open item
+
+1. Check [docs/ROADMAP.md](ROADMAP.md) for items marked `[seeking contributor]`
+2. Open a GitHub issue: "Claiming: `<item name>`" to avoid duplicate work
+3. The maintainer will acknowledge within 7 business days (usually sooner)
+
+### How to get help
+
+Open a GitHub Discussion (not an issue) for questions about skill authoring, hook
+conventions, or the eval harness. Issues are for bug reports and rule proposals.
+
+### Review turnaround
+
+The maintainer targets a first-review response within **7 business days** of a PR opening.
+If you haven't heard back after 7 days, comment on the PR to bump visibility.
+
+### Path to reviewer / maintainer
+
+See [docs/GOVERNANCE.md](GOVERNANCE.md) for the criteria. The short version: 3+ merged PRs
+across different areas, familiarity with the CI contract, availability for reviews.
+
+### Backlog and project planning
+
+The roadmap at [docs/ROADMAP.md](ROADMAP.md) is the source of truth for planned work. If
+you want to propose an item not on the roadmap, open an issue first to align on scope
+before writing code — it prevents duplicate effort and misaligned PRs.
