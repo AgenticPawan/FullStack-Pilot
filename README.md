@@ -1,6 +1,6 @@
 # FullStack Pilot
 
-> 174 governance skills and 28 agents for [Claude Code](https://claude.ai/code) — Angular · .NET · SQL Server · Azure
+> 175 governance skills and 28 agents for [Claude Code](https://claude.ai/code) — Angular · .NET · SQL Server · Azure
 
 <p align="center">
   <img src="docs/architecture.svg" alt="FullStack Pilot architecture diagram" width="900">
@@ -10,7 +10,7 @@
 
 Teams using Claude Code for full-stack Microsoft apps keep re-inventing the same rules: every `CLAUDE.md` hand-rolls the same auth pattern, the same "parameterized queries only" SQL convention, the same "no role checks — permissions only" guard. When those rules drift between projects or a new developer skips one, production gets a bug or a compliance finding.
 
-FullStack Pilot ships those rules as 174 versioned, stack-specific skills and 28 agents. Every new project starts from a consistent governance baseline rather than a blank slate.
+FullStack Pilot ships those rules as 175 versioned, stack-specific skills and 28 agents. Every new project starts from a consistent governance baseline rather than a blank slate.
 
 ## Install
 
@@ -142,7 +142,7 @@ pilot-core ships 16 hook scripts covering every hook event type; pilot-sql adds 
 |---|---|---|
 | `SessionStart` | `manifest-freshness.js` | SHA-256 diffs `pilot-rag/INGESTION_MANIFEST.md` against the hash stored in `${CLAUDE_PLUGIN_DATA}`; emits an advisory if the manifest changed since the last ingest run |
 
-Security hooks (`secret-guard`, `dangerous-patterns`) live only in pilot-core. Every stack plugin declares `"dependencies": [{"name": "pilot-core"}]`, so the enforcement floor is always present regardless of which plugins are installed.
+Security hooks (`secret-guard`, `dangerous-patterns`) live only in pilot-core. Every stack plugin declares `"dependencies": [{"name": "pilot-core"}]`, so this code-review and delivery-aid layer is always present regardless of which plugins are installed.
 
 ## MCP servers
 
@@ -193,7 +193,7 @@ If `/fsp-init` detects Angular 15/16 or .NET 6/7 it prints an EOL advisory rathe
 | [docs/pilot-angular.md](docs/pilot-angular.md) · [pilot-dotnet.md](docs/pilot-dotnet.md) · [pilot-sql.md](docs/pilot-sql.md) · [pilot-azure.md](docs/pilot-azure.md) · [pilot-rag.md](docs/pilot-rag.md) | Per-plugin skill index and standard-ID catalog |
 | [CLAUDE.md](CLAUDE.md) | Plugin layout conventions, skill authoring, hooks, commit format |
 | [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) | PR process, skill authoring guide |
-| [docs/SECURITY.md](docs/SECURITY.md) | Vulnerability reporting |
+| [SECURITY.md](SECURITY.md) | Vulnerability reporting |
 | [CHANGELOG.md](CHANGELOG.md) | Release history |
 
 ## License
