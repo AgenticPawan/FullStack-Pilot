@@ -1,7 +1,7 @@
 ---
 name: dotnet-observability
-description: Reviews ASP.NET Core observability setup. Flags missing /health/live and /health/ready endpoints needed for Kubernetes/Azure Container Apps rolling deployments, missing OpenTelemetry tracing/metrics wiring, correlation IDs not attached to distributed traces, readiness checks that don't distinguish liveness from real dependency health, and high-cardinality/PII data logged as trace attributes without redaction. Outputs findings with pilot-dotnet observability standard IDs.
-when_to_use: health check, IHealthCheck, liveness probe, readiness probe, OpenTelemetry, distributed tracing, Activity, AddOpenTelemetry, Application Insights, OTLP exporter, correlation id trace, metrics, span attributes, telemetry sampling
+description: Reviews ASP.NET Core observability setup. Flags missing /health/live and /health/ready endpoints needed for
+when_to_use: health check, IHealthCheck, liveness probe, readiness probe, OpenTelemetry, distributed tracing, Activity
 ---
 
 ## Standard IDs

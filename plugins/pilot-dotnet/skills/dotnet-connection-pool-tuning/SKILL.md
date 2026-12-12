@@ -1,7 +1,7 @@
 ---
 name: dotnet-connection-pool-tuning
-description: Reviews database connection-pool sizing and exhaustion monitoring — a distinct failure mode from dotnet-resilience's retry/circuit-breaker policies, which handle a connection failing, not a pool running out of connections to hand out in the first place. Flags no explicit Max Pool Size tuned to expected concurrency, no monitoring/alerting on pool exhaustion, connections held open longer than the unit of work requires, and HttpClient/database connections not scoped correctly for the hosting model. Outputs findings with pilot-dotnet connection-pool-tuning standard IDs.
-when_to_use: connection pool, Max Pool Size, Min Pool Size, pool exhaustion, SqlConnection pooling, DbContext lifetime, connection leak, pool timeout, concurrent connections
+description: Reviews database connection-pool sizing and exhaustion monitoring — a distinct failure mode from
+when_to_use: connection pool, Max Pool Size, Min Pool Size, pool exhaustion, SqlConnection pooling, DbContext lifetime
 ---
 
 ## Standard IDs

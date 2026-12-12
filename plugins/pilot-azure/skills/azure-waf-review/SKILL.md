@@ -1,7 +1,7 @@
 ---
 name: azure-waf-review
-description: Applies the Azure Well-Architected Framework five-pillar checklist (Reliability, Security, Cost Optimization, Operational Excellence, Performance Efficiency) to Bicep files and GitHub Actions workflows detected in stack-profile.json. Outputs findings with WAF pillar IDs (WAF-REL, WAF-SEC, WAF-COST, WAF-OPS, WAF-PERF) and Microsoft Learn references. Uses the microsoft-learn MCP server when available for live documentation lookups.
-when_to_use: Well-Architected Framework, WAF review, Azure reliability, Azure security pillar, cost optimization, operational excellence, performance efficiency, Bicep review, Azure architecture review, WAF assessment
+description: Applies the Azure Well-Architected Framework five-pillar checklist (Reliability, Security, Cost Optimization
+when_to_use: Well-Architected Framework, WAF review, Azure reliability, Azure security pillar, cost optimization
 ---
 
 > **"WAF" here means Well-Architected Framework, not Web Application Firewall.** The edge

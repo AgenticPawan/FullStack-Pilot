@@ -1,7 +1,7 @@
 ---
 name: dotnet-testing
-description: Reviews ASP.NET Core test suite architecture. Flags hand-rolled WebApplicationFactory setup duplicated per test class instead of a shared fixture/collection, integration tests run against a mocked DbContext or EF Core's in-memory provider instead of a real SQL Server instance via Testcontainers, ad-hoc test data literals scattered per test instead of shared builders, and an undocumented policy for what gets faked versus what must be real in test doubles. Outputs findings with pilot-dotnet testing standard IDs.
-when_to_use: WebApplicationFactory, integration test, Testcontainers, EF Core in-memory provider, test data builder, object mother, test fixture, xUnit collection fixture, mocking policy, test double, IClassFixture
+description: Reviews ASP.NET Core test suite architecture. Flags hand-rolled WebApplicationFactory setup duplicated per
+when_to_use: WebApplicationFactory, integration test, Testcontainers, EF Core in-memory provider, test data builder
 ---
 
 ## Standard IDs

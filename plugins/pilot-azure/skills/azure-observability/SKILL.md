@@ -1,7 +1,7 @@
 ---
 name: azure-observability
-description: Reviews Azure observability design beyond the WAF-OPS pillar checklist. Flags missing centralized Log Analytics workspace design (per-resource-group workspaces instead of one shared workspace with RBAC), Application Insights sampling left at defaults for high-volume APIs, no alert rules/action groups defined for critical resources, and diagnostic settings not routed to the central workspace. Outputs findings with pilot-azure observability standard IDs.
-when_to_use: Log Analytics workspace, Application Insights sampling, alert rule, action group, diagnostic settings, Azure Monitor, KQL query pack, workspace design, ingestion cost, sampling percentage
+description: Reviews Azure observability design beyond the WAF-OPS pillar checklist.
+when_to_use: Log Analytics workspace, Application Insights sampling, alert rule, action group, diagnostic settings
 ---
 
 ## Standard IDs

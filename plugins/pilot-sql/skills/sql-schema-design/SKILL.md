@@ -1,7 +1,7 @@
 ---
 name: sql-schema-design
-description: Reviews foundational SQL Server schema design before migration-safety, performance, or injection-defense checks even apply. Flags inconsistent table/column naming conventions, an undocumented surrogate-vs-natural key strategy, missing foreign key constraints enforced only in application code, missing NOT NULL/CHECK constraints on columns with a bounded business domain, stored procedures/views not checked into source control, and unbounded NVARCHAR(MAX) columns on well-known bounded domains. Outputs findings with sql-schema-design standard IDs.
-when_to_use: schema design, table naming convention, primary key strategy, surrogate key, natural key, foreign key constraint, NOT NULL constraint, CHECK constraint, stored procedure source control, NVARCHAR(MAX), column length, database normalization, DDL review
+description: Reviews foundational SQL Server schema design before migration-safety, performance
+when_to_use: schema design, table naming convention, primary key strategy, surrogate key, natural key
 ---
 
 ## Standard IDs

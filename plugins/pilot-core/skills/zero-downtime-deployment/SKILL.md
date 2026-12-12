@@ -1,7 +1,7 @@
 ---
 name: zero-downtime-deployment
-description: Reviews the migration-to-deploy seam — is a schema change safe while N-1 and N app versions run at once during a rolling deploy? Flags destructive changes shipped with their own code instead of expand/contract, migrations not backward-compatible with N-1, table-locking migrations causing downtime, and migration/rollout not sequenced in CI. Outputs zero-downtime-deployment standard IDs.
-when_to_use: zero downtime deployment, expand contract migration, parallel change, rolling deploy, blue green deploy, backward compatible migration, N-1 compatibility, drop column safety, rename column migration, add NOT NULL column default, online index build, locking migration, table lock backfill, migration ordering CI, deploy gate migration, schema change during deploy, breaking schema change, two-phase migration
+description: Reviews the migration-to-deploy seam — is a schema change safe while N-1 and N app versions run at once
+when_to_use: zero downtime deployment, expand contract migration, parallel change, rolling deploy, blue green deploy
 ---
 
 ## Standard IDs

@@ -57,6 +57,14 @@
       "author": { "name": "FullStack Pilot Contributors" },
       "license": "MIT",
       "keywords": ["rag", "retrieval", "self-hosted", "provider-agnostic", "qdrant", "ollama"]
+    },
+    {
+      "name": "pilot-advanced",
+      "source": "./plugins/pilot-advanced",
+      "description": "Optional deep-specialisation skills: GraphQL, gRPC, chaos engineering, Saga orchestration, YARP gateway, Aspire, DAST security scanning, SignalR scale-out, AKS governance, SQL HADR/failover, temporal tables and CDC, Angular SSR, PWA/offline, visual-regression, ngrx state, landing-zone topology, multi-region DR, and more. Install when your project uses these areas. Opt-in; requires pilot-core.",
+      "author": { "name": "FullStack Pilot Contributors" },
+      "license": "MIT",
+      "keywords": ["grpc", "graphql", "chaos", "saga", "dast", "aspire", "yarp", "aks", "hadr"]
     }
   ]
 }

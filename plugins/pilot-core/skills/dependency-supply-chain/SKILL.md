@@ -1,7 +1,7 @@
 ---
 name: dependency-supply-chain
-description: Defines the triage and patch-cadence policy layered over audit-orchestration's raw dotnet/npm vulnerability scanner output. Flags no severity-to-patch-cadence SLA, direct dependencies pinned to a floating/wildcard version range, no private-feed/allow-list policy for third-party packages, and no SBOM generated for release artifacts. Outputs findings with pilot-core dependency-supply-chain standard IDs.
-when_to_use: dependency vulnerability, npm audit, dotnet list package vulnerable, SBOM, software bill of materials, patch cadence, version pinning, floating version, private NuGet feed, private npm registry, Dependabot, transitive dependency, supply chain security
+description: Defines the triage and patch-cadence policy layered over audit-orchestration's raw dotnet/npm vulnerability
+when_to_use: dependency vulnerability, npm audit, dotnet list package vulnerable, SBOM, software bill of materials
 ---
 
 ## Standard IDs

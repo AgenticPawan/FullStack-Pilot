@@ -1,7 +1,7 @@
 ---
 name: dotnet-di-modules
-description: Reviews ASP.NET Core dependency-injection structure for a clean, modular Program.cs. Flags feature registration inlined directly into Program.cs instead of a per-module IServiceCollection extension method, a module reaching into another module's internals, infra bootstrap mixed with feature-module registration with no clear ordering, and module registration duplicated between Program.cs and test host setup. Outputs findings with pilot-dotnet di-modules standard IDs.
-when_to_use: Program.cs, dependency injection, IServiceCollection extension, AddModule, composition root, DI per module, clean Program.cs, WebApplicationBuilder, service registration, module boundary, WebApplicationFactory, minimal hosting model
+description: Reviews ASP.NET Core dependency-injection structure for a clean, modular Program.cs.
+when_to_use: Program.cs, dependency injection, IServiceCollection extension, AddModule, composition root, DI per module
 ---
 
 ## Standard IDs

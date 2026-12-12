@@ -1,7 +1,7 @@
 ---
 name: angular-multi-layout
-description: Reviews multi-layout Angular shells (header nav vs sidebar nav, switchable per user/tenant/preference) for a centralized layout component, a layout-selection service, persisted layout preference, responsive sidebar collapse, and a single shared navigation-model consumed by every layout variant.
-when_to_use: multi layout, layout switcher, shell component, header layout, sidebar layout, top nav vs sidebar, layout preference, LayoutService, navigation model, responsive sidebar, mobile drawer, collapse sidebar, duplicated nav menu, per-tenant layout, switchable UI shell
+description: Reviews multi-layout Angular shells (header nav vs sidebar nav
+when_to_use: multi layout, layout switcher, shell component, header layout, sidebar layout, top nav vs sidebar
 applies_to: angular>=17
 ---
 

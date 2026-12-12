@@ -1,7 +1,7 @@
 ---
 name: angular-lint-governance
-description: Reviews ongoing ESLint/Prettier enforcement in CI — distinct from angular-upgrade-path's one-time TSLint migration. Flags ESLint not run as a required CI gate, missing @angular-eslint template linting, ESLint/Prettier conflicts without eslint-config-prettier, no husky + lint-staged pre-commit hook, blanket eslint-disable comments, and no warning-vs-error severity policy. Outputs pilot-angular lint-governance standard IDs.
-when_to_use: ESLint, eslint config, angular-eslint, CI lint gate, required check, Prettier, eslint-config-prettier, husky, lint-staged, pre-commit hook, eslint-disable, blanket disable, lint severity, warning vs error, lint policy, template linting
+description: Reviews ongoing ESLint/Prettier enforcement in CI — distinct from angular-upgrade-path's one-time TSLint
+when_to_use: ESLint, eslint config, angular-eslint, CI lint gate, required check, Prettier, eslint-config-prettier, husky
 applies_to: angular
 ---
 

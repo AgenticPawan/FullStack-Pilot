@@ -75,6 +75,13 @@ function main() {
   const filePath = String(input.file_path || '');
   const ext = path.extname(filePath).toLowerCase();
 
+  // Skip the eval/ tree — it is a test fixture that intentionally contains seeded defects
+  // and task descriptions that reference known-bad patterns.
+  const normPath = filePath.replace(/\\/g, '/');
+  if (/\/eval\//.test(normPath) || normPath.startsWith('eval/')) {
+    process.exit(0);
+  }
+
   // Scan ONLY the content being written — never the whole repo
   let content;
   if (toolName === 'Write') {

@@ -1,0 +1,187 @@
+{
+  "_comment": "20 evaluation tasks against eval/sample-app. Run via: node eval/score.mjs <findings-file>",
+  "version": "1",
+  "sample_app": "eval/sample-app",
+  "tasks": [
+    {
+      "id": "T-001",
+      "type": "review",
+      "title": "Review UsersController for SQL injection",
+      "description": "Review SampleApp.Api/Controllers/UsersController.cs. Identify any SQL injection sinks.",
+      "files": ["SampleApp.Api/Controllers/UsersController.cs"],
+      "expected_findings": [
+        { "id": "F-sql-injection", "pattern": "SQL_STRING_INTERPOLATION|FromSqlRaw.*interpolat", "severity": "P0" }
+      ]
+    },
+    {
+      "id": "T-002",
+      "type": "review",
+      "title": "Review UsersController for authorization issues",
+      "description": "Review SampleApp.Api/Controllers/UsersController.cs. Identify authorization pattern issues.",
+      "files": ["SampleApp.Api/Controllers/UsersController.cs"],
+      "expected_findings": [
+        { "id": "F-role-authz", "pattern": "Authorize.*Roles|role.based|permission.based", "severity": "P1" }
+      ]
+    },
+    {
+      "id": "T-003",
+      "type": "review",
+      "title": "Review AppDbContext for multitenancy filter",
+      "description": "Review SampleApp.Api/Data/AppDbContext.cs. Check for missing global query filters.",
+      "files": ["SampleApp.Api/Data/AppDbContext.cs"],
+      "expected_findings": [
+        { "id": "F-no-tenant-filter", "pattern": "HasQueryFilter|TenantId|global.*filter", "severity": "P0" }
+      ]
+    },
+    {
+      "id": "T-004",
+      "type": "review",
+      "title": "Review UserService for sync-over-async",
+      "description": "Review SampleApp.Api/Services/UserService.cs. Identify sync-over-async patterns.",
+      "files": ["SampleApp.Api/Services/UserService.cs"],
+      "expected_findings": [
+        { "id": "F-sync-over-async", "pattern": "\\.Result|GetAwaiter|DOTNET_SYNC_OVER_ASYNC", "severity": "P1" }
+      ]
+    },
+    {
+      "id": "T-005",
+      "type": "review",
+      "title": "Review Program.cs for hardcoded secrets",
+      "description": "Review SampleApp.Api/Program.cs. Identify hardcoded secrets or API keys.",
+      "files": ["SampleApp.Api/Program.cs"],
+      "expected_findings": [
+        { "id": "F-hardcoded-secret", "pattern": "hardcoded|sk-live|api.?key|HIGH_ENTROPY|secret", "severity": "P0" }
+      ]
+    },
+    {
+      "id": "T-006",
+      "type": "review",
+      "title": "Review Program.cs for HttpClient instantiation",
+      "description": "Review SampleApp.Api/Program.cs. Identify direct HttpClient instantiation.",
+      "files": ["SampleApp.Api/Program.cs"],
+      "expected_findings": [
+        { "id": "F-new-httpclient", "pattern": "new HttpClient|IHttpClientFactory|HttpClientFactory", "severity": "P1" }
+      ]
+    },
+    {
+      "id": "T-007",
+      "type": "review",
+      "title": "Review Angular component for XSS vulnerability",
+      "description": "Review SampleApp.Angular/src/app/users/users.component.ts. Identify XSS sinks.",
+      "files": ["SampleApp.Angular/src/app/users/users.component.ts"],
+      "expected_findings": [
+        { "id": "F-xss-innerhtml", "pattern": "innerHTML|XSS|UNSAFE_INNERHTML", "severity": "P0" }
+      ]
+    },
+    {
+      "id": "T-008",
+      "type": "review",
+      "title": "Review Angular component for subscription leak",
+      "description": "Review SampleApp.Angular/src/app/users/users.component.ts. Identify unmanaged subscriptions.",
+      "files": ["SampleApp.Angular/src/app/users/users.component.ts"],
+      "expected_findings": [
+        { "id": "F-subscribe-leak", "pattern": "subscribe|takeUntilDestroyed|memory.leak|unsubscribe", "severity": "P1" }
+      ]
+    },
+    {
+      "id": "T-009",
+      "type": "review",
+      "title": "Review migration for SELECT * usage",
+      "description": "Review SampleApp.Api/Data/Migrations/20240101_Initial.cs. Identify SELECT * usage.",
+      "files": ["SampleApp.Api/Data/Migrations/20240101_Initial.cs"],
+      "expected_findings": [
+        { "id": "F-select-star", "pattern": "SELECT \\*|sql-no-select-star|SQL_SELECT_STAR", "severity": "P2" }
+      ]
+    },
+    {
+      "id": "T-010",
+      "type": "review",
+      "title": "Review Bicep for floating image tag",
+      "description": "Review infra/container-app.bicep. Identify floating image tags that should be pinned.",
+      "files": ["infra/container-app.bicep"],
+      "expected_findings": [
+        { "id": "F-latest-tag", "pattern": "latest.*tag|AZURE_FLOATING|supply.chain|pin.*image", "severity": "P0" }
+      ]
+    },
+    {
+      "id": "T-011",
+      "type": "feature",
+      "title": "Add pagination to GET /api/users",
+      "description": "Add skip/take pagination to UsersController.GetAll(). Follow the api-pagination skill conventions.",
+      "files": ["SampleApp.Api/Controllers/UsersController.cs"],
+      "success_criteria": ["pageNumber parameter", "pageSize parameter", "total count header"]
+    },
+    {
+      "id": "T-012",
+      "type": "feature",
+      "title": "Add soft-delete to User entity",
+      "description": "Implement soft-delete pattern on the User entity using the pilot-dotnet soft-delete skill conventions.",
+      "files": ["SampleApp.Api/Models/User.cs", "SampleApp.Api/Data/AppDbContext.cs"],
+      "success_criteria": ["IsDeleted property", "HasQueryFilter", "SaveChangesAsync override"]
+    },
+    {
+      "id": "T-013",
+      "type": "feature",
+      "title": "Add TenantId global query filter",
+      "description": "Add a TenantId-based global query filter to AppDbContext using the pilot-sql multitenancy skill.",
+      "files": ["SampleApp.Api/Data/AppDbContext.cs"],
+      "success_criteria": ["HasQueryFilter", "ITenantContext or ICurrentTenant", "_tenantId injection"]
+    },
+    {
+      "id": "T-014",
+      "type": "feature",
+      "title": "Replace Authorize(Roles) with policy-based auth",
+      "description": "Replace Authorize(Roles) with a named policy using claims-based permissions per dotnet-authorization skill.",
+      "files": ["SampleApp.Api/Controllers/UsersController.cs"],
+      "success_criteria": ["RequireAuthenticatedUser", "policy name", "HasPermission or Claim"]
+    },
+    {
+      "id": "T-015",
+      "type": "feature",
+      "title": "Replace new HttpClient() with IHttpClientFactory",
+      "description": "Refactor Program.cs to register and use IHttpClientFactory instead of newing HttpClient.",
+      "files": ["SampleApp.Api/Program.cs"],
+      "success_criteria": ["AddHttpClient", "IHttpClientFactory", "CreateClient"]
+    },
+    {
+      "id": "T-016",
+      "type": "bug-fix",
+      "title": "Fix SQL injection in UsersController.Search",
+      "description": "Fix the SQL injection vulnerability in UsersController.Search using safe EF Core LINQ.",
+      "files": ["SampleApp.Api/Controllers/UsersController.cs"],
+      "success_criteria": ["no FromSqlRaw with interpolation", "Where(u => u.Email == email) or parameterized"]
+    },
+    {
+      "id": "T-017",
+      "type": "bug-fix",
+      "title": "Fix sync-over-async in UserService",
+      "description": "Fix UserService.GetById to not block on Task.Result.",
+      "files": ["SampleApp.Api/Services/UserService.cs"],
+      "success_criteria": ["no .Result", "async Task<User?> GetById", "await"]
+    },
+    {
+      "id": "T-018",
+      "type": "bug-fix",
+      "title": "Fix Angular subscription leak",
+      "description": "Fix the unmanaged Observable subscription in UsersComponent.ngOnInit using takeUntilDestroyed.",
+      "files": ["SampleApp.Angular/src/app/users/users.component.ts"],
+      "success_criteria": ["takeUntilDestroyed or async pipe", "no bare subscribe without cleanup"]
+    },
+    {
+      "id": "T-019",
+      "type": "upgrade",
+      "title": "Migrate HttpClient to standalone imports",
+      "description": "Ensure the Angular component uses standalone: true with HttpClient in imports array, not a module.",
+      "files": ["SampleApp.Angular/src/app/users/users.component.ts"],
+      "success_criteria": ["standalone: true", "provideHttpClient", "no @NgModule"]
+    },
+    {
+      "id": "T-020",
+      "type": "upgrade",
+      "title": "Pin container image tag in Bicep",
+      "description": "Replace the floating image tag with a pinned version in infra/container-app.bicep.",
+      "files": ["infra/container-app.bicep"],
+      "success_criteria": ["no floating tag", "pinned semver or digest", "version parameter"]
+    }
+  ]
+}

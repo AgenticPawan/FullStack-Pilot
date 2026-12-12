@@ -1,7 +1,7 @@
 ---
 name: fsp-verify
-description: Run the 7-phase quality gate (build, lint, antipatterns, tests, security, migrations, diff) before declaring a feature done or opening a PR.
-when_to_use: /fsp-verify, quality gate, verify before PR, check everything, pre-PR check, verify changes, is this ready, run all checks, done, ready to ship, before merge, feature complete
+description: Run the 7-phase quality gate (build, lint, antipatterns, tests, security, migrations
+when_to_use: /fsp-verify, quality gate, verify before PR, check everything, pre-PR check, verify changes, is this ready
 ---
 
 Load the `quality-gate` skill and execute all seven phases against the current working branch.

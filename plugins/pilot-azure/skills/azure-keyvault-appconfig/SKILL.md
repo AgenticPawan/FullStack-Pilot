@@ -1,7 +1,7 @@
 ---
 name: azure-keyvault-appconfig
-description: Reviews Azure provisioning of the secret/config store that dotnet-secrets-rotation, dotnet-dynamic-configuration, and dotnet-feature-flags consume. Flags inline secrets instead of Key Vault references, App Configuration via connection string not managed identity, no Key Vault soft-delete/purge-protection, flags in App Settings not the flag store, and either resource open to public network. Outputs pilot-azure azure-keyvault-appconfig standard IDs.
-when_to_use: Key Vault, App Configuration, Key Vault reference, keyVaultReference, managed identity secret access, secret in app settings, appsettings secret, feature flag store, App Configuration Bicep, purge protection, soft delete Key Vault, private endpoint Key Vault, secretUri, connection string config store, DefaultAzureCredential config
+description: Reviews Azure provisioning of the secret/config store that dotnet-secrets-rotation
+when_to_use: Key Vault, App Configuration, Key Vault reference, keyVaultReference, managed identity secret access
 ---
 
 ## Standard IDs

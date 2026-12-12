@@ -1,7 +1,7 @@
 ---
 name: ci-secret-scanning
-description: Reviews CI-level secret scanning (gitleaks/trufflehog/GitHub Advanced Security) — the safety net beyond the local secret-guard.js hook, which never sees direct pushes or forked PRs. Flags no CI secret-scanning step, diff-only instead of full-history scans, no leak-to-rotation runbook, findings that don't fail the build, and no false-positive allowlist. Outputs pilot-core ci-secret-scanning standard IDs.
-when_to_use: secret scanning, gitleaks, trufflehog, GitHub Advanced Security, secret detection, leaked credential, hardcoded API key, committed secret, git history scan, push protection, secret rotation, credential rotation runbook, scanner false positive, secret allowlist, baseline file
+description: Reviews CI-level secret scanning (gitleaks/trufflehog/GitHub Advanced Security) — the safety net beyond the
+when_to_use: secret scanning, gitleaks, trufflehog, GitHub Advanced Security, secret detection, leaked credential
 ---
 
 ## Standard IDs

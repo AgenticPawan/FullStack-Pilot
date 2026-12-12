@@ -1,7 +1,7 @@
 ---
 name: angular-shared-libraries
-description: Structuring reusable Angular code across an app or Nx/Angular-CLI workspace — shared reactive-forms building blocks (form-group factories, centralized validators) and a generic typed paged/sortable/filterable DataTableComponent, extracted into proper workspace libraries with clean public APIs instead of duplicated per feature.
-when_to_use: shared library, workspace library, libs folder, reusable form, form factory, custom validators, validators.ts, data table component, generic table, paging sorting filtering, ControlValueAccessor, barrel file, path mapping, relative import hell, empty state loading state
+description: Structuring reusable Angular code across an app or Nx/Angular-CLI workspace — shared reactive-forms building
+when_to_use: shared library, workspace library, libs folder, reusable form, form factory, custom validators, validators.
 applies_to: angular>=17
 ---
 

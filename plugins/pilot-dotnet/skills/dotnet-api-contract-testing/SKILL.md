@@ -1,7 +1,7 @@
 ---
 name: dotnet-api-contract-testing
-description: Reviews consumer-driven contract testing between Angular and the .NET API — dotnet-api-versioning prevents in-place breaks, but nothing verifies the frontend's actual response-shape assumptions before deploy. Flags no contract tests in CI, happy-path-only verification, no shared schema source of truth, and provider changes deployed without consumer verification. Outputs pilot-dotnet api-contract-testing standard IDs.
-when_to_use: Pact, consumer-driven contract testing, contract test, OpenAPI schema diff, provider verification, pact broker, breaking change detection, API schema mismatch, frontend backend contract
+description: Reviews consumer-driven contract testing between Angular and the .
+when_to_use: Pact, consumer-driven contract testing, contract test, OpenAPI schema diff, provider verification
 ---
 
 ## Standard IDs

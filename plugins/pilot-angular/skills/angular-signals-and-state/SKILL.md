@@ -1,7 +1,7 @@
 ---
 name: angular-signals-and-state
-description: Guides signal-based state design in Angular 17–20. Covers signal()/computed()/effect() patterns, when RxJS still wins, toSignal()/toObservable() interop (v16+), linkedSignal() (stable v20), and resource()/httpResource() async data (stable v20 / experimental v19.2).
-when_to_use: signals, computed signal, effect, state management, RxJS vs signals, toSignal, linkedSignal, resource API, reactive state, signal store, ngrx signals, writable computed, async signal, signal input
+description: Guides signal-based state design in Angular 17–20. Covers signal()/computed()/effect() patterns
+when_to_use: signals, computed signal, effect, state management, RxJS vs signals, toSignal, linkedSignal, resource API
 applies_to: angular>=17
 ---
 

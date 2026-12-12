@@ -1,6 +1,6 @@
 # FullStack Pilot
 
-> 170+ governance skills and 23 specialist agents for [Claude Code](https://claude.ai/code) — Angular · .NET · SQL Server · Azure
+> 175 governance skills and 28 agents for [Claude Code](https://claude.ai/code) — Angular · .NET · SQL Server · Azure
 
 <p align="center">
   <img src="docs/architecture.svg" alt="FullStack Pilot architecture diagram" width="900">
@@ -10,7 +10,7 @@
 
 Teams using Claude Code for full-stack Microsoft apps keep re-inventing the same rules: every `CLAUDE.md` hand-rolls the same auth pattern, the same "parameterized queries only" SQL convention, the same "no role checks — permissions only" guard. When those rules drift between projects or a new developer skips one, production gets a bug or a compliance finding.
 
-FullStack Pilot ships those rules as 170+ versioned, stack-specific skills and 23 specialist agents. Every new project starts from a consistent governance baseline rather than a blank slate.
+FullStack Pilot ships those rules as 175 versioned, stack-specific skills and 28 agents. Every new project starts from a consistent governance baseline rather than a blank slate.
 
 ## Install
 
@@ -74,20 +74,36 @@ If you don't know which layer owns a problem, start with `@fullstack-support` �
 
 Two support agents go beyond source: `@infra-support` can query live Azure diagnostics (resource health, metrics, App Lens), and `@angular-support` can inspect the running browser console and network traffic via Playwright — both strictly read-only.
 
+## Persona agents
+
+Three agents are optimised for specific enterprise roles rather than stack layers. Each has a different permission scope and output format — a shared "do everything" agent produces mediocre results for all three.
+
+| Agent | Persona | What it produces |
+|---|---|---|
+| `@fsp-feature-builder` | Fullstack Developer | Scaffolds a complete vertical slice (Angular + .NET + EF Core + SQL + Azure) in dependency order, delegates to stack implementors, runs a cross-stack seam check, and verifies the build is clean before reporting done |
+| `@fsp-incident-responder` | Production Support Engineer | Receives error artifacts (stack trace, SQL timeout, Azure alert), correlates them into a request-chain timeline, produces a ranked root-cause list with confidence levels, a proposed fix branch, a rollback plan, and a shift-handoff note |
+| `@fsp-tpo-intake` | Technical Product Owner | Asks four mandatory clarifying questions before writing anything, then produces an 8-section developer-ready spec at `.claude/specs/<feature>.md` and validates a PR against the spec when given a diff |
+
+**Permission boundaries:**
+- `@fsp-feature-builder` — writes to all layers; never claims done if the build fails
+- `@fsp-incident-responder` — writes `.claude/pilot/` and one local fix branch **only**; hardcoded `BOUNDARY VIOLATION` protocol stops it on any `kubectl apply`, `az deploy`, `docker run`, or `git push`
+- `@fsp-tpo-intake` — writes `.claude/specs/` only; never touches code files
+
 ## Plugins
 
 | Plugin | Skills | Agents | Highlights |
 |---|---|---|---|
-| `pilot-core` | 40 | 9 | `/fsp-init`→`/fsp-build` pipeline skills, `/fsp-checkpoint` · `/fsp-verify` · `/fsp-health`, delivery-team agents, `@fsp-upgrade-planner` · `@fsp-threat-modeler`, DORA metrics, MCP discovery, CI secret scanning, REST API standards, SLO load testing, git governance, incident-response runbook, license compliance, supply-chain policy |
-| `pilot-angular` | 33 | 3 | Signals & NgRx, a11y (WCAG 2.2 AA), motion/reduced-motion, performance budgets, security (XSS/CSP/permissions-only guards), HTTP resilience, SSR, real-time/SignalR, i18n, PWA, visual regression, zoneless migration, v15→v20 upgrade path |
-| `pilot-dotnet` | 59 | 3 | Clean Architecture, permissions-only auth, multitenancy, soft delete, audit fields, transactional outbox, Saga orchestration, gRPC, GraphQL, BFF, chaos engineering, .NET Aspire governance, OpenAPI governance, NuGet Central Package Management |
-| `pilot-sql` | 12 | 3 | Migration safety, injection defense, schema design, temporal tables/CDC, data retention & GDPR purge, HADR failover (Always On AGs, Azure SQL failover groups), data protection (TDE / DDM / Always Encrypted), index maintenance, backup/restore drills |
-| `pilot-azure` | 18 | 3 | CAF naming, security baseline, WAF review, AKS governance, Container Apps, APIM policy, edge WAF, Key Vault + App Config, FinOps guardrails, multi-region DR, container image security, SLO/error-budget policy |
+| `pilot-core` | 37 | 13 | `/fsp-init`→`/fsp-build` pipeline skills, `/fsp-checkpoint` · `/fsp-verify` · `/fsp-health`, delivery-team agents, `@fsp-upgrade-planner` · `@fsp-threat-modeler` · `@fsp-debugger`, persona agents (`@fsp-feature-builder` · `@fsp-incident-responder` · `@fsp-tpo-intake`), cross-stack seam review, incident correlation, spec validation, DORA metrics, MCP discovery, CI secret scanning, REST API standards, git governance, supply-chain policy |
+| `pilot-angular` | 27 | 3 | Signals & state, a11y (WCAG 2.2 AA), performance budgets, security (XSS/CSP/permissions-only guards), HTTP resilience, i18n, testing, zoneless migration, v15→v20 upgrade path |
+| `pilot-dotnet` | 48 | 3 | Clean Architecture, permissions-only auth, multitenancy, soft delete, audit fields, transactional outbox, BFF, CQRS, OpenAPI governance, NuGet Central Package Management |
+| `pilot-sql` | 9 | 4 | Migration safety, injection defense, schema design, data retention & GDPR purge, data protection (TDE / DDM / Always Encrypted), index maintenance, backup/restore drills; `@db-migration-planner` for expand/contract sequencing |
+| `pilot-azure` | 13 | 3 | CAF naming, security baseline, WAF review, Container Apps, Key Vault + App Config, FinOps guardrails, container image security, SLO/error-budget policy |
 | `pilot-rag` | 8 | 2 | `/fsp-rag-init` scaffolds a local self-hosted RAG system into `./pilot-rag/` — Microsoft.Extensions.AI abstraction (swap Ollama↔Azure OpenAI by appsettings only), Qdrant, five chunkers with idempotent ingestion, SSE `/ask` with score floor and source citation, Angular Signals chat UI, 80% retrieval hit-rate gate |
+| `pilot-advanced` _(opt-in)_ | 33 | 0 | Specialised skills: gRPC, GraphQL, chaos engineering, Saga orchestration, YARP gateway, .NET Aspire, DAST security scanning, SignalR scale-out, AKS governance, SQL HADR/failover, temporal tables/CDC, Angular SSR, PWA, visual regression, NgRx, landing-zone topology, multi-region DR. Install alongside your stack plugins when needed. |
 
 ## Hooks — always-on enforcement
 
-pilot-core ships 11 hook scripts covering every hook event type; pilot-sql adds a migration safety verifier:
+The repo ships 18 hooks across pilot-core, pilot-sql, and pilot-rag; pilot-sql adds a migration safety verifier:
 
 **pilot-core** — session lifecycle
 
@@ -105,10 +121,15 @@ pilot-core ships 11 hook scripts covering every hook event type; pilot-sql adds 
 | PreToolUse | `Write\|Edit\|MultiEdit` | `secret-guard.js` | Blocks API keys, passwords, JWT literals, PEM keys, Azure Storage / Service Bus / SAS keys, AWS, GitHub, Google, and Stripe tokens |
 | PreToolUse | `Write\|Edit\|MultiEdit` | `dangerous-patterns.js` | Blocks XSS-prone `innerHTML` assignment and SQL string concatenation; warns on advisory style patterns (suppressible via `strict_style_hooks=false`) |
 | PreToolUse | `Write\|Edit\|MultiEdit` | `antipattern-guard.js` | Advisory warnings for Angular `subscribe()` leaks and `: any`; .NET `new HttpClient()`, `async void`, `.Result`; SQL `SELECT *` |
+| PreToolUse | `Write\|Edit\|MultiEdit` | `pre-spec-write.js` | Blocks writes to `.claude/specs/` if any of the 8 required spec template sections are absent |
 | PreToolUse | `Bash` | `bash-guard.js` | Blocks `git push --force`, `git reset --hard`, `DROP TABLE` without WHERE, Azure deployments on the wrong branch; warns on wide `rm -rf` and prod builds |
 | PreToolUse | `Bash` | `build-validator.js` | Validates `.sln` / `angular.json` / lock file presence before any build command fires |
+| PreToolUse | `Bash` | `pre-scaffold-validate.js` | Blocks `ng generate` / `dotnet new` when the feature slug already exists as a route, controller, or table name |
+| PreToolUse | `Bash` | `pre-action-boundary-check.js` | Blocks `kubectl apply`, Azure live-resource mutations, and prod `docker run`; warns on push to `main`/`master` |
 | PostToolUse | `Write\|Edit\|MultiEdit` | `formatter.js` | Runs Prettier on changed files when a config is present (uses `npx.cmd` on Windows) |
 | PostToolUse | `Bash` | `test-analyzer.js` | Parses `dotnet test` and `ng test` output; writes a structured summary to `.claude/last-test-run.md` |
+| PostToolUse | `Bash` | `post-scaffold-build.js` | On `dotnet build` / `ng build` failure, lists newly scaffolded files and suggests a revert path |
+| PostToolUse | `Bash` | `post-branch-test.js` | After `git checkout -b` / `git switch -c`, records the branch name and reminds the agent to run the test suite |
 
 **pilot-sql** (PreToolUse)
 
@@ -122,7 +143,7 @@ pilot-core ships 11 hook scripts covering every hook event type; pilot-sql adds 
 |---|---|---|
 | `SessionStart` | `manifest-freshness.js` | SHA-256 diffs `pilot-rag/INGESTION_MANIFEST.md` against the hash stored in `${CLAUDE_PLUGIN_DATA}`; emits an advisory if the manifest changed since the last ingest run |
 
-Security hooks (`secret-guard`, `dangerous-patterns`) live only in pilot-core. Every stack plugin declares `"dependencies": [{"name": "pilot-core"}]`, so the enforcement floor is always present regardless of which plugins are installed.
+Security hooks (`secret-guard`, `dangerous-patterns`) live only in pilot-core. Every stack plugin declares `"dependencies": [{"name": "pilot-core"}]`, so this code-review and delivery-aid layer is always present regardless of which plugins are installed.
 
 ## MCP servers
 
@@ -150,6 +171,19 @@ node scripts/validate.mjs
 
 Checks `marketplace.json`, every `plugin.json`, every `SKILL.md` frontmatter (description ≤ 1024 chars), and every `hooks.json` for schema correctness and script existence. Exits non-zero on any failure.
 
+## Limits
+
+FullStack Pilot is a code-review and delivery aid, not a security enforcement layer. Know what it does not cover before using it in a security-sensitive context.
+
+| Limit | Detail |
+|---|---|
+| **Hooks are advisory** | Write/Edit hooks can suggest or block individual tool calls, but a determined model can rephrase around them. Use Git branch protection, GitHub Secret Scanning, and Azure Policy for hard enforcement. |
+| **No network exfiltration coverage** | Hooks fire on Claude tool calls only. They cannot detect or block data sent over HTTP, to external services, or via the clipboard. |
+| **System-prompt injection risk** | An attacker who controls file content Claude reads could instruct it to bypass hooks or ignore conventions. |
+| **Hooks don't run on direct commands** | If you run `git push --force` in your terminal, bash-guard never fires. The guards only protect Claude's own tool calls. |
+| **Reviewers miss context-dependent bugs** | Reviewers read individual files or diffs. Cross-file logic bugs (e.g., a permission guard that is correct in isolation but bypassed by a middleware ordering issue) may not surface without a full end-to-end test. |
+| **eval/ harness needs live API access** | The scoring baseline in `eval/` requires a paid Claude API session. The seeded-defect recall target (≥15 points above baseline) is a goal, not a shipped measurement. |
+
 ## Relationship to dotnet/skills
 
 FullStack Pilot builds on, not replaces, Microsoft's official [`dotnet/skills`](https://github.com/dotnet/skills). `/fsp-init` prints the exact install commands for it when it detects .NET. Routing: EF Core performance/query optimization, test running, framework upgrades, and minimal-API endpoint work route to `dotnet/skills`. `pilot-dotnet` covers the conventions Microsoft's skills deliberately leave to each team — Clean Architecture layering, permission-based auth, multitenancy, audit fields, API versioning, modular DI.
@@ -173,7 +207,7 @@ If `/fsp-init` detects Angular 15/16 or .NET 6/7 it prints an EOL advisory rathe
 | [docs/pilot-angular.md](docs/pilot-angular.md) · [pilot-dotnet.md](docs/pilot-dotnet.md) · [pilot-sql.md](docs/pilot-sql.md) · [pilot-azure.md](docs/pilot-azure.md) · [pilot-rag.md](docs/pilot-rag.md) | Per-plugin skill index and standard-ID catalog |
 | [CLAUDE.md](CLAUDE.md) | Plugin layout conventions, skill authoring, hooks, commit format |
 | [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) | PR process, skill authoring guide |
-| [docs/SECURITY.md](docs/SECURITY.md) | Vulnerability reporting |
+| [SECURITY.md](SECURITY.md) | Vulnerability reporting |
 | [CHANGELOG.md](CHANGELOG.md) | Release history |
 
 ## License

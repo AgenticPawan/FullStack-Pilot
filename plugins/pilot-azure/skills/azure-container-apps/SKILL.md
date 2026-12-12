@@ -1,7 +1,7 @@
 ---
 name: azure-container-apps
-description: Reviews the ACA / App Service compute host a .NET API lands on — the target azure-aks-governance's Kubernetes checks don't cover. Flags external ingress with no auth/IP restriction, secrets as plaintext env vars instead of secretRef/Key Vault references, minReplicas 0 on a latency-sensitive API or no maxReplicas cap, no liveness/readiness probe, no managed identity for registry pulls/backing calls, and containers with no CPU/memory limits. Outputs pilot-azure azure-container-apps standard IDs.
-when_to_use: Azure Container Apps, ACA, App Service, container app ingress, external ingress, scale rules, minReplicas maxReplicas, KEDA scaling, revision mode, liveness readiness probe, containerapp managed identity, ACA secrets secretRef, scale to zero cold start, compute host governance, resource limits
+description: Reviews the ACA / App Service compute host a .NET API lands on — the target azure-aks-governance's Kubernetes
+when_to_use: Azure Container Apps, ACA, App Service, container app ingress, external ingress, scale rules
 ---
 
 ## Standard IDs

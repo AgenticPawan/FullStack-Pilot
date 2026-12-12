@@ -1,7 +1,7 @@
 ---
 name: dotnet-secrets-rotation
-description: Reviews secret and certificate rotation discipline — the lifecycle layer above dotnet-dynamic-configuration's storage-location rule (Key Vault, not the DB config table). Flags JWT signing keys with no rotation/grace-period overlap, database credentials never rotated on a schedule, certificates with no expiry monitoring/alerting, and rotation events that aren't logged for audit. Outputs findings with pilot-dotnet secrets-rotation standard IDs.
-when_to_use: secret rotation, key rotation, JWT signing key rotation, certificate expiry, Key Vault rotation policy, credential rotation, grace period key overlap, cert monitoring, rotation audit log
+description: Reviews secret and certificate rotation discipline — the lifecycle layer above dotnet-dynamic-configuration's
+when_to_use: secret rotation, key rotation, JWT signing key rotation, certificate expiry, Key Vault rotation policy
 ---
 
 ## Standard IDs

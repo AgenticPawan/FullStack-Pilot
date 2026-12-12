@@ -1,7 +1,7 @@
 ---
 name: dotnet-authorization
-description: Enforces permissions-ONLY access control in ASP.NET Core — no [Authorize(Roles=...)] check is ever acceptable, including coarse/admin-area gating; roles exist only as a role-to-permission assignment mechanism. Flags role-based authorization of any kind, missing IAuthorizationRequirement/AuthorizationHandler policies, magic-string policy names, unprotected minimal API routes, ad-hoc ownership checks that should use resource-based AuthorizeAsync, and JWTs embedding permission lists or PII. Outputs pilot-dotnet authorization standard IDs.
-when_to_use: authorization, permissions only, AuthorizationHandler, policy-based authorization, Authorize Roles, role-based authorization, RequireAuthorization, resource-based authorization, AuthorizeAsync, ownership check, JWT claims, PII in JWT, permissions in token
+description: Enforces permissions-ONLY access control in ASP.NET Core — no [Authorize(Roles=...
+when_to_use: authorization, permissions only, AuthorizationHandler, policy-based authorization, Authorize Roles
 ---
 
 ## Standard IDs

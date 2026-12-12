@@ -1,7 +1,7 @@
 ---
 name: dotnet-nuget-governance
-description: Reviews .NET package hygiene distinct from pilot-core's dependency-supply-chain policy. Flags no Central Package Management in multi-project solutions, inconsistent PackageReference versions, no packages.lock.json for deterministic restores, deprecated packages with no replacement plan, and multi-target incompatibilities. Outputs pilot-dotnet nuget-governance standard IDs.
-when_to_use: Central Package Management, Directory.Packages.props, packages.lock.json, RestorePackagesWithLockFile, PackageReference version drift, dotnet list package deprecated, dotnet list package outdated, multi-targeting, TargetFrameworks, NuGet governance, transitive dependency drift, floating package version
+description: Reviews .NET package hygiene distinct from pilot-core's dependency-supply-chain policy.
+when_to_use: Central Package Management, Directory.Packages.props, packages.lock.
 ---
 
 ## Standard IDs

@@ -1,7 +1,7 @@
 ---
 name: angular-a11y
-description: WCAG 2.2 AA enforcement for Angular apps. Semantic HTML first, ARIA only when needed, focus management on route change and dialog open/close using CDK FocusTrap and LiveAnnouncer, keyboard navigation, colour contrast, skip links, and screen reader announcements. AAA items are marked advisory.
-when_to_use: accessibility, a11y, WCAG, ARIA, screen reader, focus management, keyboard navigation, contrast, skip link, dialog focus, route focus, semantic HTML, tab order, role attribute, aria-label, cdkTrapFocus, LiveAnnouncer
+description: WCAG 2.2 AA enforcement for Angular apps. Semantic HTML first, ARIA only when needed
+when_to_use: accessibility, a11y, WCAG, ARIA, screen reader, focus management, keyboard navigation, contrast, skip link
 applies_to: angular>=17
 ---
 

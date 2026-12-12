@@ -1,7 +1,7 @@
 ---
 name: dependency-license-compliance
-description: Reviews open-source license risk — a legal-compliance concern distinct from dependency-supply-chain's vulnerability/version-pinning focus. Flags no license scanning in the dependency pipeline, a copyleft (GPL/AGPL) dependency pulled into proprietary code with no legal review, no documented license allow-list/deny-list policy, and license metadata missing from the SBOM already generated for release artifacts. Outputs findings with pilot-core license-compliance standard IDs.
-when_to_use: open source license, GPL, AGPL, copyleft, license scanning, license allow-list, SPDX, dependency license audit, license compliance, proprietary code contamination
+description: Reviews open-source license risk — a legal-compliance concern distinct from dependency-supply-chain's
+when_to_use: open source license, GPL, AGPL, copyleft, license scanning, license allow-list, SPDX
 ---
 
 ## Standard IDs

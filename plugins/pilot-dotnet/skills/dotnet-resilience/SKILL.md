@@ -1,7 +1,7 @@
 ---
 name: dotnet-resilience
-description: Reviews outbound HTTP resilience — the backend counterpart to angular-http-resilience. Flags raw HttpClient instead of IHttpClientFactory/typed clients, missing Polly retry/backoff, no circuit breaker on failure-prone dependencies, missing per-request timeouts, correlation IDs not propagated, and EF Core without EnableRetryOnFailure. Outputs pilot-dotnet resilience standard IDs.
-when_to_use: HttpClientFactory, Polly, retry policy, circuit breaker, timeout policy, outbound HTTP call, transient fault, resilience pipeline, IHttpClientFactory, typed client, correlation id propagation, socket exhaustion, downstream dependency, EnableRetryOnFailure, EF Core connection resiliency, execution strategy, transient SQL error
+description: Reviews outbound HTTP resilience — the backend counterpart to angular-http-resilience.
+when_to_use: HttpClientFactory, Polly, retry policy, circuit breaker, timeout policy, outbound HTTP call, transient fault
 ---
 
 ## Standard IDs

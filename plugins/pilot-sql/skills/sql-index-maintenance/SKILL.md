@@ -1,7 +1,7 @@
 ---
 name: sql-index-maintenance
-description: Reviews ongoing SQL Server index/statistics maintenance as an operational concern distinct from sql-performance-review's query-level analysis. Flags no scheduled job rebuilding/reorganizing fragmented indexes, no statistics-update cadence for tables with volatile data, no monitoring for unused indexes accumulating write overhead, and no maintenance-window awareness for online vs offline index operations. Outputs findings with pilot-sql index-maintenance standard IDs.
-when_to_use: index fragmentation, index rebuild, index reorganize, statistics update, sp_updatestats, unused index, maintenance window, ONLINE index operation, index maintenance job, sys.dm_db_index_physical_stats
+description: Reviews ongoing SQL Server index/statistics maintenance as an operational concern distinct from
+when_to_use: index fragmentation, index rebuild, index reorganize, statistics update, sp_updatestats, unused index
 ---
 
 ## Standard IDs

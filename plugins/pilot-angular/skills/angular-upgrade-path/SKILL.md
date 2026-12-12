@@ -1,7 +1,7 @@
 ---
 name: angular-upgrade-path
-description: Step-by-step Angular upgrade path from v15 to v17+. Covers standalone migration schematics (v15+), NgModule removal, control-flow migration (v17+), signal input/output adoption, ESLint migration from TSLint, and ng update safety checks. Only skill with deep v15/v16 EOL content.
-when_to_use: upgrade Angular, migration, standalone migration, ng update, removing NgModules, control-flow migration, v15, v16, v17, EOL stack, schematics, angular upgrade, TSLint to ESLint, signal migration, update guide
+description: Step-by-step Angular upgrade path from v15 to v17+. Covers standalone migration schematics (v15+)
+when_to_use: upgrade Angular, migration, standalone migration, ng update, removing NgModules, control-flow migration, v15
 applies_to: angular>=15
 ---
 

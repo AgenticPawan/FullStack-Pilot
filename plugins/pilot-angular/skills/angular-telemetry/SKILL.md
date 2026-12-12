@@ -1,7 +1,7 @@
 ---
 name: angular-telemetry
-description: Reviews Angular application telemetry — the frontend counterpart to dotnet-observability. Flags no Application Insights JS SDK (or equivalent) wired, user-interaction events tracked with inconsistent/ad-hoc naming instead of a shared event-tracking convention, no correlation between a frontend user action and the backend request trace ID already established by angular-http-resilience/dotnet-observability, and PII captured in telemetry event properties. Outputs findings with pilot-angular telemetry standard IDs.
-when_to_use: Application Insights JS SDK, frontend telemetry, event tracking, analytics event, user interaction tracking, trackEvent, trackPageView, correlation ID frontend, telemetry PII, custom dimensions
+description: Reviews Angular application telemetry — the frontend counterpart to dotnet-observability.
+when_to_use: Application Insights JS SDK, frontend telemetry, event tracking, analytics event, user interaction tracking
 applies_to: angular>=17
 ---
 

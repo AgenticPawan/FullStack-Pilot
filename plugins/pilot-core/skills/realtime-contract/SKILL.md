@@ -1,7 +1,7 @@
 ---
 name: realtime-contract
-description: Reviews the cross-cutting SignalR seam tying dotnet-realtime (hub) to angular-realtime (client), as auth-token-contract and api-design-standards govern theirs. Flags hub method/event names duplicated as magic strings instead of a shared contract, push payloads with no matching typed Angular interface, the hub token diverging from REST auth, no hub-contract versioning tied to client regeneration, and reconnect gaps where missed messages are neither replayed nor re-fetched. Outputs pilot-core standard IDs (RTC-*).
-when_to_use: SignalR contract, hub method name drift, client event name mismatch, real-time payload contract, hub DTO typed interface, accessTokenFactory hub auth, SignalR reconnect missed messages, hub versioning, server push shape, on() event string, real-time seam SPA API, HubConnection typed
+description: Reviews the cross-cutting SignalR seam tying dotnet-realtime (hub) to angular-realtime (client)
+when_to_use: SignalR contract, hub method name drift, client event name mismatch, real-time payload contract
 ---
 
 ## Purpose

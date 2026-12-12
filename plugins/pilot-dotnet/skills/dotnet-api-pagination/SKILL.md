@@ -1,7 +1,7 @@
 ---
 name: dotnet-api-pagination
-description: Reviews pagination, filtering, and sorting conventions on ASP.NET Core list endpoints. Flags list endpoints with no paging at all, inconsistent paging shapes across endpoints with no shared request DTO, offset/skip-based paging used on high-write frequently-reordered data instead of cursor/keyset pagination, response envelopes missing total-count/hasMore metadata, sort/filter fields concatenated into a query instead of an allow-listed sortable-fields mechanism, and no max page-size cap. Outputs findings with pilot-dotnet api-pagination standard IDs.
-when_to_use: pagination, paging, page size, pageSize, skip take, cursor pagination, keyset pagination, offset pagination, total count, hasMore, sortable fields, sort allow-list, list endpoint, unbounded query, max page size cap
+description: Reviews pagination, filtering, and sorting conventions on ASP.NET Core list endpoints.
+when_to_use: pagination, paging, page size, pageSize, skip take, cursor pagination, keyset pagination, offset pagination
 ---
 
 ## Standard IDs

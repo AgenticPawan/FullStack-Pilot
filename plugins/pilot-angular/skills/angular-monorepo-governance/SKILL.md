@@ -1,7 +1,7 @@
 ---
 name: angular-monorepo-governance
-description: Reviews Nx/monorepo workspace boundaries once an Angular codebase spans multiple apps or teams — the layer above angular-shared-libraries' single-library guidance. Flags no enforced module/library-tag boundaries, shared libraries without ownership or versioning, no module-federation boundary for independently deployable apps, and cross-cutting concerns (auth, theming) reimplemented per app. Outputs pilot-angular monorepo-governance standard IDs.
-when_to_use: Nx workspace, module boundaries, project tags, module federation, micro-frontend, dependency-cruiser, cross-team library ownership, monorepo governance, shell application, remote application
+description: Reviews Nx/monorepo workspace boundaries once an Angular codebase spans multiple apps or teams — the layer
+when_to_use: Nx workspace, module boundaries, project tags, module federation, micro-frontend, dependency-cruiser
 applies_to: angular>=17
 ---
 

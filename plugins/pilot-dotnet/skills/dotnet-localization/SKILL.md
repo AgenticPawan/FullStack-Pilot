@@ -1,7 +1,7 @@
 ---
 name: dotnet-localization
-description: Reviews ASP.NET Core localization architecture. Flags a resx/XML-only translation layer with no DB-override, an IStringLocalizer implementation that doesn't fall back to XML defaults when no DB row exists, a DB localization table missing a unique (Key, Culture) constraint or caching, ad-hoc per-controller culture resolution instead of RequestLocalizationOptions, and missing-key values silently rendering blank. Outputs findings with pilot-dotnet localization standard IDs.
-when_to_use: localization, IStringLocalizer, RequestLocalizationOptions, resx, XML localization, culture fallback, DB override translation, Accept-Language, missing translation key, i18n, resource file, culture resolution
+description: Reviews ASP.NET Core localization architecture. Flags a resx/XML-only translation layer with no DB-override
+when_to_use: localization, IStringLocalizer, RequestLocalizationOptions, resx, XML localization, culture fallback
 ---
 
 ## Standard IDs

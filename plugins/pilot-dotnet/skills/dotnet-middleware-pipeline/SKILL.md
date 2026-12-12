@@ -1,7 +1,7 @@
 ---
 name: dotnet-middleware-pipeline
-description: Reviews ASP.NET Core middleware ordering in Program.cs. Flags exception handler/HSTS registered too late, CORS after auth breaking Angular preflights, authorization before authentication, rate limiting after expensive work, static files before authentication, and no enforced ordering a refactor can't silently break. Outputs pilot-dotnet middleware-pipeline standard IDs.
-when_to_use: middleware order, Program.cs pipeline, UseExceptionHandler, UseHsts, UseCors, UseAuthentication, UseAuthorization, UseRateLimiter, UseStaticFiles, middleware ordering, CORS preflight broken, pipeline misconfiguration
+description: Reviews ASP.NET Core middleware ordering in Program.cs. Flags exception handler/HSTS registered too late
+when_to_use: middleware order, Program.cs pipeline, UseExceptionHandler, UseHsts, UseCors, UseAuthentication
 ---
 
 ## Standard IDs

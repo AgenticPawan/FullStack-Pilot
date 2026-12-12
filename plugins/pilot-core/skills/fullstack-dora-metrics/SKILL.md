@@ -1,7 +1,7 @@
 ---
 name: fullstack-dora-metrics
-description: "Instruments and baselines the four DORA metrics (deployment frequency, lead time for changes, change failure rate, mean time to restore) across Angular CI pipelines and .NET/Azure deployments: GitHub Actions workflow tagging, Azure Monitor workbook queries, alert rules for MTTR SLO, and a starter dashboard template. Outputs baseline measurements and top-3 improvement recommendations."
-when_to_use: dora metrics, deployment frequency, lead time, change failure rate, mean time to restore, mttr, devops performance, deployment pipeline, azure monitor, dora dashboard, four keys, github actions metrics, elite performer, accelerate
+description: "Instruments and baselines the four DORA metrics (deployment frequency, lead time for changes)"
+when_to_use: dora metrics, deployment frequency, lead time, change failure rate, mean time to restore, mttr
 ---
 
 ## DORA metric definitions and target tiers

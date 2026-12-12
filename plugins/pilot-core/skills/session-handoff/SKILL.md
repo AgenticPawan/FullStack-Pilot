@@ -1,7 +1,7 @@
 ---
 name: session-handoff
-description: Writes a structured handoff note to `.claude/handoff.md` at session end and reads it at session start, ensuring cross-session continuity for the full stack. Captures last command run, last test result (from `.claude/last-test-run.md` if present), what changed and why, open questions, and next recommended action. For active P0/P1 incidents, extends the note with incident timeline, ruled-out hypotheses, current hypothesis, and escalation status.
-when_to_use: session end, wrap up, done for today, handoff, save progress, start session, load context, continuing from last time, where did we leave off, P0 incident handoff, /fsp-checkpoint, save state, resuming work
+description: Writes a structured handoff note to `.claude/handoff.md` at session end and reads it at session start
+when_to_use: session end, wrap up, done for today, handoff, save progress, start session, load context
 ---
 
 ## Session-End Protocol

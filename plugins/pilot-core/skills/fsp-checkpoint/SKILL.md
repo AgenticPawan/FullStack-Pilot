@@ -1,7 +1,7 @@
 ---
 name: fsp-checkpoint
-description: Save session state — commit staged changes and write .claude/handoff.md with branch, test status, what changed, and next action.
-when_to_use: /fsp-checkpoint, save state, commit and handoff, save session, write handoff, session state, checkpoint progress, end of session, handoff notes
+description: Save session state — commit staged changes and write .claude/handoff.
+when_to_use: /fsp-checkpoint, save state, commit and handoff, save session, write handoff, session state
 ---
 
 Run the session-handoff skill to save current session state.

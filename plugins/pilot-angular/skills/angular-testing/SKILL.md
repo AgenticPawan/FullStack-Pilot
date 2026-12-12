@@ -1,7 +1,7 @@
 ---
 name: angular-testing
-description: Reviews Angular test suite conventions. Flags component tests that query the DOM by CSS class/tag instead of accessible role/label, HTTP calls in component tests hitting a real HttpClient instead of HttpTestingController, Angular Material components tested via raw DOM queries instead of Component Test Harnesses, no documented e2e convention despite Playwright tooling being available, and signal-based components tested by triggering change detection ad-hoc instead of via proper flush/harness APIs.
-when_to_use: component testing, TestBed, HttpTestingController, Angular Testing Library, Component Test Harness, ComponentFixture, e2e testing, Playwright Angular, signal testing, flushEffects, unit test Angular, spectator, jasmine, jest
+description: Reviews Angular test suite conventions. Flags component tests that query the DOM by CSS class/tag instead of
+when_to_use: component testing, TestBed, HttpTestingController, Angular Testing Library, Component Test Harness
 applies_to: angular>=17
 ---
 

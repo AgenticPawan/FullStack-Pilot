@@ -1,0 +1,45 @@
+{
+  "generated_at": "2026-12-12T09:59:05.881Z",
+  "totals": {
+    "skills": 175,
+    "agents": 28,
+    "hooks": 18
+  },
+  "plugins": {
+    "pilot-advanced": {
+      "skills": 33,
+      "agents": 0,
+      "hooks": 0
+    },
+    "pilot-angular": {
+      "skills": 27,
+      "agents": 3,
+      "hooks": 0
+    },
+    "pilot-azure": {
+      "skills": 13,
+      "agents": 3,
+      "hooks": 0
+    },
+    "pilot-core": {
+      "skills": 37,
+      "agents": 13,
+      "hooks": 16
+    },
+    "pilot-dotnet": {
+      "skills": 48,
+      "agents": 3,
+      "hooks": 0
+    },
+    "pilot-rag": {
+      "skills": 8,
+      "agents": 2,
+      "hooks": 1
+    },
+    "pilot-sql": {
+      "skills": 9,
+      "agents": 4,
+      "hooks": 1
+    }
+  }
+}

@@ -1,7 +1,7 @@
 ---
 name: rag-eval
-description: Phase 6 of the pilot-rag scaffold. Builds the eval harness and provider-swap proof — eval/questions.json (20 questions from the actual manifest, each with an expectedFilePath), an xUnit Eval-category runner asserting retrieval hit-rate >= 80% (tune, never lower the bar), and a network-free test asserting the Azure OpenAI provider resolves a non-null IChatClient. Use for /fsp-rag-init Phase 6.
-when_to_use: rag eval, evaluation harness, eval/questions.json, expectedFilePath, retrieval hit-rate 80 percent, xUnit Eval category, retrieval hit rate gate, provider swap proof, appsettings diff Azure OpenAI, IChatClient non-null no network, tune chunking topK do not lower bar, phase 6 rag, no LLM-as-judge
+description: Phase 6 of the pilot-rag scaffold. Builds the eval harness and provider-swap proof — eval/questions.
+when_to_use: rag eval, evaluation harness, eval/questions.json, expectedFilePath, retrieval hit-rate 80 percent
 ---
 
 ## Purpose

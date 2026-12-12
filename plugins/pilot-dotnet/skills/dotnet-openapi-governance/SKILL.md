@@ -1,7 +1,7 @@
 ---
 name: dotnet-openapi-governance
-description: "Audits and generates versioned OpenAPI specs in ASP.NET Core: spec format, ProblemDetails response types on error routes, versioned document endpoints, Swashbuckle/NSwag configuration, security scheme declarations (Bearer/OAuth2), XML doc comment wiring, and breaking-change awareness. Aligns with API versioning conventions from dotnet-api-versioning."
-when_to_use: openapi, swagger, nswag, swashbuckle, api spec, versioned spec, problem details, breaking change, api document, openapi json, bearer scheme, security scheme, xml documentation, api contract
+description: "Audits and generates versioned OpenAPI specs in ASP.NET Core: spec format"
+when_to_use: openapi, swagger, nswag, swashbuckle, api spec, versioned spec, problem details, breaking change
 ---
 
 ## Standard IDs

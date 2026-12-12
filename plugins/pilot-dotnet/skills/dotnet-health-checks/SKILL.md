@@ -1,7 +1,7 @@
 ---
 name: dotnet-health-checks
-description: Reviews ASP.NET Core health check middleware (Microsoft.Extensions.Diagnostics.HealthChecks) that feeds Kubernetes/AKS/ACA/App Service liveness and readiness probes. Flags missing health endpoints, liveness/readiness conflation causing unnecessary pod restarts, checks that don't actually verify the dependency, expensive checks run on every probe hit, unauthenticated endpoints leaking dependency details, and probe config wired to the wrong path. Outputs findings with pilot-dotnet health-checks standard IDs.
-when_to_use: health check, healthz, AddHealthChecks, MapHealthChecks, liveness probe, readiness probe, Kubernetes probe, AKS probe, ACA health probe, HealthCheckResult, dependency health, probe misconfiguration, startup probe
+description: Reviews ASP.NET Core health check middleware (Microsoft.Extensions.Diagnostics.
+when_to_use: health check, healthz, AddHealthChecks, MapHealthChecks, liveness probe, readiness probe, Kubernetes probe
 ---
 
 ## Standard IDs

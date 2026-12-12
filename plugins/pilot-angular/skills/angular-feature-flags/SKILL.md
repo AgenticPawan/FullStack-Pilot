@@ -1,7 +1,7 @@
 ---
 name: angular-feature-flags
-description: Reviews Angular feature-flag usage and its coordination with dotnet-feature-flags — the same flag key must resolve consistently on both sides. Flags build-time constants requiring a rebuild to toggle, flag keys drifting from backend names, ad-hoc conditionals instead of a centralized service, no fallback when evaluation is unreachable, stale fully-rolled-out flags, and client-side-only gating with no server enforcement. Outputs pilot-angular feature-flags standard IDs.
-when_to_use: feature flag, feature toggle, environment.ts flag, FeatureFlagService, flag key drift, IFeatureManager frontend, runtime flag evaluation, flag fallback, stale flag cleanup, client-side gating, structural directive flag, canary rollout Angular
+description: Reviews Angular feature-flag usage and its coordination with dotnet-feature-flags — the same flag key must
+when_to_use: feature flag, feature toggle, environment.ts flag, FeatureFlagService, flag key drift
 ---
 
 ## Standard IDs

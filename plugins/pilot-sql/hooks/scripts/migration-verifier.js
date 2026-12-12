@@ -66,6 +66,12 @@ function main() {
 
   if (!isMigrationFile(filePath)) process.exit(0);
 
+  // Skip the eval/ tree — intentionally contains seeded defects for the evaluation harness.
+  const normPath = filePath.replace(/\\/g, '/');
+  if (/\/eval\//.test(normPath) || normPath.startsWith('eval/')) {
+    process.exit(0);
+  }
+
   // Gather the content being written/edited
   let content;
   if (toolName === 'Write') {

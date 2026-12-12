@@ -1,7 +1,7 @@
 ---
 name: dotnet-background-jobs
-description: Reviews ASP.NET Core background/scheduled job design. Flags hand-rolled BackgroundService loops used instead of Hangfire, job schedules (name, cron, enabled) hardcoded in code instead of sourced from a configurable store, an unauthenticated Background Jobs admin controller that lets callers register or trigger arbitrary jobs, non-idempotent job handlers despite Hangfire's at-least-once execution guarantee, and an unprotected Hangfire dashboard. Outputs findings with pilot-dotnet background-jobs standard IDs.
-when_to_use: Hangfire, background job, recurring job, IRecurringJobManager, BackgroundService, cron schedule, job scheduling, BackgroundJobsController, Hangfire dashboard, idempotent job, fire-and-forget job, IDashboardAuthorizationFilter, scheduled task
+description: Reviews ASP.NET Core background/scheduled job design. Flags hand-rolled BackgroundService loops used instead
+when_to_use: Hangfire, background job, recurring job, IRecurringJobManager, BackgroundService, cron schedule
 ---
 
 ## Standard IDs

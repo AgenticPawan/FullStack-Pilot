@@ -1,7 +1,7 @@
 ---
 name: angular-error-handling
-description: Reviews Angular application-level error handling — the frontend counterpart to dotnet-error-handling's ProblemDetails contract. Flags no global ErrorHandler for uncaught exceptions, per-component ad-hoc catchError blocks with no shared error-boundary/toast pattern, HTTP error responses not parsed against the .NET ProblemDetails shape, and no user-facing fallback UI distinguishing recoverable errors from a full application crash. Outputs findings with pilot-angular error-handling standard IDs.
-when_to_use: ErrorHandler, global error handler Angular, error boundary, catchError, ProblemDetails Angular, HTTP error interceptor, toast notification error, fallback UI, uncaught exception Angular, crash screen
+description: Reviews Angular application-level error handling — the frontend counterpart to dotnet-error-handling's
+when_to_use: ErrorHandler, global error handler Angular, error boundary, catchError, ProblemDetails Angular
 applies_to: angular>=17
 ---
 

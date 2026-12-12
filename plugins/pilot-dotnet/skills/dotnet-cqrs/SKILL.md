@@ -1,7 +1,7 @@
 ---
 name: dotnet-cqrs
-description: Reviews CQRS/MediatR command-query separation as its own architectural discipline, distinct from dotnet-validation's pipeline-behavior focus. Flags query handlers that mutate state, commands that return large read models instead of an identifier/minimal result, fat handlers mixing orchestration with business logic that belongs in the domain layer, and commands/queries missing a consistent cross-cutting pipeline (logging, validation, transaction) applied uniformly. Outputs findings with pilot-dotnet cqrs standard IDs.
-when_to_use: CQRS, MediatR, IRequest, IRequestHandler, command handler, query handler, command query separation, fat handler, pipeline behavior, read model, write model, thin controller
+description: Reviews CQRS/MediatR command-query separation as its own architectural discipline
+when_to_use: CQRS, MediatR, IRequest, IRequestHandler, command handler, query handler, command query separation
 ---
 
 ## Standard IDs

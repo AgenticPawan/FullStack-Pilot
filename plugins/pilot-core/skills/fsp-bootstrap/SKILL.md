@@ -1,7 +1,7 @@
 ---
 name: fsp-bootstrap
-description: Detect and scaffold missing baseline modules (auth, authz, logging, error-handling, health-checks, CORS) before feature work begins.
-when_to_use: /fsp-bootstrap, scaffold baseline, add authentication, add logging, add error handling, add health checks, add CORS, missing baseline modules, scaffold foundation, greenfield setup, bootstrap project, foundation modules
+description: Detect and scaffold missing baseline modules (auth, authz, logging, error-handling, health-checks
+when_to_use: /fsp-bootstrap, scaffold baseline, add authentication, add logging, add error handling, add health checks
 ---
 
 # /fsp-bootstrap — Scaffold Baseline Modules

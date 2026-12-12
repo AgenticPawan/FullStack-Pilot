@@ -1,7 +1,7 @@
 ---
 name: architecture-decision-records
-description: Reviews whether significant architectural decisions are captured as ADRs rather than living in chat threads or PR descriptions. Flags significant decisions with no ADR, ADRs outside a discoverable version-controlled location, no lightweight template, superseded decisions never marked, no trigger defining when an ADR is required, and PRs silently contradicting an existing ADR. Outputs pilot-core architecture-decision-records standard IDs.
-when_to_use: architecture decision record, ADR, docs/adr, decision log, why did we choose, technical decision documentation, superseded decision, RFC template, decision context and consequences, architecture review, tribal knowledge, decision trigger
+description: Reviews whether significant architectural decisions are captured as ADRs rather than living in chat threads
+when_to_use: architecture decision record, ADR, docs/adr, decision log, why did we choose
 ---
 
 ## Standard IDs

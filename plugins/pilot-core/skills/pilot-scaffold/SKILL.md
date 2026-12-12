@@ -1,7 +1,7 @@
 ---
 name: pilot-scaffold
-description: Phase 2 of /fsp-init. Reads the confirmed stack-profile.json, runs a compact one-block interview covering unknowns plus architecture/tenancy/compliance/team-size, generates a facts-only CLAUDE.md (hard limit 100 lines), and materializes version-gated governance rules from the rules catalog into .claude/rules/.
-when_to_use: Run automatically after the user confirms the stack profile during /fsp-init. Also triggered by /pilot-scaffold if the user wants to re-run scaffolding after editing stack-profile.json.
+description: Phase 2 of /fsp-init. Reads the confirmed stack-profile.json
+when_to_use: Run automatically after the user confirms the stack profile during /fsp-init.
 ---
 
 <!-- CONSTRAINTS -->

@@ -1,7 +1,7 @@
 ---
 name: dotnet-dynamic-configuration
-description: Reviews where ASP.NET Core configuration values live. Flags business-tunable settings hardcoded in appsettings.json instead of a DB-backed configuration source, secrets stored in the DB config table instead of Key Vault, undocumented precedence between bootstrap appsettings.json and DB-backed values, DB config read on every request with no caching/invalidation, and no admin surface to edit DB config. Outputs findings with pilot-dotnet dynamic-configuration standard IDs.
-when_to_use: IConfigurationSource, DB-backed configuration, dynamic configuration, feature flag, appsettings.json, Key Vault secret, App Insights instrumentation key, configuration precedence, configuration caching, IOptionsMonitor, runtime configuration change, admin settings
+description: Reviews where ASP.NET Core configuration values live. Flags business-tunable settings hardcoded in
+when_to_use: IConfigurationSource, DB-backed configuration, dynamic configuration, feature flag, appsettings.
 ---
 
 ## Standard IDs
