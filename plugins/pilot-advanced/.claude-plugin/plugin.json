@@ -2,7 +2,10 @@
   "name": "pilot-advanced",
   "version": "1.0.0",
   "description": "Optional deep-specialisation skills for FullStack Pilot: GraphQL, gRPC, chaos engineering, Saga orchestration, YARP gateway, Aspire, DAST security scanning, SignalR scale-out, AKS governance, SQL HADR/CDC, Angular SSR/PWA/visual-regression, and more. Install alongside your stack plugins when a project needs these areas. Requires pilot-core.",
-  "author": "AgenticPawan",
+  "author": {
+    "name": "AgenticPawan",
+    "url": "https://github.com/AgenticPawan"
+  },
   "defaultEnabled": false,
   "dependencies": [
     { "name": "pilot-core" }
