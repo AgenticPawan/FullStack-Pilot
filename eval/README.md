@@ -12,11 +12,40 @@ improves Claude Code's accuracy on real .NET + Angular work.
 | `score.mjs` | Scorer: compares a findings JSON file against expected findings |
 | `e2e/README.md` | End-to-end approach notes (requires paid Claude API access) |
 
-## Quick start
+## Quick start (recommended — native CLI runner)
+
+The native `claude plugin eval` command runs the 10 cases in `plugins/pilot-core/evals/`
+with an automatic baseline arm. It measures with-plugins vs no-plugins in one shot.
+
+```bash
+# Install the plugin first (if not already installed)
+/plugin marketplace add AgenticPawan/FullStack-Pilot
+/plugin install pilot-core@fullstack-pilot
+
+# Run the eval from the repo root (--runs 1 keeps costs low; default is 3)
+claude plugin eval ./plugins/pilot-core \
+  --ablation with-without \
+  --runs 1 \
+  --max-cost-usd 2.00 \
+  --judge-model haiku \
+  --report eval/results/report.html \
+  --json eval/results/aggregate.json
+```
+
+The `--ablation with-without` flag automatically runs every case twice — once with the
+plugin loaded and once without — and reports the score delta. The 10 graded cases map
+directly to the seeded defects in `sample-app/`.
+
+**Gate:** a mean score delta ≥ 0.15 (15 points on a 0–1 scale) across the 10 review
+cases confirms the ≥15-point recall gain required by the remediation plan.
+
+---
+
+## Alternative: manual findings scorer
+
+If you prefer the original `/fsp-audit` approach, generate a findings JSON and score it manually.
 
 ### 1 — Generate a findings file
-
-Run one of the review tasks (e.g. T-001) with and without plugins:
 
 **Without plugins** (baseline):
 ```
