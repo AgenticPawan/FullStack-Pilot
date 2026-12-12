@@ -160,11 +160,6 @@ function main() {
   // through the normal permission flow (defer = "no decision").
   if (warnings.length > 0) {
     process.stdout.write(JSON.stringify({
-      hookSpecificOutput: {
-        hookEventName: 'PreToolUse',
-        permissionDecision: 'defer',
-        permissionDecisionReason: '[pilot-core/dangerous-patterns] Advisory only — not blocked.',
-      },
       systemMessage:
         `[pilot-core/dangerous-patterns] ${warnings.length} advisory finding(s):\n  - ` +
         warnings.join('\n  - '),

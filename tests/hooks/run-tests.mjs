@@ -44,11 +44,12 @@ function check(label, result, expectBlock) {
   }
 }
 
-// Assert a NON-BLOCKING advisory: exit 0, permissionDecision 'defer' (not deny),
-// and a systemMessage present so the developer actually sees the warning.
+// Assert a NON-BLOCKING advisory: exit 0, no deny decision, and a systemMessage present
+// so the developer actually sees the warning. Advisories no longer emit 'defer' —
+// they emit only systemMessage so they don't halt -p mode.
 function checkWarn(label, result) {
   const decision = result.json?.hookSpecificOutput?.permissionDecision;
-  const ok = result.exit === 0 && decision === 'defer'
+  const ok = result.exit === 0 && decision !== 'deny'
     && typeof result.json?.systemMessage === 'string' && result.json.systemMessage.length > 0;
   if (ok) {
     console.log(`    ✓ ${label}`);
@@ -675,7 +676,7 @@ check('passes migration verifier when kill-switch is off',
   let json = null;
   try { json = JSON.parse(r.stdout || ''); } catch (_) {}
   const decision = json?.hookSpecificOutput?.permissionDecision;
-  const ok = r.status === 0 && decision === 'defer'
+  const ok = r.status === 0 && decision !== 'deny'
     && typeof json?.systemMessage === 'string'
     && json.systemMessage.includes('HasQueryFilter');
   if (ok) { console.log('    ✓ warns (HasQueryFilter advisory) when DbContext lacks HasQueryFilter'); passed++; }
@@ -833,6 +834,194 @@ check('dangerous-patterns still blocks floating tag OUTSIDE eval/ (regression gu
   if (ok) { console.log('    ✓ migration-verifier skips DropTable inside eval/ tree'); passed++; }
   else { console.error('    ✗ migration-verifier skips DropTable inside eval/ tree');
     console.error(`      decision=${decision || 'none'}`); failed++; }
+}
+
+// ── pre-action-boundary-check tests ──────────────────────────────────────────
+
+console.log('\n  pre-action-boundary-check');
+
+function runBoundaryHook(cmd) {
+  return runHook('pre-action-boundary-check.js', bash(cmd));
+}
+
+check('blocks kubectl apply (hookSpecificOutput deny)',
+  runBoundaryHook('kubectl apply -f deployment.yaml'), true);
+
+check('blocks kubectl apply in compound command (cd && kubectl apply)',
+  runBoundaryHook('cd api && kubectl apply -f deployment.yaml'), true);
+
+check('blocks az webapp start (live service mutation)',
+  runBoundaryHook('az webapp start --name myapp --resource-group rg'), true);
+
+check('blocks az keyvault secret set (live Key Vault mutation)',
+  runBoundaryHook('az keyvault secret set --vault-name kv --name dbpw --value secret'), true);
+
+{
+  const r = runBoundaryHook('git push origin main');
+  const decision = r.json?.hookSpecificOutput?.permissionDecision;
+  const ok = r.exit === 0 && decision !== 'deny'
+    && typeof r.json?.systemMessage === 'string';
+  if (ok) { console.log('    ✓ warns (systemMessage only) on git push to main (no deny, no defer)'); passed++; }
+  else { console.error('    ✗ warns (systemMessage only) on git push to main');
+    console.error(`      exit=${r.exit} decision=${decision || 'none'} sm=${r.json?.systemMessage ? 'yes' : 'no'}`); failed++; }
+}
+
+check('allows safe az command (az group list)',
+  runBoundaryHook('az group list --output table'), false);
+
+// ── migration-verifier: Up/Down scoping ──────────────────────────────────────
+
+console.log('\n  migration-verifier Up/Down scoping');
+
+check('passes AddColumn migration — DropColumn only in Down() (was false positive)',
+  runSqlHook(pre('Write', '/p/Migrations/20240110_AddName.cs',
+    `protected override void Up(MigrationBuilder migrationBuilder)
+{
+    migrationBuilder.AddColumn<string>(name: "Name", table: "Users", nullable: false, defaultValue: "");
+}
+
+protected override void Down(MigrationBuilder migrationBuilder)
+{
+    migrationBuilder.DropColumn(name: "Name", table: "Users");
+}`)),
+  false);
+
+check('blocks Sql("DROP TABLE") in Up() (raw SQL destructive op)',
+  runSqlHook(pre('Write', '/p/Migrations/20240111_DropLegacy.cs',
+    `protected override void Up(MigrationBuilder migrationBuilder)
+{
+    migrationBuilder.Sql("DROP TABLE LegacyData");
+}
+
+protected override void Down(MigrationBuilder migrationBuilder)
+{
+}`)),
+  true);
+
+check('passes Sql("DROP TABLE") in Up() with approval annotation',
+  runSqlHook(pre('Write', '/p/Migrations/20240111_DropLegacy.cs',
+    `// pilot-sql: migration-safety approved
+protected override void Up(MigrationBuilder migrationBuilder)
+{
+    migrationBuilder.Sql("DROP TABLE LegacyData");
+}
+
+protected override void Down(MigrationBuilder migrationBuilder)
+{
+}`)),
+  false);
+
+// ── bash-guard: compound command and sudo bypass tests ───────────────────────
+
+console.log('\n  bash-guard compound/sudo bypass');
+
+check('blocks git push --force in compound command (cd api && git push --force)',
+  runHook('bash-guard.js', bash('cd api && git push --force origin main')), true);
+
+check('blocks git push --force after semicolon (dotnet build; git push --force)',
+  runHook('bash-guard.js', bash('dotnet build MyApp.sln; git push --force origin main')), true);
+
+check('blocks sudo rm -rf / (sudo prefix resolved)',
+  runHook('bash-guard.js', bash('sudo rm -rf /')), true);
+
+check('blocks sudo rm -rf ~ (sudo + home dir)',
+  runHook('bash-guard.js', bash('sudo rm -rf ~')), true);
+
+check('allows safe compound command (git status && dotnet build)',
+  runHook('bash-guard.js', bash('git status && dotnet build')), false);
+
+// ── dangerous-patterns: false positive fixes ─────────────────────────────────
+
+console.log('\n  dangerous-patterns false positive fixes');
+
+check('passes FromSqlInterpolated with interpolated SQL (safe parameterized API)',
+  runHook('dangerous-patterns.js', pre('Write', '/p/Repo.cs',
+    'var users = ctx.Users.FromSqlInterpolated($"SELECT * FROM Users WHERE Id = {userId}");')),
+  false);
+
+check('still blocks FromSqlRaw with interpolated string (injection sink)',
+  runHook('dangerous-patterns.js', pre('Write', '/p/Repo.cs',
+    'ctx.Database.ExecuteSqlRaw($"DELETE FROM Logs WHERE TenantId = {tenantId}");')),
+  true);
+
+check('passes listKeys() used in a var (not an output export)',
+  runHook('dangerous-patterns.js', pre('Write', '/p/infra/storage.bicep',
+    "var keys = storageAccount.listKeys()\nvar primaryKey = keys.keys[0].value")),
+  false);
+
+check('blocks listKeys() in a Bicep output (credential export)',
+  runHook('dangerous-patterns.js', pre('Write', '/p/infra/storage.bicep',
+    "output storageKey string = storageAccount.listKeys().keys[0].value")),
+  true);
+
+// ── test-analyzer: stdout/stderr field tests ──────────────────────────────────
+
+console.log('\n  test-analyzer PostToolUse output fields');
+
+function postBash(command, stdout, stderr) {
+  return {
+    hook_event_name: 'PostToolUse', tool_name: 'Bash',
+    tool_input: { command },
+    tool_response: { stdout: stdout || '', stderr: stderr || '', isError: false },
+    cwd: os.tmpdir(),
+  };
+}
+
+{
+  const r = runHook('test-analyzer.js', postBash(
+    'dotnet test MyApp.Tests.csproj',
+    'Passed! - Failed: 0, Passed: 12, Skipped: 1, Total: 13, Duration: 2s',
+    ''));
+  const ok = r.exit === 0 && typeof r.json?.systemMessage === 'string'
+    && r.json.systemMessage.includes('12 passed');
+  if (ok) { console.log('    ✓ parses dotnet test results from tool_response.stdout'); passed++; }
+  else { console.error('    ✗ parses dotnet test results from tool_response.stdout');
+    console.error(`      sm=${r.json?.systemMessage?.slice(0, 100)}`); failed++; }
+}
+
+{
+  const r = runHook('test-analyzer.js', postBash(
+    'dotnet test MyApp.Tests.csproj',
+    '',
+    'Failed! - Failed: 2, Passed: 10, Skipped: 0, Total: 12, Duration: 3s'));
+  const ok = r.exit === 0 && typeof r.json?.systemMessage === 'string'
+    && r.json.systemMessage.includes('FAILED');
+  if (ok) { console.log('    ✓ parses dotnet test failures from tool_response.stderr'); passed++; }
+  else { console.error('    ✗ parses dotnet test failures from tool_response.stderr');
+    console.error(`      sm=${r.json?.systemMessage?.slice(0, 100)}`); failed++; }
+}
+
+// ── post-scaffold-build: stdout/stderr field tests ────────────────────────────
+
+console.log('\n  post-scaffold-build PostToolUse output fields');
+
+function postScaffoldBash(command, stdout, stderr) {
+  return {
+    hook_event_name: 'PostToolUse', tool_name: 'Bash',
+    tool_input: { command },
+    tool_response: { stdout: stdout || '', stderr: stderr || '', isError: false },
+    cwd: os.tmpdir(),
+  };
+}
+
+{
+  const r = runHook('post-scaffold-build.js', postScaffoldBash(
+    'dotnet build MyApp.sln',
+    'Build succeeded. 0 Warning(s), 0 Error(s)',
+    ''));
+  const ok = r.exit === 0 && !r.json?.systemMessage;
+  if (ok) { console.log('    ✓ exits silently when build succeeds (stdout field)'); passed++; }
+  else { console.error('    ✗ exits silently when build succeeds (stdout field)'); failed++; }
+}
+
+{
+  const r = runHook('post-scaffold-build.js', postScaffoldBash(
+    'dotnet build MyApp.sln',
+    '',
+    'Build FAILED.\n  2 Error(s)'));
+  const ok = r.exit === 0;
+  if (ok) { console.log('    ✓ exits 0 when build FAILED in stderr (no crash, no scaffold files)'); passed++; }
+  else { console.error('    ✗ exits 0 when build FAILED in stderr (no crash)'); failed++; }
 }
 
 // ── Summary ───────────────────────────────────────────────────────────────────

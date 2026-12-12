@@ -106,13 +106,15 @@ function main() {
   const command = String((payload.tool_input || {}).command || '');
   if (!isTestCommand(command)) process.exit(0);
 
-  // Output is in tool_response
-  const output = String(
-    payload.tool_response?.content?.[0]?.text ||
-    payload.tool_response?.output ||
-    payload.output ||
-    ''
-  );
+  // Bash PostToolUse carries stdout and stderr separately; fall back to legacy shapes.
+  const tr = payload.tool_response || {};
+  const output = [
+    tr.stdout,
+    tr.stderr,
+    tr.content && tr.content[0] && tr.content[0].text,
+    tr.output,
+    payload.output,
+  ].filter(Boolean).join('\n');
 
   if (!output.trim()) process.exit(0);
 

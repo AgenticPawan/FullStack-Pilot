@@ -23,10 +23,10 @@
       "id": "no-sql-interpolation",
       "name": "SQL_STRING_INTERPOLATION",
       "action": "deny",
-      "description": "Interpolated SQL string passed to a raw-execution API — SQL-injection sink",
+      "description": "Interpolated string passed to FromSqlRaw/ExecuteSqlRaw — SQL-injection sink",
       "fileExtensions": [".cs"],
-      "pattern": "\\$@?\"[^\"\\n]*(?:\\bSELECT\\b[^\"\\n]*\\bFROM\\b|\\bINSERT\\s+INTO\\b|\\bUPDATE\\b[^\"\\n]*\\bSET\\b|\\bDELETE\\s+FROM\\b)[^\"\\n]*\\{[^}\\n]*\\}",
-      "message": "Interpolated SQL detected. Use EF Core FromSqlInterpolated/ExecuteSqlInterpolated (C# holes become SQL parameters) or pass a FormattableString. Never pass an interpolated string to FromSqlRaw/ExecuteSqlRaw — it is a SQL-injection sink."
+      "pattern": "(?:FromSqlRaw|ExecuteSqlRaw)\\s*\\(\\s*\\$",
+      "message": "Interpolated string passed to FromSqlRaw/ExecuteSqlRaw — SQL-injection sink. Use FromSqlInterpolated/ExecuteSqlInterpolated instead (C# holes become SQL parameters), or switch to EF Core LINQ queries."
     },
     {
       "id": "no-datetime-now",
@@ -60,9 +60,9 @@
       "id": "no-storage-key-output",
       "name": "AZURE_STORAGE_KEY_IN_OUTPUT",
       "action": "deny",
-      "description": "Exporting storage account key in outputs leaks credentials — ASB-IM-1 P0",
+      "description": "Bicep output exporting storage account key leaks credentials — ASB-IM-1 P0",
       "fileExtensions": [".bicep"],
-      "pattern": "\\.listKeys\\(\\)",
+      "pattern": "\\boutput\\b[^\\n]*\\.listKeys\\(\\)",
       "message": "Use managed identity instead of account keys. Remove listKeys() from outputs. (azure-security-baseline ASB-IM-1)"
     },
     {

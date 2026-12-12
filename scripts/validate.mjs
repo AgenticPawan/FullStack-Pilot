@@ -683,7 +683,7 @@ if (!fs.existsSync(hookTestScript)) {
   const hookTestResult = spawnSync('node', [hookTestScript], {
     encoding: 'utf8',
     stdio: ['ignore', 'pipe', 'pipe'],
-    timeout: 30000,
+    timeout: 120000,
     cwd: ROOT,
   });
   if (hookTestResult.stdout) process.stdout.write(hookTestResult.stdout);

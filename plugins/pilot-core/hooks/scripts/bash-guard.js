@@ -2,6 +2,8 @@
 'use strict';
 // PreToolUse hook — bash destructive command guard
 // Uses tokenized argument parsing so flag/remote reordering cannot bypass the guard.
+// Splits compound commands (&&, ||, ;, |) and resolves sudo/env prefixes so each
+// segment is checked independently.
 // Always exits 0 (fail open) — a crash must never block the developer.
 
 const fs = require('node:fs');
@@ -20,6 +22,50 @@ function tokenize(cmd) {
   }
   if (cur) tokens.push(cur);
   return tokens;
+}
+
+// Split on unquoted &&, ||, ;, | separators.
+function splitSegments(cmd) {
+  const segs = [];
+  let cur = '';
+  let inS = false, inD = false;
+  for (let i = 0; i < cmd.length; i++) {
+    const c = cmd[i];
+    if (c === "'" && !inD) { inS = !inS; cur += c; continue; }
+    if (c === '"' && !inS) { inD = !inD; cur += c; continue; }
+    if (!inS && !inD) {
+      if ((c === '&' && cmd[i + 1] === '&') || (c === '|' && cmd[i + 1] === '|')) {
+        if (cur.trim()) segs.push(cur.trim());
+        cur = ''; i++; continue;
+      }
+      if (c === ';' || c === '|') {
+        if (cur.trim()) segs.push(cur.trim());
+        cur = ''; continue;
+      }
+    }
+    cur += c;
+  }
+  if (cur.trim()) segs.push(cur.trim());
+  return segs.length ? segs : [cmd];
+}
+
+// Prefix wrappers that precede the actual executable.
+const CMD_PREFIXES = new Set(['sudo', 'env', 'time', 'nice', 'nohup', 'doas']);
+
+// Given tokens for one segment, skip prefix wrappers (sudo, env VAR=val…)
+// and return { prog, args }.
+function resolveProgAndArgs(tokens) {
+  let off = 0;
+  while (off < tokens.length) {
+    const t = tokens[off].toLowerCase().replace(/^.*[/\\]/, '');
+    if (!CMD_PREFIXES.has(t)) break;
+    off++;
+    // Skip env VAR=value tokens after 'env'
+    while (off < tokens.length && /^[A-Za-z_][A-Za-z0-9_]*=/.test(tokens[off])) off++;
+  }
+  const prog = (tokens[off] || '').toLowerCase().replace(/^.*[/\\]/, '');
+  const args = tokens.slice(off + 1);
+  return { prog, args };
 }
 
 // Return true if any token in the array matches one of the given flag names.
@@ -52,30 +98,18 @@ const RM_DENY_PATHS = new Set([
   'C:\\', 'C:/', 'D:\\', 'D:/',
 ]);
 
-function main() {
-  let raw;
-  try { raw = fs.readFileSync(0, 'utf8'); } catch (_) { process.exit(0); }
-
-  let payload;
-  try { payload = JSON.parse(raw); } catch (_) { process.exit(0); }
-
-  if ((payload.tool_name || '') !== 'Bash') process.exit(0);
-
-  const command = String((payload.tool_input || {}).command || '');
-  if (!command.trim()) process.exit(0);
-
-  const tokens = tokenize(command);
-  // Normalise program name: lowercase, strip leading path prefix.
-  const prog = (tokens[0] || '').toLowerCase().replace(/^.*[/\\]/, '');
-
+// Check one segment (already tokenized). Returns { denyReason, warnings }.
+function checkSegment(tokens) {
+  const { prog, args } = resolveProgAndArgs(tokens);
   let denyReason = null;
   const warnings = [];
+  const segText = tokens.join(' ');
 
   // ── git ─────────────────────────────────────────────────────────────────────
 
   if (prog === 'git' || prog === 'git.exe') {
-    const sub = (tokens[1] || '').toLowerCase();
-    const afterSub = tokens.slice(2);
+    const sub = (args[0] || '').toLowerCase();
+    const afterSub = args.slice(1);
 
     if (sub === 'push') {
       // Block --force or -f flag in any position after 'push'
@@ -108,12 +142,11 @@ function main() {
   // ── rm ───────────────────────────────────────────────────────────────────────
 
   if (!denyReason && prog === 'rm') {
-    const afterProg = tokens.slice(1);
-    const isRecursive = hasFlag(afterProg, '-r', '-R', '--recursive');
-    const isForce = hasFlag(afterProg, '-f', '-F', '--force');
+    const isRecursive = hasFlag(args, '-r', '-R', '--recursive');
+    const isForce = hasFlag(args, '-f', '-F', '--force');
 
     if (isRecursive && isForce) {
-      const pathArgs = afterProg.filter(t => !t.startsWith('-'));
+      const pathArgs = args.filter(t => !t.startsWith('-'));
       if (pathArgs.some(p => RM_DENY_PATHS.has(p) || /^[A-Za-z]:[/\\]$/.test(p))) {
         denyReason = `rm -rf on a system root path (${pathArgs.join(', ')}) is blocked.`;
       } else {
@@ -125,12 +158,11 @@ function main() {
   // ── Remove-Item (PowerShell equivalent) ──────────────────────────────────────
 
   if (!denyReason && prog === 'remove-item') {
-    const afterProg = tokens.slice(1);
-    const isRecursive = afterProg.some(t => /^-recurse$/i.test(t));
-    const isForce = afterProg.some(t => /^-force$/i.test(t));
+    const isRecursive = args.some(t => /^-recurse$/i.test(t));
+    const isForce = args.some(t => /^-force$/i.test(t));
 
     if (isRecursive && isForce) {
-      const pathArgs = afterProg.filter(t => !t.startsWith('-'));
+      const pathArgs = args.filter(t => !t.startsWith('-'));
       if (pathArgs.some(p => RM_DENY_PATHS.has(p) || /^[A-Za-z]:[/\\]$/.test(p))) {
         denyReason = `Remove-Item -Recurse -Force on a system root path is blocked.`;
       } else {
@@ -142,18 +174,18 @@ function main() {
   // ── SQL destructive commands (scoped to SQL executors only) ───────────────────
 
   if (!denyReason && SQL_PROGRAMS.has(prog)) {
-    if (/\bDROP\s+(?:TABLE|DATABASE|SCHEMA)\b/i.test(command)) {
+    if (/\bDROP\s+(?:TABLE|DATABASE|SCHEMA)\b/i.test(segText)) {
       denyReason = 'DROP TABLE/DATABASE detected in SQL execution command. Use EF Core migrations.';
-    } else if (/\bTRUNCATE\s+TABLE\b/i.test(command)) {
+    } else if (/\bTRUNCATE\s+TABLE\b/i.test(segText)) {
       denyReason = 'TRUNCATE TABLE in SQL execution command. Confirm this is intentional.';
-    } else if (/\bDELETE\s+FROM\s+\w+\s*(?:;|$)/i.test(command)) {
+    } else if (/\bDELETE\s+FROM\s+\w+\s*(?:;|$)/i.test(segText)) {
       denyReason = 'DELETE without WHERE in SQL execution command. Add a WHERE clause.';
     }
   }
 
   // dotnet ef database drop (regardless of SQL_PROGRAMS set)
   if (!denyReason && prog === 'dotnet') {
-    if (/\bef\s+database\s+drop\b/i.test(tokens.slice(1).join(' '))) {
+    if (/\bef\s+database\s+drop\b/i.test(args.join(' '))) {
       denyReason = 'dotnet ef database drop will destroy the database. Use migrations for controlled schema changes.';
     }
   }
@@ -162,7 +194,7 @@ function main() {
 
   if (!denyReason && (prog === 'az' || prog === 'az.cmd')) {
     // Block any az command that includes 'delete' as a positional subcommand verb.
-    if (tokens.slice(1).some(t => t.toLowerCase() === 'delete')) {
+    if (args.some(t => t.toLowerCase() === 'delete')) {
       denyReason = 'Azure CLI delete command detected. Verify you are targeting the correct environment and resource.';
     }
   }
@@ -170,7 +202,7 @@ function main() {
   // ── kubectl ───────────────────────────────────────────────────────────────────
 
   if (!denyReason && (prog === 'kubectl' || prog === 'kubectl.exe')) {
-    if ((tokens[1] || '') === 'delete' && hasFlag(tokens.slice(2), '--all', '-A')) {
+    if ((args[0] || '') === 'delete' && hasFlag(args.slice(1), '--all', '-A')) {
       denyReason = 'kubectl delete --all is blocked. Scope the delete to specific resources.';
     }
   }
@@ -178,11 +210,43 @@ function main() {
   // ── Advisory warnings ─────────────────────────────────────────────────────────
 
   if (!denyReason) {
-    if (/ng\s+build\s+(?:--configuration\s+production|--prod)/.test(command)) {
+    if (/ng\s+build\s+(?:--configuration\s+production|--prod)/.test(segText)) {
       warnings.push('Production Angular build detected. Confirm the correct environment configuration is active.');
     }
-    if (/npm\s+(?:install|ci)\s+--legacy-peer-deps/.test(command)) {
+    if (/npm\s+(?:install|ci)\s+--legacy-peer-deps/.test(segText)) {
       warnings.push('--legacy-peer-deps bypasses peer dependency validation. Ensure this is intentional.');
+    }
+  }
+
+  return { denyReason, warnings };
+}
+
+function main() {
+  let raw;
+  try { raw = fs.readFileSync(0, 'utf8'); } catch (_) { process.exit(0); }
+
+  let payload;
+  try { payload = JSON.parse(raw); } catch (_) { process.exit(0); }
+
+  if ((payload.tool_name || '') !== 'Bash') process.exit(0);
+
+  const command = String((payload.tool_input || {}).command || '');
+  if (!command.trim()) process.exit(0);
+
+  const segments = splitSegments(command);
+  let denyReason = null;
+  const warnings = [];
+
+  for (const seg of segments) {
+    const tokens = tokenize(seg);
+    if (!tokens.length) continue;
+    const result = checkSegment(tokens);
+    if (result.denyReason) {
+      denyReason = result.denyReason;
+      break;
+    }
+    for (const w of result.warnings) {
+      if (!warnings.includes(w)) warnings.push(w);
     }
   }
 
@@ -201,11 +265,6 @@ function main() {
 
   if (warnings.length > 0) {
     process.stdout.write(JSON.stringify({
-      hookSpecificOutput: {
-        hookEventName: 'PreToolUse',
-        permissionDecision: 'defer',
-        permissionDecisionReason: '[pilot-core/bash-guard] Advisory only — not blocked.',
-      },
       systemMessage:
         `[pilot-core/bash-guard] ${warnings.length} advisory warning(s):\n  - ` +
         warnings.join('\n  - '),

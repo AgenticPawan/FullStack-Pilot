@@ -42,7 +42,8 @@ process.stdin.on('end', () => {
   try {
     const input = JSON.parse(inputData);
     const command = (input.tool_input && input.tool_input.command) ? input.tool_input.command : '';
-    const output = (input.tool_response && input.tool_response.output) ? input.tool_response.output : '';
+    const tr = (input.tool_response || {});
+    const output = [tr.stdout, tr.stderr, tr.output].filter(Boolean).join('\n');
 
     // Only fire on build commands
     if (!BUILD_COMMANDS.some(re => re.test(command))) {

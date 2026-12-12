@@ -54,8 +54,11 @@ process.stdin.on('end', () => {
     for (const { re, message } of DENY_PATTERNS) {
       if (re.test(command)) {
         process.stdout.write(JSON.stringify({
-          permissionDecision: 'deny',
-          userMessage: `BOUNDARY VIOLATION — pre-action-boundary-check:\n${message}`,
+          hookSpecificOutput: {
+            hookEventName: 'PreToolUse',
+            permissionDecision: 'deny',
+            permissionDecisionReason: `[pilot-core/pre-action-boundary-check] BOUNDARY VIOLATION:\n${message}`,
+          },
         }));
         return;
       }
@@ -64,8 +67,7 @@ process.stdin.on('end', () => {
     for (const { re, message } of WARN_PATTERNS) {
       if (re.test(command)) {
         process.stdout.write(JSON.stringify({
-          permissionDecision: 'defer',
-          systemMessage: `⚠ pre-action-boundary-check: ${message}`,
+          systemMessage: `[pilot-core/pre-action-boundary-check] ⚠ Advisory: ${message}`,
         }));
         return;
       }

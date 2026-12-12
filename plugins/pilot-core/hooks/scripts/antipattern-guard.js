@@ -148,11 +148,6 @@ function main() {
 
   if (warnings.length > 0) {
     process.stdout.write(JSON.stringify({
-      hookSpecificOutput: {
-        hookEventName: 'PreToolUse',
-        permissionDecision: 'defer',
-        permissionDecisionReason: '[pilot-core/antipattern-guard] Advisory only — not blocked.',
-      },
       systemMessage:
         `[pilot-core/antipattern-guard] ${warnings.length} code quality advisory(s) in ${path.basename(filePath)}:\n  - ` +
         warnings.join('\n  - '),

@@ -49,6 +49,24 @@ function isMigrationFile(filePath) {
   return /[/\\]Migrations[/\\][^/\\]+\.cs$/i.test(filePath);
 }
 
+// Extract the Up() method body by brace-matching. Falls back to the full content
+// so we never produce a false negative (missing a destructive op in Up()).
+function extractUpBody(content) {
+  const upRe = /\bvoid\s+Up\s*\(\s*MigrationBuilder/;
+  const startM = upRe.exec(content);
+  if (!startM) return content;
+  const braceIdx = content.indexOf('{', startM.index + startM[0].length);
+  if (braceIdx === -1) return content;
+  let depth = 1;
+  let i = braceIdx + 1;
+  while (i < content.length && depth > 0) {
+    if (content[i] === '{') depth++;
+    else if (content[i] === '}') depth--;
+    i++;
+  }
+  return content.slice(braceIdx + 1, depth === 0 ? i - 1 : i);
+}
+
 function main() {
   if (process.env.CLAUDE_PLUGIN_OPTION_ENABLE_MIGRATION_VERIFIER === 'false') {
     process.exit(0);
@@ -87,19 +105,24 @@ function main() {
   }
 
   // ── Rule 1 (BLOCK): destructive DDL without approval annotation ───────────────
-  // Covers DropColumn, DropTable, DropIndex, AlterColumn — all can cause data loss
-  // or break an in-flight rolling deploy if deployed code still references the object.
-  const DESTRUCTIVE_RE = /\.(DropColumn|DropTable|DropIndex|AlterColumn)\s*\(/;
-  const APPROVED_RE    = /\/\/\s*pilot-sql:\s*migration-safety\s*approved/i;
+  // Covers DropColumn, DropTable, DropIndex, AlterColumn — can cause data loss or
+  // break in-flight rolling deploys. Only check the Up() body so a safe AddColumn
+  // migration whose Down() contains DropColumn is never falsely blocked.
+  // Also catch raw Sql("DROP TABLE ...") / Sql("TRUNCATE ...") in Up().
+  const DESTRUCTIVE_RE    = /\.(DropColumn|DropTable|DropIndex|AlterColumn)\s*\(/;
+  const RAW_SQL_DROP_RE   = /migrationBuilder\.Sql\s*\(\s*(?:@\s*)?["'][^"']*(?:DROP\s+TABLE|TRUNCATE\s+TABLE)/i;
+  const APPROVED_RE       = /\/\/\s*pilot-sql:\s*migration-safety\s*approved/i;
 
-  if (DESTRUCTIVE_RE.test(content) && !APPROVED_RE.test(content)) {
+  const upBody = extractUpBody(content);
+
+  if ((DESTRUCTIVE_RE.test(upBody) || RAW_SQL_DROP_RE.test(upBody)) && !APPROVED_RE.test(content)) {
     process.stdout.write(JSON.stringify({
       hookSpecificOutput: {
         hookEventName: 'PreToolUse',
         permissionDecision: 'deny',
         permissionDecisionReason:
           '[pilot-sql/migration-verifier] Destructive EF Core migration detected ' +
-          '(DropColumn / DropTable / DropIndex / AlterColumn). ' +
+          '(DropColumn / DropTable / DropIndex / AlterColumn / raw Sql DROP). ' +
           'Before proceeding, verify: (1) an expand/contract deploy window is planned so ' +
           'running pods drain before the DDL executes; (2) no deployed code still reads the ' +
           'dropped column/table; (3) a backup point exists before this migration runs. ' +
@@ -117,12 +140,6 @@ function main() {
 
   if (CREATE_TABLE_RE.test(content) && !TENANT_SIGNAL_RE.test(content)) {
     process.stdout.write(JSON.stringify({
-      hookSpecificOutput: {
-        hookEventName: 'PreToolUse',
-        permissionDecision: 'defer',
-        permissionDecisionReason:
-          '[pilot-sql/migration-verifier] Advisory — new table has no tenant identifier. Not blocked.',
-      },
       systemMessage:
         '[pilot-sql/migration-verifier] New table migration contains no TenantId / OrganisationId ' +
         'column. For multi-tenant entities, add a TenantId FK and a covering index. ' +
@@ -146,12 +163,6 @@ function main() {
     const hasQueryFilter = dbContextHasQueryFilter(projectDir);
     if (hasQueryFilter === false) {
       process.stdout.write(JSON.stringify({
-        hookSpecificOutput: {
-          hookEventName: 'PreToolUse',
-          permissionDecision: 'defer',
-          permissionDecisionReason:
-            '[pilot-sql/migration-verifier] Advisory — no HasQueryFilter detected in DbContext. Not blocked.',
-        },
         systemMessage:
           '[pilot-sql/migration-verifier] No HasQueryFilter call found in any DbContext ' +
           'scanned (up to 10 files in project root and src/). For multi-tenant and soft-delete ' +
