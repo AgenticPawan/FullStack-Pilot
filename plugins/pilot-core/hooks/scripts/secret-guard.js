@@ -71,6 +71,18 @@ const PATTERNS = [
     name: 'STRIPE_SECRET_KEY',
     re: /\b[rs]k_live_[A-Za-z0-9]{20,}\b/,
   },
+  {
+    name: 'JSON_QUOTED_PASSWORD',
+    // "password": "value" (or similar keys) in JSON/YAML config files.
+    // Excludes values that start with placeholder chars: <, {, %, $, @.
+    re: /"(?:password|secret|token|api[_-]?key|private[_-]?key|client[_-]?secret)"\s*:\s*"(?![<{%$@])[^"$`{<>]{6,}"/i,
+  },
+  {
+    name: 'DOTENV_SECRET',
+    // VAR=value in .env files — common CI secret variable names.
+    // Excludes values that start with placeholder chars or are empty/short.
+    re: /(?:^|\n)(?:PASSWORD|SECRET|TOKEN|API_KEY|PRIVATE_KEY|CLIENT_SECRET|REFRESH_TOKEN|ACCESS_TOKEN)\s*=\s*(?![<{%$@"'])[^\s\n]{6,}/m,
+  },
 ];
 
 function main() {

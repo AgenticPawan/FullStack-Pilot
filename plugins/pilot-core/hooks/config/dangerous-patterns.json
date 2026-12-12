@@ -22,11 +22,11 @@
     {
       "id": "no-sql-interpolation",
       "name": "SQL_STRING_INTERPOLATION",
-      "action": "warn",
-      "description": "Interpolated SQL string — a sink unless routed through a parameterizing API",
+      "action": "deny",
+      "description": "Interpolated SQL string passed to a raw-execution API — SQL-injection sink",
       "fileExtensions": [".cs"],
       "pattern": "\\$@?\"[^\"\\n]*(?:\\bSELECT\\b[^\"\\n]*\\bFROM\\b|\\bINSERT\\s+INTO\\b|\\bUPDATE\\b[^\"\\n]*\\bSET\\b|\\bDELETE\\s+FROM\\b)[^\"\\n]*\\{[^}\\n]*\\}",
-      "message": "Interpolated SQL detected. Safe ONLY via EF Core FromSqlInterpolated/ExecuteSqlInterpolated (holes become parameters). If this is FromSqlRaw/ExecuteSqlRaw or assigned into raw command text, it is a SQL-injection sink — parameterize it. Advisory — not blocked."
+      "message": "Interpolated SQL detected. Use EF Core FromSqlInterpolated/ExecuteSqlInterpolated (C# holes become SQL parameters) or pass a FormattableString. Never pass an interpolated string to FromSqlRaw/ExecuteSqlRaw — it is a SQL-injection sink."
     },
     {
       "id": "no-datetime-now",

@@ -77,6 +77,12 @@ function preMulti(filePath, newStrings) {
   };
 }
 
+// Build a Bash PreToolUse payload
+function bash(command) {
+  return { hook_event_name: 'PreToolUse', tool_name: 'Bash',
+    tool_input: { command }, cwd: os.tmpdir() };
+}
+
 // ── secret-guard tests ────────────────────────────────────────────────────────
 
 console.log('\n  secret-guard');
@@ -172,6 +178,27 @@ check('passes AccountKey placeholder (not a literal secret)',
     'AccountName=devstore;AccountKey=<your-account-key>')),
   false);
 
+// V3 — JSON quoted key-value and .env unquoted secret patterns (Phase 1 bypass fixes)
+check('blocks JSON quoted password key-value ("password": "hunter2...")',
+  runHook('secret-guard.js', pre('Write', '/p/appsettings.json',
+    '{\n  "Database": {\n    "password": "hunter2abc123!"\n  }\n}')),
+  true);
+
+check('blocks .env CLIENT_SECRET unquoted entry',
+  runHook('secret-guard.js', pre('Write', '/p/.env',
+    'DATABASE_URL=postgres://localhost/db\nCLIENT_SECRET=abc123def456ghi789jkl')),
+  true);
+
+check('passes .env CLIENT_SECRET with ${VAR} placeholder',
+  runHook('secret-guard.js', pre('Write', '/p/.env',
+    'CLIENT_SECRET=${AZURE_CLIENT_SECRET}')),
+  false);
+
+check('passes JSON "password" with <placeholder> value',
+  runHook('secret-guard.js', pre('Write', '/p/appsettings.json',
+    '{"password": "<your-password-here>"}')),
+  false);
+
 // ── dangerous-patterns tests ──────────────────────────────────────────────────
 
 console.log('\n  dangerous-patterns');
@@ -240,11 +267,12 @@ check('blocks innerHTML introduced via MultiEdit edits[]',
     ['const safe = 1;', 'this.el.nativeElement.innerHTML = userInput;'])),
   true);
 
-// V4 — interpolated SQL (warn) and tightened concat (no constant-only false positive)
-checkWarn('warns (non-blocking) on interpolated SQL sink',
+// V4 — interpolated SQL (deny, P0 fix) and tightened concat (no constant-only false positive)
+check('blocks interpolated SQL (ExecuteSqlRaw with $"...{...}" — SQL injection sink)',
   runHook('dangerous-patterns.js', pre('Write', '/p/Repo.cs',
     'ctx.Database.ExecuteSqlRaw($"DELETE FROM Logs WHERE Id = {id}");'),
-    { CLAUDE_PROJECT_DIR: os.tmpdir() }));
+    { CLAUDE_PROJECT_DIR: os.tmpdir() }),
+  true);
 
 check('passes benign interpolated string (no SQL shape)',
   runHook('dangerous-patterns.js', pre('Write', '/p/Log.cs',
@@ -691,6 +719,77 @@ check('passes migration verifier when kill-switch is off',
   else { console.error('    ✗ skips HasQueryFilter check when enable_query_filter_check=false');
     console.error(`      stdout=${r.stdout.slice(0,200)}`); failed++; }
 }
+
+// ── bash-guard tests ──────────────────────────────────────────────────────────
+
+console.log('\n  bash-guard');
+
+// Force-push bypass cases — these were P0 bypasses: flags after remote/refspec
+check('blocks git push --force origin main (flag before remote, pre-existing)',
+  runHook('bash-guard.js', bash('git push --force origin main')), true);
+
+check('blocks git push origin main --force (flag AFTER remote — was bypass)',
+  runHook('bash-guard.js', bash('git push origin main --force')), true);
+
+check('blocks git push -f origin main (short flag before remote, pre-existing)',
+  runHook('bash-guard.js', bash('git push -f origin main')), true);
+
+check('blocks git push origin -f main (short flag after remote — was bypass)',
+  runHook('bash-guard.js', bash('git push origin -f main')), true);
+
+check('blocks git push origin +main (+refspec force notation — was bypass)',
+  runHook('bash-guard.js', bash('git push origin +main')), true);
+
+check('blocks git push origin +refs/heads/main:refs/heads/main (+refspec long — was bypass)',
+  runHook('bash-guard.js', bash('git push origin +refs/heads/main:refs/heads/main')), true);
+
+// git reset / clean
+check('blocks git reset --hard HEAD~3 (arg after flag — pre-existing)',
+  runHook('bash-guard.js', bash('git reset --hard HEAD~3')), true);
+
+check('blocks git clean -fd (compound short flag)',
+  runHook('bash-guard.js', bash('git clean -fd')), true);
+
+// rm -rf on dangerous paths (was warn-only — now deny)
+check('blocks rm -rf / (root — was warn only)',
+  runHook('bash-guard.js', bash('rm -rf /')), true);
+
+check('blocks rm -rf ~ (home dir — was warn only)',
+  runHook('bash-guard.js', bash('rm -rf ~')), true);
+
+// Azure CLI delete — was bypass because only specific resource types were checked
+check('blocks az group delete --name rg --yes (was bypass)',
+  runHook('bash-guard.js', bash('az group delete --name rg --yes')), true);
+
+check('blocks az webapp delete --name myapp (pre-existing pattern)',
+  runHook('bash-guard.js', bash('az webapp delete --name myapp')), true);
+
+// grep false positive — MUST NOT be blocked (read-only search, not SQL execution)
+check('allows grep -r "DROP TABLE" . (read-only search — was false positive)',
+  runHook('bash-guard.js', bash('grep -r "DROP TABLE" .')), false);
+
+// SQL executor — only sqlcmd/psql etc. should be checked for DROP TABLE
+check('blocks sqlcmd DROP TABLE (SQL execution — scoped check)',
+  runHook('bash-guard.js', bash('sqlcmd -S server -Q "DROP TABLE dbo.Users"')), true);
+
+// Safe commands — must NOT be blocked
+check('allows git push origin feature-branch (no --force)',
+  runHook('bash-guard.js', bash('git push origin feature-branch')), false);
+
+check('allows git push --force-with-lease origin main (safe force alternative)',
+  runHook('bash-guard.js', bash('git push --force-with-lease origin main')), false);
+
+check('allows git status (read-only)',
+  runHook('bash-guard.js', bash('git status')), false);
+
+check('allows git reset --soft HEAD~1 (soft reset, no --hard)',
+  runHook('bash-guard.js', bash('git reset --soft HEAD~1')), false);
+
+check('allows dotnet build (non-destructive build command)',
+  runHook('bash-guard.js', bash('dotnet build MyApp.sln')), false);
+
+check('allows rm -rf node_modules (expected cleanup target)',
+  runHook('bash-guard.js', bash('rm -rf node_modules')), false);
 
 // ── Summary ───────────────────────────────────────────────────────────────────
 
