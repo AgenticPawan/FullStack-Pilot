@@ -171,6 +171,19 @@ node scripts/validate.mjs
 
 Checks `marketplace.json`, every `plugin.json`, every `SKILL.md` frontmatter (description ≤ 1024 chars), and every `hooks.json` for schema correctness and script existence. Exits non-zero on any failure.
 
+## Limits
+
+FullStack Pilot is a code-review and delivery aid, not a security enforcement layer. Know what it does not cover before using it in a security-sensitive context.
+
+| Limit | Detail |
+|---|---|
+| **Hooks are advisory** | Write/Edit hooks can suggest or block individual tool calls, but a determined model can rephrase around them. Use Git branch protection, GitHub Secret Scanning, and Azure Policy for hard enforcement. |
+| **No network exfiltration coverage** | Hooks fire on Claude tool calls only. They cannot detect or block data sent over HTTP, to external services, or via the clipboard. |
+| **System-prompt injection risk** | An attacker who controls file content Claude reads could instruct it to bypass hooks or ignore conventions. |
+| **Hooks don't run on direct commands** | If you run `git push --force` in your terminal, bash-guard never fires. The guards only protect Claude's own tool calls. |
+| **Reviewers miss context-dependent bugs** | Reviewers read individual files or diffs. Cross-file logic bugs (e.g., a permission guard that is correct in isolation but bypassed by a middleware ordering issue) may not surface without a full end-to-end test. |
+| **eval/ harness needs live API access** | The scoring baseline in `eval/` requires a paid Claude API session. The seeded-defect recall target (≥15 points above baseline) is a goal, not a shipped measurement. |
+
 ## Relationship to dotnet/skills
 
 FullStack Pilot builds on, not replaces, Microsoft's official [`dotnet/skills`](https://github.com/dotnet/skills). `/fsp-init` prints the exact install commands for it when it detects .NET. Routing: EF Core performance/query optimization, test running, framework upgrades, and minimal-API endpoint work route to `dotnet/skills`. `pilot-dotnet` covers the conventions Microsoft's skills deliberately leave to each team — Clean Architecture layering, permission-based auth, multitenancy, audit fields, API versioning, modular DI.
