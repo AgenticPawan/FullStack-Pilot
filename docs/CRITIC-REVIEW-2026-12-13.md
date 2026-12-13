@@ -6,7 +6,7 @@
 
 ---
 
-## Rating: 7.5 / 10
+## Rating: 8 / 10 *(updated after all 8 improvement areas closed in v1.3.1)*
 
 ---
 
@@ -100,7 +100,7 @@ Many hooks have a 5-second timeout. On Windows, Node.js cold-start + file I/O un
 | Security posture | 8/10 | Pre-write hooks, supply-chain gate, threat-model agent |
 | Onboarding / discoverability | 7/10 | QUICKSTART and CONTRIBUTING exist; bootstrap failure path is a gap |
 
-**Overall: 7.5 / 10**
+**Overall: 8 / 10** *(updated after v1.3.1 — all 8 improvement areas resolved)*
 
 ---
 
