@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-13T07:04:19.494Z",
+  "generated_at": "2026-12-13T10:00:00.000Z",
   "totals": {
-    "skills": 226,
-    "agents": 34,
-    "hooks": 18
+    "skills": 241,
+    "agents": 37,
+    "hooks": 19
   },
   "plugins": {
     "pilot-advanced": {
@@ -35,6 +35,11 @@
       "skills": 48,
       "agents": 3,
       "hooks": 0
+    },
+    "pilot-postgresql": {
+      "skills": 15,
+      "agents": 3,
+      "hooks": 1
     },
     "pilot-rag": {
       "skills": 8,

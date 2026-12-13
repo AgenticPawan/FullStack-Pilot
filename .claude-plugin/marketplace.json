@@ -81,6 +81,14 @@
       "author": { "name": "FullStack Pilot Contributors" },
       "license": "MIT",
       "keywords": ["aws", "iam", "cdk", "cloudformation", "terraform", "eks", "lambda"]
+    },
+    {
+      "name": "pilot-postgresql",
+      "source": "./plugins/pilot-postgresql",
+      "description": "PostgreSQL governance for .NET shops: EF Core + Npgsql, Dapper, migration safety (lock-safe DDL, CREATE INDEX CONCURRENTLY), Row Level Security multitenancy, JSONB/arrays, partitioning, CDC/logical replication, pg_stat_statements performance review, PgBouncer connection pooling — with @pg-reviewer, @pg-implementor, and @pg-support agents",
+      "author": { "name": "FullStack Pilot Contributors" },
+      "license": "MIT",
+      "keywords": ["postgresql", "npgsql", "efcore", "dapper", "rls", "jsonb", "pgbouncer"]
     }
   ]
 }

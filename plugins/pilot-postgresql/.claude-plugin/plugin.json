@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "pilot-postgresql",
+  "displayName": "Pilot PostgreSQL",
+  "version": "0.1.0",
+  "dependencies": [
+    {
+      "name": "pilot-core",
+      "version": ">=0.35.0"
+    }
+  ],
+  "description": "PostgreSQL / EF Core + Npgsql + Dapper governance: migration safety (lock-safe DDL, CREATE INDEX CONCURRENTLY), Row Level Security multitenancy, JSONB/array columns, declarative partitioning, CDC/logical replication, pg_stat_statements performance review, PgBouncer connection pooling, pgcrypto data protection, autovacuum tuning, pgTAP/Testcontainers testing — with @pg-reviewer, @pg-implementor, and @pg-support agents",
+  "author": {
+    "name": "AgenticPawan",
+    "url": "https://github.com/AgenticPawan"
+  },
+  "homepage": "https://github.com/AgenticPawan/FullStack-Pilot#pilot-postgresql",
+  "repository": "https://github.com/AgenticPawan/FullStack-Pilot",
+  "license": "MIT",
+  "userConfig": {
+    "enable_pg_migration_verifier": {
+      "title": "Enable PostgreSQL migration safety verifier",
+      "type": "boolean",
+      "default": true,
+      "description": "When false, disables the PreToolUse hook that blocks destructive EF Core migrations (DropColumn/DropTable/AlterColumn) lacking a pilot-postgresql approval annotation and warns on non-concurrent index creation and tables without tenant identifiers."
+    },
+    "enable_rls_check": {
+      "title": "Enable Row Level Security advisory check",
+      "type": "boolean",
+      "default": true,
+      "description": "When false, disables the advisory check that warns when a new CreateTable migration has no TenantId/OrgId column and no ENABLE ROW LEVEL SECURITY annotation. Cost: lightweight pattern match only."
+    }
+  },
+  "keywords": [
+    "postgresql",
+    "npgsql",
+    "efcore",
+    "dapper",
+    "rls",
+    "row-level-security",
+    "jsonb",
+    "partitioning",
+    "pgbouncer",
+    "pg-stat-statements",
+    "migrations",
+    "cdc",
+    "logical-replication",
+    "pgcrypto",
+    "autovacuum",
+    "review-agent",
+    "implementor-agent",
+    "support-agent"
+  ]
+}
