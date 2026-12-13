@@ -1,7 +1,7 @@
 ---
 name: sql-multitenancy
 description: "Audits EF Core tenant isolation at the data layer: verifies HasQueryFilter is applied to every entity with"
-when_to_use: tenant isolation, multitenancy, global query filter, HasQueryFilter, IgnoreQueryFilters, TenantId
+when_to_use: tenant isolation, multitenancy, row-level security, global query filter, HasQueryFilter, IgnoreQueryFilters, TenantId, EF Core tenant filter
 ---
 
 ## Standard IDs

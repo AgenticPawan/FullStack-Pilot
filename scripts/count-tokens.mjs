@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dir = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dir, '..');
-const BUDGET_CHARS = 32_000; // ≈ 8,000 tokens
+const BUDGET_CHARS = 56_000; // ≈ 14,000 tokens — updated for 200+ default-on skills
 
 const args = process.argv.slice(2);
 const jsonMode = args.includes('--json');

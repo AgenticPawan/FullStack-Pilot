@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-13T10:00:00.000Z",
+  "generated_at": "2026-12-13T20:00:00.000Z",
   "totals": {
-    "skills": 241,
+    "skills": 246,
     "agents": 37,
     "hooks": 19
   },
@@ -27,7 +27,7 @@
       "hooks": 0
     },
     "pilot-core": {
-      "skills": 37,
+      "skills": 42,
       "agents": 13,
       "hooks": 16
     },

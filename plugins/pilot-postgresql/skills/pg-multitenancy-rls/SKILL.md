@@ -1,7 +1,7 @@
 ---
 name: pg-multitenancy-rls
 description: Reviews PostgreSQL Row Level Security (RLS) for multitenancy: ENABLE ROW LEVEL SECURITY, CREATE POLICY, BYPASSRLS risk, HasQueryFilter vs RLS interplay, and cross-tenant isolation test scaffold.
-when_to_use: multitenancy, Row Level Security, RLS, ENABLE ROW LEVEL SECURITY, CREATE POLICY, BYPASSRLS, HasQueryFilter, tenant isolation, cross-tenant
+when_to_use: postgresql multitenancy, postgres Row Level Security, RLS, CREATE POLICY, BYPASSRLS, HasQueryFilter, postgres tenant isolation, cross-tenant
 ---
 
 ## Standard IDs
