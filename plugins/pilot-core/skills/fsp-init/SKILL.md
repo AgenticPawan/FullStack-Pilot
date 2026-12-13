@@ -1,7 +1,7 @@
 ---
 name: fsp-init
 description: Detect the project's Angular/.NET/SQL/Azure stack, write stack-profile.json, then scaffold CLAUDE.
-when_to_use: /fsp-init, initialize project, detect stack, setup governance, scaffold CLAUDE.
+when_to_use: /fsp-init, initialize project, detect stack, setup governance, scaffold CLAUDE, bootstrap project profile
 ---
 
 # /fsp-init — Stack Detection and Scaffold

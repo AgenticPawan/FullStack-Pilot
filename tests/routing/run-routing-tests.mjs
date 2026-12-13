@@ -151,7 +151,7 @@ console.log('\n  skill routing — azure governance');
 assertTopN('azure security baseline', 'managed identity RBAC private endpoint least privilege public storage', 'azure-security-baseline', 3);
 assertTopN('azure keyvault', 'azure key vault appconfig managed identity secret rotation', 'azure-keyvault-appconfig', 3);
 assertTopN('azure container apps', 'deploy azure container apps aca bicep scaling', 'azure-container-apps', 3);
-assertTopN('azure cicd security', 'github actions cicd deployment workflow OIDC federated identity security', 'azure-cicd-security', 3);
+assertTopN('azure cicd security', 'github actions cicd azure/login OIDC federated credential service principal secret security', 'azure-cicd-security', 3);
 
 console.log('\n  skill routing — advanced (opt-in) skills');
 

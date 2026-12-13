@@ -1,6 +1,6 @@
 # FullStack Pilot
 
-> 206 governance skills and 31 agents for [Claude Code](https://claude.ai/code) — Angular · React/Next.js · .NET · SQL Server · Azure
+> 226 governance skills and 34 agents for [Claude Code](https://claude.ai/code) — Angular · React/Next.js · .NET · SQL Server · Azure · AWS
 
 <p align="center">
   <img src="docs/architecture.svg" alt="FullStack Pilot architecture diagram" width="900">
@@ -35,7 +35,7 @@ See [docs/QUICKSTART.md](docs/QUICKSTART.md) for the full walkthrough and
 
 Teams using Claude Code for full-stack Microsoft apps keep re-inventing the same rules: every `CLAUDE.md` hand-rolls the same auth pattern, the same "parameterized queries only" SQL convention, the same "no role checks — permissions only" guard. When those rules drift between projects or a new developer skips one, production gets a bug or a compliance finding.
 
-FullStack Pilot ships those rules as 206 versioned, stack-specific skills and 31 agents. Every new project starts from a consistent governance baseline rather than a blank slate.
+FullStack Pilot ships those rules as 226 versioned, stack-specific skills and 34 agents. Every new project starts from a consistent governance baseline rather than a blank slate.
 
 ## Install
 
@@ -49,6 +49,8 @@ FullStack Pilot ships those rules as 206 versioned, stack-specific skills and 31
 /plugin install pilot-dotnet@fullstack-pilot     # C# / ASP.NET Core 8–11
 /plugin install pilot-sql@fullstack-pilot        # SQL Server / EF Core
 /plugin install pilot-azure@fullstack-pilot      # Azure / Bicep
+/plugin install pilot-react@fullstack-pilot      # React 18-19 / Next.js 13+
+/plugin install pilot-aws@fullstack-pilot        # AWS CDK / CloudFormation / Terraform
 /plugin install pilot-rag@fullstack-pilot        # optional: self-hosted RAG over your own codebase
 
 # 3. Reload
@@ -96,6 +98,7 @@ Each stack plugin ships a specialist trio you invoke by @-mentioning in any Clau
 | .NET / ASP.NET Core | `@dotnet-reviewer` | `@dotnet-implementor` | `@dotnet-support` |
 | SQL Server / EF Core | `@sql-reviewer` | `@sql-implementor` | `@sql-support` |
 | Azure / Bicep | `@infra-reviewer` | `@infra-implementor` | `@infra-support` |
+| AWS / CDK / Terraform | `@aws-infra-reviewer` | `@aws-infra-implementor` | `@aws-infra-support` |
 | All layers at once | `@fullstack-reviewer` | `@fullstack-implementor` | `@fullstack-support` |
 
 **Reviewers** find problems and output structured findings with standard IDs, severity, and fix guidance — they never modify files.  
@@ -131,6 +134,10 @@ Three agents are optimised for specific enterprise roles rather than stack layer
 | `pilot-sql` | 9 | 4 | Migration safety, injection defense, schema design, data retention & GDPR purge, data protection (TDE / DDM / Always Encrypted), index maintenance, backup/restore drills; `@db-migration-planner` for expand/contract sequencing |
 | `pilot-azure` | 13 | 3 | CAF naming, security baseline, WAF review, Container Apps, Key Vault + App Config, FinOps guardrails, container image security, SLO/error-budget policy |
 | `pilot-rag` | 8 | 2 | `/fsp-rag-init` scaffolds a local self-hosted RAG system into `./pilot-rag/` — Microsoft.Extensions.AI abstraction (swap Ollama↔Azure OpenAI by appsettings only), Qdrant, five chunkers with idempotent ingestion, SSE `/ask` with score floor and source citation, Angular Signals chat UI, 80% retrieval hit-rate gate |
+| `pilot-react` | 20 | 3 | React 18-19 / Next.js 13+ governance: hooks, state, server components, App Router, a11y, authentication, routing, forms, API codegen, feature flags, telemetry, i18n, lint governance |
+| `pilot-aws` | 20 | 3 | AWS CDK / CloudFormation / Terraform governance: IAM least-privilege, S3, VPC design, Lambda, ECS/EKS, RDS, Secrets Manager/KMS, Security Hub posture, CloudWatch/X-Ray observability, cost/FinOps guardrails, CI/CD OIDC, WAF/CloudFront, API Gateway, resilience, SLO monitoring |
+| `pilot-react` | 20 | 3 | Security, testing, performance, state management, server components, Next.js App Router, authentication, routing, a11y, forms (React Hook Form + Zod), API codegen (orval), feature flags, telemetry, i18n, lint governance |
+| `pilot-aws` | 20 | 3 | IAM least-privilege, S3 security, VPC design, Lambda, ECS/EKS, RDS hardening, CDK / CloudFormation / Terraform patterns, Secrets Manager / KMS, Security Hub posture, CloudWatch / X-Ray observability, cost / FinOps guardrails, CI/CD OIDC, WAF / CloudFront, API Gateway, resilience, SLO monitoring |
 | `pilot-advanced` _(opt-in)_ | 33 | 0 | Specialised skills: gRPC, GraphQL, chaos engineering, Saga orchestration, YARP gateway, .NET Aspire, DAST security scanning, SignalR scale-out, AKS governance, SQL HADR/failover, temporal tables/CDC, Angular SSR, PWA, visual regression, NgRx, landing-zone topology, multi-region DR. Install alongside your stack plugins when needed. |
 
 ## Hooks — always-on enforcement

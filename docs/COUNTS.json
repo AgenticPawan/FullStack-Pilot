@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-13T05:28:03.611Z",
+  "generated_at": "2026-12-13T07:04:19.494Z",
   "totals": {
-    "skills": 206,
-    "agents": 31,
+    "skills": 226,
+    "agents": 34,
     "hooks": 18
   },
   "plugins": {
@@ -13,6 +13,11 @@
     },
     "pilot-angular": {
       "skills": 27,
+      "agents": 3,
+      "hooks": 0
+    },
+    "pilot-aws": {
+      "skills": 20,
       "agents": 3,
       "hooks": 0
     },

@@ -3,6 +3,52 @@
 All notable changes to FullStack Pilot are documented here. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## v1.3.0 — 2026-12-13
+
+pilot-aws 0.1.0 — new plugin adding AWS governance.
+
+### Added
+
+**pilot-aws (0.1.0) — 20 skills + 3 agents**
+
+New plugin for AWS enterprise teams using CDK / CloudFormation / Terraform:
+
+Skills (20 — 121 standard checks):
+- `aws-iam-governance` (IAM-001..IAM-007) — wildcard actions, broad trust policies, SCPs, long-lived keys, permission boundaries, Access Analyzer
+- `aws-secrets-management` (KMS-001..KMS-006) — plaintext env vars, Secrets Manager rotation, KMS auto-rotation, SSM SecureString, broad grants
+- `aws-security-hub-posture` (SGH-001..SGH-006) — Security Hub, CIS benchmark, GuardDuty, Inspector, Macie, finding routing
+- `aws-network-security` (VPN-001..VPN-007) — 0.0.0.0/0 inbound, VPC endpoints, Flow Logs, default VPC, NACLs, PrivateLink, Transit Gateway
+- `aws-lambda-governance` (LAM-001..LAM-007) — DLQ, execution role scope, reserved concurrency, timeout, X-Ray, plaintext secret, Graviton2
+- `aws-ecs-eks-governance` (EKS-001..EKS-007) — privileged containers, EKS control-plane logs, IRSA, cluster-admin RBAC, runAsNonRoot, public endpoint, Pod Security Standards
+- `aws-ec2-ami-governance` (AMI-001..AMI-005) — IMDSv2 enforcement, public IP, SSH/RDP exposure, AMI freshness, instance profile
+- `aws-s3-governance` (S3S-001..S3S-007) — Block Public Access, bucket policy, SSE, versioning, access logging, MFA Delete, BucketOwnerEnforced ACL
+- `aws-rds-governance` (RDS-001..RDS-006) — public accessibility, encryption, backup retention, Multi-AZ, SSL enforcement, monitoring
+- `aws-cdk-patterns` (CDK-001..CDK-007) — Aspects guardrails, L2 constructs, bootstrap policy, cdk diff gate, hardcoded IDs, RemovalPolicy.DESTROY, cost tags
+- `aws-cloudformation-patterns` (CFN-001..CFN-006) — DeletionPolicy, UpdateReplacePolicy, drift detection, change set gate, logical IDs, SSM parameter refs
+- `aws-terraform-patterns` (TAP-001..TAP-005) — provider pinning, remote state backend, prevent_destroy, hardcoded account/region, module version pinning
+- `aws-observability` (CWX-001..CWX-006) — CloudTrail, log retention, composite alarms, X-Ray, structured logging, dashboards
+- `aws-cost-governance` (CST-001..CST-006) — cost-allocation tags, Budgets alerts, NAT vs VPC endpoint, idle resources, Savings Plans, Trusted Advisor
+- `aws-vpc-design` (VPC-001..VPC-006) — Multi-AZ subnets, NAT gateway, CIDR sizing, DNS settings, Flow Logs archival, database subnet tier
+- `aws-cicd-security` (ACI-001..ACI-006) — OIDC vs access keys, ECR scan on push, SBOM generation, CodeBuild IAM role, change set approval, prod approval gate
+- `aws-resilience-patterns` (ARP-001..ARP-006) — SQS DLQ, EventBridge retry, Auto Scaling min capacity, S3 Cross-Region Replication, PITR, chaos testing
+- `aws-waf-cloudfront` (AWF-001..AWF-006) — WAF WebACL, rate-limiting, Origin Access Control, security headers policy, WAF logging, geo-restriction
+- `aws-slo-monitoring` (SLM-001..SLM-005) — Synthetics canary, Application Signals, burn-rate alarms, PagerDuty/SNS wiring, SLO-as-code
+- `aws-api-gateway-governance` (AGW-001..AGW-006) — WAF association, throttling/usage plan, execution logging, authorizer, private API, mTLS
+
+Agents (3):
+- `@aws-infra-reviewer` — sonnet, disallowedTools: Write Edit, 20-file read budget; skill inventory covers all 20 skills; categories A–T (one per skill)
+- `@aws-infra-implementor` — no hardcoded model, four-step verification contract (cdk synth + terraform validate + cfn-lint + pre-existing red), 30-file read budget; hard gates on IAM/public-endpoint/destructive changes
+- `@aws-infra-support` — sonnet, disallowedTools: Write Edit, 25-file read budget; triage taxonomy for IAM/AuthZ, Networking, Compute, Data, Observability, Cost layers
+
+**Orchestrator updates**
+- `fullstack-reviewer.md` — AWS CDK/CFN/Terraform layer row in classifier; AWS section in aggregate report; description updated
+- `fullstack-support.md` — AWS infrastructure routing row; description updated
+
+**Repository**
+- `README.md` updated to 226 skills · 34 agents · 18 hooks; `pilot-aws` in install and plugins table; `pilot-react` in install section
+
+---
+
 ## v1.2.0 — 2026-12-13
 
 pilot-react 0.1.0 — new plugin adding React / Next.js governance.

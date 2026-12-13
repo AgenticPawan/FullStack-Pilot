@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "pilot-aws",
+  "displayName": "Pilot AWS",
+  "version": "0.1.0",
+  "description": "AWS governance: IAM least-privilege, S3 security, RDS hardening, Lambda, ECS/EKS, VPC design, Secrets Manager/KMS, Security Hub posture, CDK patterns, CloudFormation safety, Terraform patterns, CloudWatch/X-Ray observability, cost/FinOps guardrails, CI/CD OIDC security, WAF/CloudFront, API Gateway, resilience, and SLO monitoring — with @aws-infra-reviewer, @aws-infra-implementor, and @aws-infra-support agents",
+  "author": { "name": "AgenticPawan", "url": "https://github.com/AgenticPawan" },
+  "homepage": "https://github.com/AgenticPawan/FullStack-Pilot#pilot-aws",
+  "repository": "https://github.com/AgenticPawan/FullStack-Pilot",
+  "license": "MIT",
+  "dependencies": [{ "name": "pilot-core", "version": ">=0.35.0" }],
+  "keywords": [
+    "aws", "iam", "s3", "lambda", "ecs", "eks", "cdk", "cloudformation",
+    "terraform", "vpc", "rds", "cloudwatch", "finops", "waf", "cloudfront",
+    "api-gateway", "review-agent", "implementor-agent", "support-agent"
+  ]
+}

@@ -73,6 +73,14 @@
       "author": { "name": "FullStack Pilot Contributors" },
       "license": "MIT",
       "keywords": ["react", "nextjs", "typescript", "hooks", "app-router"]
+    },
+    {
+      "name": "pilot-aws",
+      "source": "./plugins/pilot-aws",
+      "description": "AWS governance for enterprise teams: IAM least-privilege, S3 security, VPC design, Lambda, ECS/EKS, RDS hardening, CDK / CloudFormation / Terraform patterns, Secrets Manager/KMS, Security Hub posture, CloudWatch/X-Ray observability, cost/FinOps guardrails, CI/CD OIDC, WAF/CloudFront, API Gateway, resilience, and SLO monitoring — with @aws-infra-reviewer, @aws-infra-implementor, and @aws-infra-support agents",
+      "author": { "name": "FullStack Pilot Contributors" },
+      "license": "MIT",
+      "keywords": ["aws", "iam", "cdk", "cloudformation", "terraform", "eks", "lambda"]
     }
   ]
 }
