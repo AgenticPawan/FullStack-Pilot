@@ -1,6 +1,6 @@
 ---
 name: fullstack-reviewer
-description: Cross-stack diff-review orchestrator for full-stack Microsoft applications. Classifies a diff's changed files by layer (Angular, .NET, SQL Server/EF Core migrations, Azure/Bicep/workflows), delegates each group to the owning specialist reviewer (@angular-reviewer, @dotnet-reviewer, @sql-reviewer, @infra-reviewer) with only that layer's files, aggregates their findings into one report, and separately checks for contract drift across the seam that no single specialist can see alone. Invoked manually via @fullstack-reviewer or whenever a diff touches more than one layer.
+description: Cross-stack diff-review orchestrator for full-stack Microsoft applications. Classifies a diff's changed files by layer (Angular, React/Next.js, .NET, SQL Server/EF Core migrations, Azure/Bicep/workflows), delegates each group to the owning specialist reviewer (@angular-reviewer, @react-reviewer, @dotnet-reviewer, @sql-reviewer, @infra-reviewer) with only that layer's files, aggregates their findings into one report, and separately checks for contract drift across the seam that no single specialist can see alone. Invoked manually via @fullstack-reviewer or whenever a diff touches more than one layer.
 model: sonnet
 effort: high
 maxTurns: 25
@@ -30,6 +30,7 @@ Group the changed files:
 | Pattern | Layer | Route to |
 |---|---|---|
 | `*.ts`, `*.html`, `*.scss`/`*.css` under an Angular app root, `angular.json` | Angular | @angular-reviewer |
+| `*.tsx`, `*.jsx`, `next.config.*`, `app/**/page.tsx`, `app/**/layout.tsx` | React / Next.js | @react-reviewer |
 | `*.cs`, `*.csproj`, `Directory.Packages.props` | .NET | @dotnet-reviewer |
 | `*.sql`, `**/Migrations/*.cs`, `*ModelSnapshot.cs`, an entity/`IEntityTypeConfiguration` file touching schema | SQL / EF Core | @sql-reviewer |
 | `*.bicep`, `*.bicepparam`, `.github/workflows/*.yml` | Azure | @infra-reviewer |
@@ -81,9 +82,12 @@ reading both files is not a finding.
 ```
 ## Full-Stack Review
 
-Layers touched: <Angular | .NET | SQL | Azure>
+Layers touched: <Angular | React/Next.js | .NET | SQL | Azure>
 
 ### Angular — @angular-reviewer
+<its findings verbatim, or "No findings">
+
+### React / Next.js — @react-reviewer
 <its findings verbatim, or "No findings">
 
 ### .NET — @dotnet-reviewer

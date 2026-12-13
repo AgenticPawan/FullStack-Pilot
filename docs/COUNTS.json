@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-13T00:00:00.000Z",
+  "generated_at": "2026-12-13T05:28:03.611Z",
   "totals": {
-    "skills": 186,
-    "agents": 28,
+    "skills": 206,
+    "agents": 31,
     "hooks": 18
   },
   "plugins": {
@@ -35,6 +35,11 @@
       "skills": 8,
       "agents": 2,
       "hooks": 1
+    },
+    "pilot-react": {
+      "skills": 20,
+      "agents": 3,
+      "hooks": 0
     },
     "pilot-sql": {
       "skills": 15,

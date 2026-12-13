@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "pilot-react",
+  "displayName": "Pilot React",
+  "version": "0.1.0",
+  "description": "React / Next.js governance: coding standards, security, testing, performance, state management, server components, authentication, routing, a11y, forms, API codegen, feature flags, telemetry, i18n, lint governance — with @react-reviewer, @react-implementor, and @react-support agents",
+  "author": {
+    "name": "AgenticPawan",
+    "url": "https://github.com/AgenticPawan"
+  },
+  "homepage": "https://github.com/AgenticPawan/FullStack-Pilot#pilot-react",
+  "repository": "https://github.com/AgenticPawan/FullStack-Pilot",
+  "license": "MIT",
+  "dependencies": [
+    { "name": "pilot-core", "version": ">=0.35.0" }
+  ],
+  "keywords": [
+    "react",
+    "nextjs",
+    "typescript",
+    "hooks",
+    "server-components",
+    "app-router",
+    "suspense",
+    "tanstack",
+    "react-query",
+    "review-agent",
+    "implementor-agent",
+    "support-agent"
+  ],
+  "experimental": {
+    "monitors": "./monitors/monitors.json"
+  }
+}

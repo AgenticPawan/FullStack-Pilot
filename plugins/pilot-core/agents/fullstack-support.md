@@ -27,7 +27,8 @@ Follow the failure from the outside in — stop at the first layer that owns the
 
 | Signal | Likely layer | Route to |
 |--------|-------------|----------|
-| Console error, NG0xxx, blank/frozen UI, rendering wrong data despite correct API response | Frontend | @angular-support |
+| Console error, NG0xxx, blank/frozen UI, rendering wrong data despite correct API response | Angular frontend | @angular-support |
+| Console error (React), hydration mismatch, Next.js build failure, React component crash | React frontend | @react-support |
 | HTTP 4xx/5xx with a ProblemDetails body, exception stack trace, correct request but wrong response | Backend | @dotnet-support |
 | Timeout/deadlock errors, slow endpoint whose time is spent in the query, missing/extra rows, migration failure | Database | @sql-support |
 | Deployment failure, resource unreachable, works locally but not deployed, scaling/quota/cost alert, identity/Key Vault denial | Infrastructure | @infra-support |

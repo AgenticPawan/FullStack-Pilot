@@ -1,0 +1,8 @@
+[
+  {
+    "name": "react-build-watch",
+    "command": "npm run build 2>&1",
+    "description": "Next.js / Vite build errors streamed as session notifications",
+    "when": "on-skill-invoke:react-testing"
+  }
+]

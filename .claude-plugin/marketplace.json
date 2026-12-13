@@ -65,6 +65,14 @@
       "author": { "name": "FullStack Pilot Contributors" },
       "license": "MIT",
       "keywords": ["grpc", "graphql", "chaos", "saga", "dast", "aspire", "yarp", "aks", "hadr"]
+    },
+    {
+      "name": "pilot-react",
+      "source": "./plugins/pilot-react",
+      "description": "React / Next.js governance for v18-19 / Next.js 13+: security, testing, performance, state, server components, App Router, authentication, routing, a11y, forms, API codegen, feature flags, telemetry, i18n, lint governance — with @react-reviewer, @react-implementor, and @react-support agents",
+      "author": { "name": "FullStack Pilot Contributors" },
+      "license": "MIT",
+      "keywords": ["react", "nextjs", "typescript", "hooks", "app-router"]
     }
   ]
 }

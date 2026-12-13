@@ -1,6 +1,6 @@
 # FullStack Pilot
 
-> 186 governance skills and 28 agents for [Claude Code](https://claude.ai/code) — Angular · .NET · SQL Server · Azure
+> 206 governance skills and 31 agents for [Claude Code](https://claude.ai/code) — Angular · React/Next.js · .NET · SQL Server · Azure
 
 <p align="center">
   <img src="docs/architecture.svg" alt="FullStack Pilot architecture diagram" width="900">
@@ -35,7 +35,7 @@ See [docs/QUICKSTART.md](docs/QUICKSTART.md) for the full walkthrough and
 
 Teams using Claude Code for full-stack Microsoft apps keep re-inventing the same rules: every `CLAUDE.md` hand-rolls the same auth pattern, the same "parameterized queries only" SQL convention, the same "no role checks — permissions only" guard. When those rules drift between projects or a new developer skips one, production gets a bug or a compliance finding.
 
-FullStack Pilot ships those rules as 175 versioned, stack-specific skills and 28 agents. Every new project starts from a consistent governance baseline rather than a blank slate.
+FullStack Pilot ships those rules as 206 versioned, stack-specific skills and 31 agents. Every new project starts from a consistent governance baseline rather than a blank slate.
 
 ## Install
 
