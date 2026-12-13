@@ -117,8 +117,10 @@ Once governance is running, add agent mentions to your PR workflow:
 **Skipping `/fsp-init`:** agent responses will be generic without `stack-profile.json`.
 Every agent reads the profile to know which Angular/NET/SQL/Azure versions you're running.
 
-**Installing on a non-Microsoft stack:** FullStack Pilot governs Angular + ASP.NET Core +
-SQL Server + Azure. React, Node, Postgres, GCP, AWS, and other stacks are out of scope.
+**Installing without reading the stack scope:** the core plugins govern Angular + ASP.NET
+Core + SQL Server + Azure. `pilot-react` and `pilot-aws` are available for those stacks
+but are at `0.1.0` maturity — fewer skills than the core. Vue, Node, Postgres, GCP, and
+other stacks have no coverage yet.
 
 **Running `/fsp-build` without reading the plan:** the pipeline stops at Step 3 and shows
 the architect's plan for your sign-off. Read it before confirming — auth changes,

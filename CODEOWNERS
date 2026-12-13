@@ -14,3 +14,6 @@
 /plugins/pilot-sql/                @AgenticPawan
 /plugins/pilot-azure/              @AgenticPawan
 /plugins/pilot-rag/                @AgenticPawan
+/plugins/pilot-react/              @AgenticPawan
+/plugins/pilot-aws/                @AgenticPawan
+/plugins/pilot-advanced/           @AgenticPawan

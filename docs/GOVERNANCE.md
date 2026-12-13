@@ -3,13 +3,18 @@
 ## Project scope
 
 FullStack Pilot governs **Angular + ASP.NET Core + SQL Server + Azure** projects using
-Claude Code. This scope is permanent; it is not a limitation we intend to lift.
+Claude Code. This is the core scope and the area where the governance skills are deepest.
 
-**In scope:** Angular (v15–20+), C# / .NET 8+, SQL Server / Azure SQL, EF Core, Azure /
+**Core scope:** Angular (v15–20+), C# / .NET 8+, SQL Server / Azure SQL, EF Core, Azure /
 Bicep, GitHub Actions for Azure deployments.
 
-**Out of scope:** React, Vue, Svelte, Node.js, Postgres, MySQL, AWS, GCP, other clouds,
-other languages. Governance skills for these stacks belong in separate plugins.
+**Stack expansions (pilot-react, pilot-aws):** React / Next.js and AWS governance are
+provided as optional plugins at `0.1.0` maturity. They follow the same skill, agent, and
+hook conventions as the core plugins but have fewer skills and less battle-testing. Treat
+them as a solid starting point, not a complete governance set.
+
+**Outside the roadmap:** Vue, Svelte, Node.js (server), Postgres, MySQL, GCP, and other
+stacks. Governance for these belongs in separate marketplace entries.
 
 ---
 

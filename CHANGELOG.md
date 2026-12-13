@@ -3,6 +3,30 @@
 All notable changes to FullStack Pilot are documented here. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## v1.3.1 — 2026-12-13
+
+Closes 6 of 8 improvement areas from the December 2026 critic review (areas 1, 4, 5, 6, 7, 8).
+
+### Fixed
+
+- **CODEOWNERS** — `pilot-react`, `pilot-aws`, and `pilot-advanced` were missing entries; added `@AgenticPawan` for all three.
+- **GOVERNANCE.md** — "Out of scope: React, AWS" contradicted the existence of `pilot-react` and `pilot-aws`. Updated to acknowledge them as stack-expansion plugins at `0.1.0` maturity with an honest note on depth relative to core. Moved Vue/Node/GCP/Postgres to "outside the roadmap".
+- **QUICKSTART.md** — "Common first-day mistakes" note incorrectly told users React and AWS are out of scope. Updated to reflect the new plugin landscape.
+- **validate.yml** — `claude plugin validate --strict` loop did not cover `pilot-react` or `pilot-aws`. Both now validated on every push/PR.
+- **TROUBLESHOOTING.md** — added a `/fsp-init detection failure` section: explains why non-standard layouts (Nx monorepo, custom output directories) can produce a wrong `stack-profile.json`, shows the JSON structure to edit manually, and documents the natural-language path hint.
+- **dotnet-reviewer description** — 1,200-char run-on sentence listing 50+ concern areas trimmed to a 3-sentence routing description. The full skill inventory is in the agent body's coverage table, which is the right place for it.
+- **hooks.json timeouts** — all PreToolUse security hooks (`secret-guard`, `dangerous-patterns`, `antipattern-guard`, `pre-spec-write`, `bash-guard`, `build-validator`, `pre-action-boundary-check`) and lightweight PostToolUse/PreCompact hooks bumped from 5s → 8s to avoid false timeouts on Windows cold-start.
+
+### Added
+
+- **ROADMAP.md** — two new planned items: per-skill version pinning (Medium priority, `[seeking contributor]`); `pilot-react` / `pilot-aws` skill parity with core.
+
+### Breaking
+
+None. All `/fsp-*` commands, skill IDs, hook output formats, and `plugin.json` fields are unchanged.
+
+---
+
 ## v1.3.0 — 2026-12-13
 
 pilot-aws 0.1.0 — new plugin adding AWS governance.

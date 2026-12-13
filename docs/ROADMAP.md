@@ -25,6 +25,8 @@ ownership — see [GOVERNANCE.md](GOVERNANCE.md) to claim one.
 | Item | Priority | Complexity | Notes |
 |---|---|---|---|
 | `@advanced-implementor` agent for `pilot-advanced` | High | Medium | 33 advanced skills currently have no orchestrating agent. Would load relevant skills based on scope and delegate to stack implementors. |
+| Per-skill version pinning | Medium | High | Teams currently pin at the plugin level only (e.g., `pilot-dotnet@0.30.0`). A `skill-version` frontmatter field + userConfig override would let a team lock a single skill (e.g., `dotnet-clean-architecture`) at a known-good commit while the rest of the plugin updates. Requires a locking resolver in the plugin loader. `[seeking contributor]` |
+| `pilot-react` / `pilot-aws` skill parity with core | Medium | High | Both plugins launched at 20 skills. Target is feature-parity depth with pilot-dotnet (48 skills). Priority areas: React advanced state, Next.js ISR/edge patterns; AWS Organizations, Control Tower, GuardDuty at account level. |
 | Deeper SQL Server coverage (promote from advanced) | High | Low | Promote `sql-hadr-failover`, `sql-temporal-cdc`, `sql-tsql-testing` from pilot-advanced to pilot-sql core — currently gated behind opt-in. |
 | Eval harness expansion (T-021 through T-030) | High | Medium | Extend eval/tasks.json with 10 more tasks covering multitenancy, Bicep, Angular signals, and feature tasks requiring build verification. |
 | Playwright e2e eval runner | Medium | High | Automated browser-driven eval that runs Angular component tasks without manual review. See eval/e2e/README.md. |

@@ -59,7 +59,7 @@ jobs:
       - name: Plugin validate (strict)
         run: |
           set -e
-          for plugin in plugins/pilot-core plugins/pilot-angular plugins/pilot-dotnet plugins/pilot-sql plugins/pilot-azure plugins/pilot-rag plugins/pilot-advanced; do
+          for plugin in plugins/pilot-core plugins/pilot-angular plugins/pilot-dotnet plugins/pilot-sql plugins/pilot-azure plugins/pilot-rag plugins/pilot-advanced plugins/pilot-react plugins/pilot-aws; do
             echo "Validating $plugin ..."
             claude plugin validate "./$plugin" --strict
           done

@@ -38,6 +38,39 @@ Phase 2 (scaffolding) only runs after you explicitly reply `YES` (or equivalent)
 Phase 1 confirmation prompt. If you want corrections applied first, describe them instead
 of replying yes.
 
+### `/fsp-init` detects the wrong stack version or misses a component
+
+This happens with non-standard project layouts (monorepos, custom output directories,
+mixed framework versions). The stack-detection skill reads `package.json`, `angular.json`,
+`.csproj`, and Bicep files from the working directory root — it will miss components
+nested more than two directories deep.
+
+**Manual override:**
+
+1. Run `/fsp-init` to let it write the best-effort `.claude/pilot/stack-profile.json`.
+2. Open the written file and edit the values directly — it is plain JSON:
+
+```json
+{
+  "angular": { "detected": true, "version": "19.1" },
+  "dotnet": { "detected": true, "version": "9.0", "aspnetcore": "9.0" },
+  "efcore": { "detected": true, "version": "9.0", "provider": "SqlServer" },
+  "azure": { "detected": true, "hasBicep": true }
+}
+```
+
+3. Set any component you want ignored to `"detected": false`.
+4. Save and reply `YES` to the Phase 2 confirmation prompt.
+
+If your project has unusual entry points (Nx monorepo, non-root `angular.json`, multiple
+`.csproj` files), pass the paths explicitly in your message to `/fsp-init`:
+```
+/fsp-init
+> The Angular app is under apps/portal/ and the .NET API is under src/MyApi/
+```
+
+The detection agent will read those paths instead of the defaults.
+
 ### EOL advisory printed for Angular 15/16 or .NET 6/7
 
 Expected behavior, not an error — see the [supported-versions matrix](../README.md#supported-versions).
