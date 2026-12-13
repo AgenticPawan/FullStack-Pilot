@@ -3,6 +3,53 @@
 All notable changes to FullStack Pilot are documented here. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## v1.2.0 — 2026-12-13
+
+pilot-react 0.1.0 — new plugin adding React / Next.js governance.
+
+### Added
+
+**pilot-react (0.1.0) — 20 skills + 3 agents**
+
+New plugin for React 18-19 and Next.js 13+ projects:
+
+Skills (20 — 93 standard checks):
+- `react-coding-standards` (RCS-001..RCS-007) — function components, hook rules, key props, TypeScript types, anonymous exports
+- `react-security` (RSE-001..RSE-007) — dangerouslySetInnerHTML, XSS, CSP nonce, CSRF, token storage, eval
+- `react-testing` (RTT-001..RTT-006) — RTL accessible queries, MSW handlers, snapshot discipline, e2e convention
+- `react-performance` (RPF-001..RPF-007) — unstable prop references, missing virtualization, absent code splitting, context stability
+- `react-state-management` (RST-001..RST-006) — server/client state boundary, useReducer discipline, Zustand selector memoization, TanStack Query key stability
+- `react-error-handling` (RER-001..RER-005) — missing error boundaries, silent mutations, unhandled rejections, telemetry reporting
+- `react-http-resilience` (RHR-001..RHR-006) — staleTime, mutation loading state, AbortController, optimistic rollback, QueryClient defaults
+- `react-authentication` (RAU-001..RAU-006) — localStorage token storage, PKCE vs implicit, middleware.ts guard, refresh rotation, NextAuth secrets
+- `react-routing-architecture` (RRA-001..RRA-005) — route code splitting, useEffect redirect anti-pattern, loader guards, search params, catch-all
+- `react-a11y` (RA11-001..RA11-007) — div soup, focus trap, alt text, ARIA misuse, label association, reduced-motion, skip link
+- `react-memory-leaks` (RML-001..RML-005) — useEffect async cleanup, event listener removal, subscription unsubscribe, AbortController, timer clear
+- `react-forms` (RFM-001..RFM-006) — React Hook Form + Zod, field-level errors, aria-describedby, double-submit, server error mapping
+- `react-api-client-codegen` (RAC-001..RAC-005) — orval/openapi-typescript codegen, CI drift check, generated TanStack Query hooks, env base URL
+- `react-feature-flags` (RFF-001..RFF-005) — flag SDK over env vars, top-level evaluation, stale flag cleanup, both-state test coverage
+- `react-telemetry` (RTL-001..RTL-005) — OTel browser SDK, PII-free events, W3C traceparent propagation, test opt-out pattern
+- `react-lint-governance` (RLG-001..RLG-005) — react-hooks plugin, typescript-eslint strict, justified disable comments, Prettier, CI lint gate
+- `react-i18n` (RIN-001..RIN-005) — no hardcoded strings, ICU plurals, explicit locale formatting, RTL layout, namespaced keys
+- `react-server-components` (SRC-001..SRC-007) — hook-in-RSC detection, useEffect data fetching, non-serialisable props, narrow use-client boundary, fetch caching, Suspense granularity
+- `nextjs-app-router` (NXR-001..NXR-007) — error.tsx, middleware auth, Server Action CSRF, metadata API, route groups, loading.tsx, parallel/intercepting routes
+- `nextjs-performance` (NXP-001..NXP-006) — next/image, next/font, generateStaticParams, bundle-analyzer, ISR revalidate, Edge Middleware
+
+Agents (3):
+- `@react-reviewer` — sonnet, disallowedTools: Write Edit, 20-file read budget; skill inventory covers all 20 skills
+- `@react-implementor` — no hardcoded model, four-step verification contract (tsc + test + pre-existing red + implementor-caused red), 30-file read budget
+- `@react-support` — sonnet, disallowedTools: Write Edit, 25-file read budget; triage taxonomy for Render/State/Network/Auth/Performance/Hydration/Memory layers
+
+**Orchestrator updates**
+- `fullstack-reviewer.md` — React/Next.js layer row in classifier; React section in aggregate report
+- `fullstack-support.md` — React routing row in layer classification table
+
+**Repository**
+- `README.md` updated to 206 skills · 31 agents · 18 hooks
+- `CLAUDE.md` standard header + Common commands section
+
+---
+
 ## v1.1.0 — 2026-12-13
 
 pilot-azure 0.21.0, pilot-sql 0.22.0, pilot-core 0.39.x (hook defects). Post-release gap-closure pass driven by the December 2026 external critic review.
