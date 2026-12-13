@@ -31,6 +31,8 @@ exit   # then: claude
 See [docs/QUICKSTART.md](docs/QUICKSTART.md) for the full walkthrough and
 [docs/SKILLS-MAP.md](docs/SKILLS-MAP.md) for a topic-to-skill lookup.
 
+[The comprehensive developer playbook as a published artifact](https://claude.ai/artifact/23AVG4RfbbKXX8mj2iWoGJ)
+
 ## The problem
 
 Teams using Claude Code for full-stack Microsoft apps keep re-inventing the same rules: every `CLAUDE.md` hand-rolls the same auth pattern, the same "parameterized queries only" SQL convention, the same "no role checks — permissions only" guard. When those rules drift between projects or a new developer skips one, production gets a bug or a compliance finding.
