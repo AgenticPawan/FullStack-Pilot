@@ -1,242 +1,336 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 575" width="1100" height="575"
-     role="img" aria-label="FullStack Pilot architecture: nine governance plugins for Angular, .NET, SQL Server, Azure, React, and AWS">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680"
+     role="img" aria-label="FullStack Pilot v1.4.0 — 10 governance plugins for Angular, .NET, SQL Server, PostgreSQL, Azure, React, and AWS">
   <defs>
-    <marker id="a" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-      <polygon points="0 0,8 3,0 6" fill="#64748b"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <linearGradient id="coreGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%"   stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="pipeGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%"   stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#172033"/>
+    </linearGradient>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.10"/>
+    </filter>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0,8 3,0 6" fill="#475569"/>
     </marker>
     <style>
-      .f { font-family: ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,sans-serif; }
-      .m { font-family: ui-monospace,'Cascadia Code','Fira Code',monospace; }
-      .s1,.s2,.s3,.s4,.s5,.s6 { opacity: 0.45; }
-      @keyframes step {
-        0%,16.67% { opacity: 1; }
-        22%,100%  { opacity: 0.45; }
+      .f { font-family: ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; }
+      .m { font-family: ui-monospace,'Cascadia Code','Fira Code','Consolas',monospace; }
+      .pipe-box { opacity: 0.5; transition: opacity 0.3s; }
+      @keyframes glow {
+        0%,100% { opacity: 0.5; }
+        50%      { opacity: 1;   }
       }
-      .s1 { animation: step 9s 0.0s infinite; }
-      .s2 { animation: step 9s 1.5s infinite; }
-      .s3 { animation: step 9s 3.0s infinite; }
-      .s4 { animation: step 9s 4.5s infinite; }
-      .s5 { animation: step 9s 6.0s infinite; }
-      .s6 { animation: step 9s 7.5s infinite; }
+      .p1 { animation: glow 6s 0.0s infinite; }
+      .p2 { animation: glow 6s 1.0s infinite; }
+      .p3 { animation: glow 6s 2.0s infinite; }
+      .p4 { animation: glow 6s 3.0s infinite; }
+      .p5 { animation: glow 6s 4.0s infinite; }
+      .p6 { animation: glow 6s 5.0s infinite; }
     </style>
   </defs>
 
-  <!-- ── BACKGROUND ─────────────────────────────────────────────────────────── -->
-  <rect width="1100" height="550" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+  <!-- ═══════════════════════════════════════════════════════════════════════════
+       BACKGROUND
+  ═══════════════════════════════════════════════════════════════════════════ -->
+  <rect width="1200" height="680" rx="16" fill="url(#bg)" stroke="#e2e8f0" stroke-width="1.5"/>
 
-  <!-- ── HEADER ─────────────────────────────────────────────────────────────── -->
-  <text x="550" y="36" class="f" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">FullStack Pilot</text>
-  <text x="550" y="54" class="f" text-anchor="middle" font-size="12" fill="#64748b">Codebase governance for full-stack Microsoft shops · React &amp; AWS stack expansions available · v1.3.1</text>
-  <line x1="20" y1="63" x2="1080" y2="63" stroke="#e2e8f0"/>
+  <!-- ═══════════════════════════════════════════════════════════════════════════
+       HEADER
+  ═══════════════════════════════════════════════════════════════════════════ -->
+  <text x="600" y="37" class="f" text-anchor="middle" font-size="24" font-weight="800" fill="#0f172a" letter-spacing="-0.5">FullStack Pilot</text>
+  <text x="600" y="56" class="f" text-anchor="middle" font-size="12" fill="#64748b">Codebase governance for full-stack teams · Angular · .NET · SQL Server · PostgreSQL · Azure · React · AWS · v1.4.0</text>
 
-  <!-- ── STACK PILLS ─────────────────────────────────────────────────────────── -->
-  <!-- Core pills centered; expansion pills follow with separator dot -->
-  <rect x="174" y="72" width="109" height="22" rx="11" fill="#dd0031"/>
-  <text x="228" y="87" class="f" text-anchor="middle" font-size="10.5" font-weight="600" fill="#fff">Angular 17–20</text>
+  <line x1="24" y1="66" x2="1176" y2="66" stroke="#e2e8f0" stroke-width="1"/>
 
-  <rect x="291" y="72" width="82"  height="22" rx="11" fill="#512bd4"/>
-  <text x="332" y="87" class="f" text-anchor="middle" font-size="10.5" font-weight="600" fill="#fff">.NET 8–11</text>
+  <!-- ── Technology pills ──────────────────────────────────────────────────── -->
+  <!-- Core pills -->
+  <rect x="82"  y="74" width="112" height="21" rx="10.5" fill="#dd0031"/>
+  <text x="138" y="89"  class="f" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">Angular 17–20</text>
 
-  <rect x="381" y="72" width="100" height="22" rx="11" fill="#b45309"/>
-  <text x="431" y="87" class="f" text-anchor="middle" font-size="10.5" font-weight="600" fill="#fff">SQL Server</text>
+  <rect x="202" y="74" width="88"  height="21" rx="10.5" fill="#512bd4"/>
+  <text x="246" y="89"  class="f" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">.NET 8–11</text>
 
-  <rect x="489" y="72" width="96"  height="22" rx="11" fill="#0078d4"/>
-  <text x="537" y="87" class="f" text-anchor="middle" font-size="10.5" font-weight="600" fill="#fff">Azure / Bicep</text>
+  <rect x="298" y="74" width="96"  height="21" rx="10.5" fill="#b45309"/>
+  <text x="346" y="89"  class="f" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">SQL Server</text>
+
+  <rect x="402" y="74" width="104" height="21" rx="10.5" fill="#0078d4"/>
+  <text x="454" y="89"  class="f" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">Azure / Bicep</text>
 
   <!-- separator -->
-  <circle cx="606" cy="83" r="2.5" fill="#cbd5e1"/>
+  <circle cx="522" cy="84.5" r="2.5" fill="#cbd5e1"/>
 
-  <!-- expansion pills (slightly lighter to signal secondary status) -->
-  <rect x="617" y="72" width="104" height="22" rx="11" fill="#087ea4"/>
-  <text x="669" y="87" class="f" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">React / Next.js</text>
+  <!-- Expansion pills -->
+  <rect x="532" y="74" width="108" height="21" rx="10.5" fill="#087ea4"/>
+  <text x="586" y="89"  class="f" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">React / Next.js</text>
 
-  <rect x="729" y="72" width="52"  height="22" rx="11" fill="#c45500"/>
-  <text x="755" y="87" class="f" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">AWS</text>
+  <rect x="648" y="74" width="118" height="21" rx="10.5" fill="#336791"/>
+  <text x="707" y="89"  class="f" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">PostgreSQL</text>
+  <rect x="754" y="78" width="30"  height="13" rx="6.5" fill="#22c55e"/>
+  <text x="769" y="88"  class="f" text-anchor="middle" font-size="8"  font-weight="800" fill="#fff">NEW</text>
 
-  <text x="790" y="87" class="f" font-size="9.5" fill="#94a3b8" font-style="italic">↑ expansion plugins (v0.1.0)</text>
+  <rect x="790" y="74" width="52"  height="21" rx="10.5" fill="#c45500"/>
+  <text x="816" y="89"  class="f" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">AWS</text>
 
-  <!-- ── INSTALL COMMAND ────────────────────────────────────────────────────── -->
-  <line x1="20" y1="100" x2="1080" y2="100" stroke="#e2e8f0"/>
-  <text x="550" y="113" class="m" text-anchor="middle" font-size="9.5" fill="#64748b">/plugin marketplace add AgenticPawan/FullStack-Pilot  ·  /plugin install pilot-core@fullstack-pilot  [pilot-angular|pilot-dotnet|pilot-sql|pilot-azure|pilot-react|pilot-aws]</text>
+  <text x="852" y="88"  class="f" font-size="9.5" fill="#94a3b8" font-style="italic">↑ expansion plugins</text>
 
-  <!-- ── PILOT-CORE BAR ─────────────────────────────────────────────────────── -->
-  <rect x="20" y="121" width="1060" height="64" rx="10" fill="#0f172a"/>
-  <text x="32"  y="140" class="f" font-size="13" font-weight="700" fill="#fff">pilot-core</text>
-  <rect x="114" y="128" width="60"  height="16" rx="8" fill="#1e3a5f"/>
-  <text x="144" y="140" class="f" text-anchor="middle" font-size="9" font-weight="600" fill="#93c5fd">required</text>
-  <text x="182" y="140" class="f" font-size="10.5" fill="#94a3b8">— 37 skills · 13 agents · 16 hook scripts · installed as a dependency by every stack plugin</text>
-  <text x="32"  y="155" class="f" font-size="10"   fill="#64748b">Delivery:  @fsp-analyst · @fsp-scout · @fsp-architect (opus) · @fsp-qa · @fsp-debugger · @fsp-upgrade-planner</text>
-  <text x="32"  y="169" class="f" font-size="10"   fill="#475569">Persona:  @fsp-feature-builder · @fsp-incident-responder · @fsp-tpo-intake     Cross-stack:  @fullstack-reviewer · @fullstack-implementor · @fullstack-support</text>
+  <!-- ── Install command ───────────────────────────────────────────────────── -->
+  <line x1="24" y1="102" x2="1176" y2="102" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="24" y="107" width="1152" height="20" rx="5" fill="#f1f5f9"/>
+  <text x="600" y="121" class="m" text-anchor="middle" font-size="9" fill="#64748b">
+    /plugin marketplace add AgenticPawan/FullStack-Pilot  ·  then:  /plugin install  pilot-angular | pilot-dotnet | pilot-sql | pilot-postgresql | pilot-azure | pilot-react | pilot-aws
+  </text>
 
-  <!-- ── SECTION: CORE MICROSOFT STACK ─────────────────────────────────────── -->
-  <text x="20" y="199" class="f" font-size="10" font-weight="600" letter-spacing="0.07em" fill="#94a3b8">CORE MICROSOFT STACK</text>
+  <!-- ═══════════════════════════════════════════════════════════════════════════
+       PILOT-CORE BAR
+  ═══════════════════════════════════════════════════════════════════════════ -->
+  <rect x="24" y="133" width="1152" height="68" rx="10" fill="url(#coreGrad)" filter="url(#shadow)"/>
+  <!-- left accent line -->
+  <rect x="24" y="133" width="5" height="68" rx="2" fill="#38bdf8"/>
+  <text x="40"  y="152" class="f" font-size="14" font-weight="800" fill="#fff">pilot-core</text>
+  <rect x="130" y="140" width="62" height="16" rx="8" fill="#1e3a5f"/>
+  <text x="161" y="152" class="f" text-anchor="middle" font-size="9" font-weight="600" fill="#93c5fd">required</text>
+  <text x="202" y="152" class="f" font-size="10" fill="#94a3b8">— 37 skills · 13 agents · 16 hook scripts · installed as a dependency by every stack plugin</text>
+  <text x="40"  y="168" class="f" font-size="9.5" fill="#64748b">Delivery Pipeline:  @fsp-analyst · @fsp-scout (haiku) · @fsp-architect (opus) · @fsp-qa · @fsp-debugger · @fsp-upgrade-planner · @db-migration-planner</text>
+  <text x="40"  y="183" class="f" font-size="9.5" fill="#475569">Persona Agents:  @fsp-feature-builder · @fsp-incident-responder · @fsp-tpo-intake     Cross-stack:  @fullstack-reviewer · @fullstack-implementor · @fullstack-support</text>
 
-  <!-- 4 cards, y=204, h=102, width=257, gap=10 — x: 20, 287, 554, 821 (821+257=1078) -->
+  <!-- ═══════════════════════════════════════════════════════════════════════════
+       SECTION: CORE MICROSOFT STACK  (4 cards · 282px each)
+  ═══════════════════════════════════════════════════════════════════════════ -->
+  <text x="24" y="218" class="f" font-size="9.5" font-weight="700" letter-spacing="0.1em" fill="#94a3b8">CORE MICROSOFT STACK</text>
+  <line x1="208" y1="214" x2="1176" y2="214" stroke="#e2e8f0"/>
 
-  <!-- pilot-angular -->
-  <rect x="20"  y="204" width="257" height="102" rx="8" fill="#dd0031"/>
-  <text x="31"  y="222" class="f" font-size="12.5" font-weight="700" fill="#fff">pilot-angular</text>
-  <rect x="145" y="210" width="124" height="16"  rx="8" fill="rgba(0,0,0,0.25)"/>
-  <text x="207" y="222" class="f" text-anchor="middle" font-size="9" fill="#fecaca">27 skills · 3 agents</text>
-  <text x="31"  y="239" class="f" font-size="10"  fill="#fca5a5">signals · a11y WCAG 2.2 AA · perf</text>
-  <text x="31"  y="253" class="f" font-size="10"  fill="#fca5a5">security · SSR · i18n · monorepo/Nx</text>
-  <text x="31"  y="267" class="f" font-size="10"  fill="#fca5a5">dynamic forms · theming · testing</text>
-  <line x1="31" y1="276" x2="267" y2="276" stroke="rgba(255,255,255,0.2)"/>
-  <text x="31"  y="289" class="f" font-size="9.5" fill="rgba(255,255,255,0.75)">rev · impl · support</text>
-  <text x="267" y="289" class="f" text-anchor="end" font-size="9" fill="rgba(255,255,255,0.45)">v0.27</text>
+  <!-- pilot-angular  x=24  w=282 -->
+  <rect x="24"  y="221" width="282" height="108" rx="8" fill="#dd0031" filter="url(#shadow)"/>
+  <rect x="24"  y="221" width="4"   height="108" rx="2" fill="rgba(255,255,255,0.3)"/>
+  <text x="38"  y="240" class="f" font-size="13" font-weight="700" fill="#fff">pilot-angular</text>
+  <rect x="162" y="228" width="136" height="16" rx="8" fill="rgba(0,0,0,0.22)"/>
+  <text x="230" y="240" class="f" text-anchor="middle" font-size="9" fill="#fecaca">27 skills · 3 agents · v0.27</text>
+  <text x="38"  y="257" class="f" font-size="9.5" fill="#fca5a5">signals &amp; state · a11y WCAG 2.2 AA</text>
+  <text x="38"  y="271" class="f" font-size="9.5" fill="#fca5a5">perf · security · SSR · i18n · monorepo/Nx</text>
+  <text x="38"  y="285" class="f" font-size="9.5" fill="#fca5a5">dynamic forms · theming · testing · OIDC</text>
+  <line x1="38" y1="295" x2="296" y2="295" stroke="rgba(255,255,255,0.18)"/>
+  <text x="38"  y="308" class="f" font-size="9"   fill="rgba(255,255,255,0.75)">@angular-reviewer  ·  @angular-implementor  ·  @angular-support</text>
 
-  <!-- pilot-dotnet -->
-  <rect x="287" y="204" width="257" height="102" rx="8" fill="#512bd4"/>
-  <text x="298" y="222" class="f" font-size="12.5" font-weight="700" fill="#fff">pilot-dotnet</text>
-  <rect x="413" y="210" width="122" height="16"  rx="8" fill="rgba(0,0,0,0.25)"/>
-  <text x="474" y="222" class="f" text-anchor="middle" font-size="9" fill="#ddd6fe">48 skills · 3 agents</text>
-  <text x="298" y="239" class="f" font-size="10"  fill="#c4b5fd">clean arch · CQRS · auth · multitenancy</text>
-  <text x="298" y="253" class="f" font-size="10"  fill="#c4b5fd">outbox · saga · gRPC · BFF · SignalR</text>
-  <text x="298" y="267" class="f" font-size="10"  fill="#c4b5fd">resilience · observability · NuGet gov.</text>
-  <line x1="298" y1="276" x2="534" y2="276" stroke="rgba(255,255,255,0.2)"/>
-  <text x="298" y="289" class="f" font-size="9.5" fill="rgba(255,255,255,0.75)">rev · impl · support</text>
-  <text x="534" y="289" class="f" text-anchor="end" font-size="9" fill="rgba(255,255,255,0.45)">v0.30</text>
+  <!-- pilot-dotnet  x=316  w=282 -->
+  <rect x="316" y="221" width="282" height="108" rx="8" fill="#512bd4" filter="url(#shadow)"/>
+  <rect x="316" y="221" width="4"   height="108" rx="2" fill="rgba(255,255,255,0.3)"/>
+  <text x="330" y="240" class="f" font-size="13" font-weight="700" fill="#fff">pilot-dotnet</text>
+  <rect x="449" y="228" width="140" height="16" rx="8" fill="rgba(0,0,0,0.22)"/>
+  <text x="519" y="240" class="f" text-anchor="middle" font-size="9" fill="#ddd6fe">48 skills · 3 agents · v0.30</text>
+  <text x="330" y="257" class="f" font-size="9.5" fill="#c4b5fd">Clean Arch · CQRS · auth · multitenancy</text>
+  <text x="330" y="271" class="f" font-size="9.5" fill="#c4b5fd">outbox · saga · gRPC · BFF · SignalR</text>
+  <text x="330" y="285" class="f" font-size="9.5" fill="#c4b5fd">Polly resilience · observability · NuGet gov.</text>
+  <line x1="330" y1="295" x2="588" y2="295" stroke="rgba(255,255,255,0.18)"/>
+  <text x="330" y="308" class="f" font-size="9"   fill="rgba(255,255,255,0.75)">@dotnet-reviewer  ·  @dotnet-implementor  ·  @dotnet-support</text>
 
-  <!-- pilot-sql -->
-  <rect x="554" y="204" width="257" height="102" rx="8" fill="#b45309"/>
-  <text x="565" y="222" class="f" font-size="12.5" font-weight="700" fill="#fff">pilot-sql</text>
-  <rect x="643" y="210" width="158" height="16"  rx="8" fill="rgba(0,0,0,0.25)"/>
-  <text x="722" y="222" class="f" text-anchor="middle" font-size="9" fill="#fed7aa">15 skills · 4 agents</text>
-  <text x="565" y="239" class="f" font-size="10"  fill="#fdba74">migrations · indexes · multitenancy</text>
-  <text x="565" y="253" class="f" font-size="10"  fill="#fdba74">PII protection · temporal tables · CDC</text>
-  <text x="565" y="267" class="f" font-size="10"  fill="#fdba74">columnstore · query store · HADR</text>
-  <line x1="565" y1="276" x2="801" y2="276" stroke="rgba(255,255,255,0.2)"/>
-  <text x="565" y="289" class="f" font-size="9.5" fill="rgba(255,255,255,0.75)">rev · impl · support · migration-planner</text>
-  <text x="801" y="289" class="f" text-anchor="end" font-size="9" fill="rgba(255,255,255,0.45)">v0.22</text>
+  <!-- pilot-sql  x=608  w=282 -->
+  <rect x="608" y="221" width="282" height="108" rx="8" fill="#b45309" filter="url(#shadow)"/>
+  <rect x="608" y="221" width="4"   height="108" rx="2" fill="rgba(255,255,255,0.3)"/>
+  <text x="622" y="240" class="f" font-size="13" font-weight="700" fill="#fff">pilot-sql</text>
+  <text x="722" y="240" class="f" font-size="9.5" font-weight="600" fill="#fed7aa">SQL Server / EF Core</text>
+  <rect x="860" y="228" width="140" height="16" rx="8" fill="rgba(0,0,0,0.22)"/>
+  <text x="930" y="240" class="f" text-anchor="middle" font-size="9" fill="#fed7aa">15 skills · 4 agents · v0.22</text>
+  <text x="622" y="257" class="f" font-size="9.5" fill="#fdba74">migrations · indexes · multitenancy</text>
+  <text x="622" y="271" class="f" font-size="9.5" fill="#fdba74">PII protection · temporal tables · CDC</text>
+  <text x="622" y="285" class="f" font-size="9.5" fill="#fdba74">columnstore · Query Store · HADR</text>
+  <line x1="622" y1="295" x2="880" y2="295" stroke="rgba(255,255,255,0.18)"/>
+  <text x="622" y="308" class="f" font-size="9"   fill="rgba(255,255,255,0.75)">@sql-reviewer  ·  @sql-implementor  ·  @sql-support  ·  @db-migration-planner</text>
 
-  <!-- pilot-azure -->
-  <rect x="821" y="204" width="259" height="102" rx="8" fill="#0078d4"/>
-  <text x="832" y="222" class="f" font-size="12.5" font-weight="700" fill="#fff">pilot-azure</text>
-  <rect x="928" y="210" width="143" height="16"  rx="8" fill="rgba(0,0,0,0.25)"/>
-  <text x="999" y="222" class="f" text-anchor="middle" font-size="9" fill="#bae6fd">18 skills · 3 agents</text>
-  <text x="832" y="239" class="f" font-size="10"  fill="#93c5fd">AKS · ACA · APIM · WAF · FinOps</text>
-  <text x="832" y="253" class="f" font-size="10"  fill="#93c5fd">private endpoints · policy-as-code</text>
-  <text x="832" y="267" class="f" font-size="10"  fill="#93c5fd">managed identity · Defender posture</text>
-  <line x1="832" y1="276" x2="1070" y2="276" stroke="rgba(255,255,255,0.2)"/>
-  <text x="832" y="289" class="f" font-size="9.5" fill="rgba(255,255,255,0.75)">rev · impl · support</text>
-  <text x="1070" y="289" class="f" text-anchor="end" font-size="9" fill="rgba(255,255,255,0.45)">v0.21</text>
+  <!-- pilot-azure  x=900  w=276 -->
+  <rect x="900" y="221" width="276" height="108" rx="8" fill="#0078d4" filter="url(#shadow)"/>
+  <rect x="900" y="221" width="4"   height="108" rx="2" fill="rgba(255,255,255,0.3)"/>
+  <text x="914" y="240" class="f" font-size="13" font-weight="700" fill="#fff">pilot-azure</text>
+  <rect x="1030" y="228" width="136" height="16" rx="8" fill="rgba(0,0,0,0.22)"/>
+  <text x="1098" y="240" class="f" text-anchor="middle" font-size="9" fill="#bae6fd">18 skills · 3 agents · v0.21</text>
+  <text x="914" y="257" class="f" font-size="9.5" fill="#93c5fd">AKS · ACA · APIM · WAF · FinOps</text>
+  <text x="914" y="271" class="f" font-size="9.5" fill="#93c5fd">private endpoints · policy-as-code</text>
+  <text x="914" y="285" class="f" font-size="9.5" fill="#93c5fd">managed identity · Defender posture</text>
+  <line x1="914" y1="295" x2="1166" y2="295" stroke="rgba(255,255,255,0.18)"/>
+  <text x="914" y="308" class="f" font-size="9"   fill="rgba(255,255,255,0.75)">@infra-reviewer  ·  @infra-implementor  ·  @infra-support</text>
 
-  <!-- ── SECTION: STACK EXPANSIONS ──────────────────────────────────────────── -->
-  <text x="20"  y="317" class="f" font-size="10" font-weight="600" letter-spacing="0.07em" fill="#94a3b8">STACK EXPANSIONS</text>
-  <rect x="161" y="306" width="124" height="16" rx="8" fill="#e2e8f0"/>
-  <text x="223" y="318" class="f" text-anchor="middle" font-size="9" fill="#64748b">v0.1.0 · experimental</text>
+  <!-- ═══════════════════════════════════════════════════════════════════════════
+       SECTION: EXPANSION PLUGINS  (3 cards · 380px each)
+  ═══════════════════════════════════════════════════════════════════════════ -->
+  <text x="24" y="346" class="f" font-size="9.5" font-weight="700" letter-spacing="0.1em" fill="#94a3b8">EXPANSION PLUGINS</text>
+  <line x1="208" y1="342" x2="1176" y2="342" stroke="#e2e8f0"/>
+  <rect x="209" y="333" width="130" height="16" rx="8" fill="#e2e8f0"/>
+  <text x="274" y="345" class="f" text-anchor="middle" font-size="9" fill="#64748b">v0.1.0 · experimental</text>
 
-  <!-- 2 wide cards, y=323, h=66, width=525, gap=10 — x: 20, 555 (555+525=1080) -->
+  <!-- pilot-react  x=24  w=380 -->
+  <rect x="24"  y="349" width="380" height="96" rx="8" fill="#087ea4" filter="url(#shadow)"/>
+  <rect x="24"  y="349" width="4"   height="96" rx="2" fill="rgba(255,255,255,0.3)"/>
+  <text x="38"  y="368" class="f" font-size="13" font-weight="700" fill="#fff">pilot-react</text>
+  <text x="142" y="368" class="f" font-size="9.5" fill="#7dd3fc">React 18-19 / Next.js 13+</text>
+  <rect x="296" y="356" width="100" height="16" rx="8" fill="rgba(0,0,0,0.2)"/>
+  <text x="346" y="368" class="f" text-anchor="middle" font-size="9" fill="#bae6fd">20 skills · 3 agents</text>
+  <text x="38"  y="384" class="f" font-size="9.5" fill="#bae6fd">RSC · App Router · security · perf · state</text>
+  <text x="38"  y="398" class="f" font-size="9.5" fill="#bae6fd">a11y · forms · auth (PKCE) · API codegen</text>
+  <text x="38"  y="412" class="f" font-size="9.5" fill="#bae6fd">i18n · feature flags · testing · telemetry</text>
+  <line x1="38" y1="421" x2="394" y2="421" stroke="rgba(255,255,255,0.18)"/>
+  <text x="38"  y="435" class="f" font-size="9"   fill="rgba(255,255,255,0.75)">@react-reviewer  ·  @react-implementor  ·  @react-support</text>
 
-  <!-- pilot-react -->
-  <rect x="20"  y="323" width="525" height="66" rx="8" fill="#087ea4"/>
-  <text x="31"  y="342" class="f" font-size="12.5" font-weight="700" fill="#fff">pilot-react</text>
-  <rect x="130" y="329" width="122" height="16"  rx="8" fill="rgba(0,0,0,0.2)"/>
-  <text x="191" y="341" class="f" text-anchor="middle" font-size="9" fill="#bae6fd">20 skills · 3 agents</text>
-  <text x="264" y="342" class="f" font-size="10"  fill="#7dd3fc">React 18-19 / Next.js 13+</text>
-  <text x="31"  y="358" class="f" font-size="10"  fill="#bae6fd">RSC · App Router · security · perf · state mgmt · a11y · forms · auth (PKCE) · API codegen · i18n · testing</text>
-  <line x1="31" y1="368" x2="535" y2="368" stroke="rgba(255,255,255,0.2)"/>
-  <text x="31"  y="381" class="f" font-size="9.5" fill="rgba(255,255,255,0.75)">@react-reviewer · @react-implementor · @react-support</text>
-  <rect x="490" y="367" width="30" height="16"   rx="8" fill="rgba(255,255,255,0.15)"/>
-  <text x="505" y="379" class="f" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">NEW</text>
+  <!-- pilot-postgresql  x=414  w=380  ★ NEW ★ -->
+  <rect x="414" y="349" width="380" height="96" rx="8" fill="#1e3a5a" filter="url(#shadow)"/>
+  <!-- gradient shimmer on new card -->
+  <rect x="414" y="349" width="380" height="96" rx="8" fill="none" stroke="#336791" stroke-width="2"/>
+  <rect x="414" y="349" width="4"   height="96" rx="2" fill="#336791"/>
+  <text x="428" y="368" class="f" font-size="13" font-weight="700" fill="#fff">pilot-postgresql</text>
+  <!-- NEW badge -->
+  <rect x="568" y="357" width="38" height="16" rx="8" fill="#22c55e"/>
+  <text x="587" y="369" class="f" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">NEW</text>
+  <text x="615" y="368" class="f" font-size="9.5" fill="#93c5fd">EF Core + Npgsql · Dapper</text>
+  <rect x="744" y="356" width="42" height="16" rx="8" fill="rgba(51,103,145,0.5)"/>
+  <text x="765" y="368" class="f" text-anchor="middle" font-size="9" fill="#93c5fd">v0.1.0</text>
+  <rect x="793" y="356" width="0" height="0"/>
+  <text x="428" y="384" class="f" font-size="9.5" fill="#93c5fd">migrations · RLS multitenancy · JSONB</text>
+  <text x="428" y="398" class="f" font-size="9.5" fill="#93c5fd">pg_stat_statements · CONCURRENTLY</text>
+  <text x="428" y="412" class="f" font-size="9.5" fill="#93c5fd">PgBouncer · pgBackRest · Debezium CDC</text>
+  <line x1="428" y1="421" x2="784" y2="421" stroke="rgba(255,255,255,0.15)"/>
+  <text x="428" y="435" class="f" font-size="9"   fill="rgba(255,255,255,0.75)">@pg-reviewer  ·  @pg-implementor  ·  @pg-support  ·  15 skills · 3 agents · 1 hook</text>
 
-  <!-- pilot-aws -->
-  <rect x="555" y="323" width="525" height="66" rx="8" fill="#1a2b3c"/>
-  <rect x="555" y="323" width="525" height="66" rx="8" fill="none" stroke="#ff9900" stroke-width="1.5"/>
-  <text x="566" y="342" class="f" font-size="12.5" font-weight="700" fill="#ff9900">pilot-aws</text>
-  <rect x="660" y="329" width="122" height="16"  rx="8" fill="rgba(255,153,0,0.15)"/>
-  <text x="721" y="341" class="f" text-anchor="middle" font-size="9" fill="#fbbf24">20 skills · 3 agents</text>
-  <text x="800" y="342" class="f" font-size="10"  fill="#fdba74">IAM · S3 · Lambda · ECS/EKS</text>
-  <text x="566" y="358" class="f" font-size="10"  fill="#fcd34d">CDK · CloudFormation · Terraform · VPC · RDS · WAF/CloudFront · API GW · SLO · FinOps</text>
-  <line x1="566" y1="368" x2="1070" y2="368" stroke="rgba(255,153,0,0.2)"/>
-  <text x="566" y="381" class="f" font-size="9.5" fill="rgba(255,200,100,0.8)">@aws-infra-reviewer · @aws-infra-implementor · @aws-infra-support</text>
-  <rect x="1025" y="367" width="30" height="16"  rx="8" fill="rgba(255,153,0,0.2)"/>
-  <text x="1040" y="379" class="f" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ff9900">NEW</text>
+  <!-- pilot-aws  x=804  w=372 -->
+  <rect x="804" y="349" width="372" height="96" rx="8" fill="#12212e" filter="url(#shadow)"/>
+  <rect x="804" y="349" width="372" height="96" rx="8" fill="none" stroke="#ff9900" stroke-width="1.5"/>
+  <rect x="804" y="349" width="4"   height="96" rx="2" fill="#ff9900"/>
+  <text x="818" y="368" class="f" font-size="13" font-weight="700" fill="#ff9900">pilot-aws</text>
+  <rect x="910" y="356" width="100" height="16" rx="8" fill="rgba(255,153,0,0.15)"/>
+  <text x="960" y="368" class="f" text-anchor="middle" font-size="9" fill="#fbbf24">20 skills · 3 agents</text>
+  <text x="818" y="384" class="f" font-size="9.5" fill="#fcd34d">IAM · S3 · Lambda · ECS/EKS · RDS</text>
+  <text x="818" y="398" class="f" font-size="9.5" fill="#fcd34d">CDK · CloudFormation · Terraform · WAF</text>
+  <text x="818" y="412" class="f" font-size="9.5" fill="#fcd34d">CloudWatch · X-Ray · SLO · FinOps</text>
+  <line x1="818" y1="421" x2="1166" y2="421" stroke="rgba(255,153,0,0.2)"/>
+  <text x="818" y="435" class="f" font-size="9"   fill="rgba(255,180,80,0.8)">@aws-infra-reviewer  ·  @aws-infra-implementor  ·  @aws-infra-support</text>
 
-  <!-- ── SECTION: OPT-IN PLUGINS ────────────────────────────────────────────── -->
-  <text x="20"  y="404" class="f" font-size="10" font-weight="600" letter-spacing="0.07em" fill="#94a3b8">OPT-IN PLUGINS</text>
-  <rect x="122" y="393" width="90"  height="16" rx="8" fill="#e2e8f0"/>
-  <text x="167" y="405" class="f" text-anchor="middle" font-size="9" fill="#64748b">/plugin install</text>
+  <!-- ═══════════════════════════════════════════════════════════════════════════
+       SECTION: OPT-IN PLUGINS  (2 wide cards)
+  ═══════════════════════════════════════════════════════════════════════════ -->
+  <text x="24" y="460" class="f" font-size="9.5" font-weight="700" letter-spacing="0.1em" fill="#94a3b8">OPT-IN PLUGINS</text>
+  <rect x="166" y="449" width="96" height="16" rx="8" fill="#e2e8f0"/>
+  <text x="214" y="461" class="f" text-anchor="middle" font-size="9" fill="#64748b">/plugin install</text>
+  <line x1="270" y1="456" x2="1176" y2="456" stroke="#e2e8f0"/>
 
-  <!-- 2 wide cards, y=410, h=55, width=525, gap=10 — x: 20, 555 -->
+  <!-- pilot-advanced  x=24  w=575 -->
+  <rect x="24"  y="464" width="575" height="60" rx="8" fill="#1e293b" filter="url(#shadow)"/>
+  <rect x="24"  y="464" width="4"   height="60" rx="2" fill="#64748b"/>
+  <text x="38"  y="482" class="f" font-size="12.5" font-weight="700" fill="#f1f5f9">pilot-advanced</text>
+  <rect x="162" y="470" width="66" height="16" rx="8" fill="rgba(255,255,255,0.08)"/>
+  <text x="195" y="482" class="f" text-anchor="middle" font-size="9" fill="#94a3b8">33 skills</text>
+  <rect x="236" y="470" width="98" height="16" rx="8" fill="rgba(255,255,255,0.08)"/>
+  <text x="285" y="482" class="f" text-anchor="middle" font-size="9" fill="#94a3b8">advisory only</text>
+  <text x="38"  y="498" class="f" font-size="9.5" fill="#94a3b8">GraphQL · gRPC · chaos eng. · Saga · YARP · Aspire · DAST · SignalR scale-out · AKS gov. · SQL HADR · Angular SSR</text>
+  <line x1="38" y1="508" x2="589" y2="508" stroke="rgba(255,255,255,0.08)"/>
+  <text x="38"  y="518" class="f" font-size="9" fill="#64748b">deep specialisation tier — no enforcement hooks; install when your project uses these advanced areas</text>
 
-  <!-- pilot-advanced -->
-  <rect x="20"  y="410" width="525" height="55" rx="8" fill="#334155"/>
-  <text x="31"  y="428" class="f" font-size="12.5" font-weight="700" fill="#f1f5f9">pilot-advanced</text>
-  <rect x="155" y="416" width="84"  height="16" rx="8" fill="rgba(255,255,255,0.08)"/>
-  <text x="197" y="428" class="f" text-anchor="middle" font-size="9" fill="#94a3b8">33 skills</text>
-  <rect x="247" y="416" width="90"  height="16" rx="8" fill="rgba(255,255,255,0.08)"/>
-  <text x="292" y="428" class="f" text-anchor="middle" font-size="9" fill="#94a3b8">advisory only</text>
-  <text x="31"  y="444" class="f" font-size="10"  fill="#94a3b8">GraphQL · gRPC · chaos eng. · Saga · YARP · Aspire · DAST · SignalR scale-out · AKS gov. · HADR · Angular SSR · visual regression</text>
-  <line x1="31" y1="453" x2="535" y2="453" stroke="rgba(255,255,255,0.1)"/>
-  <text x="31"  y="461" class="f" font-size="9"   fill="#64748b">deep specialisation checklist tier — no enforcement hooks; install when your project uses these areas</text>
+  <!-- pilot-rag  x=609  w=567 -->
+  <rect x="609" y="464" width="567" height="60" rx="8" fill="#14532d" filter="url(#shadow)"/>
+  <rect x="609" y="464" width="4"   height="60" rx="2" fill="#22c55e"/>
+  <text x="623" y="482" class="f" font-size="12.5" font-weight="700" fill="#fff">pilot-rag</text>
+  <rect x="705" y="470" width="130" height="16" rx="8" fill="rgba(0,0,0,0.25)"/>
+  <text x="770" y="482" class="f" text-anchor="middle" font-size="9" fill="#bbf7d0">8 skills · 2 agents</text>
+  <rect x="843" y="470" width="130" height="16" rx="8" fill="rgba(0,0,0,0.25)"/>
+  <text x="908" y="482" class="f" text-anchor="middle" font-size="9" fill="#bbf7d0">defaultEnabled: false</text>
+  <text x="623" y="498" class="f" font-size="9.5" fill="#86efac">self-hosted RAG · Qdrant · Ollama ↔ Azure OpenAI · /ask SSE endpoint with citations · /fsp-rag-init scaffold</text>
+  <line x1="623" y1="508" x2="1166" y2="508" stroke="rgba(255,255,255,0.12)"/>
+  <text x="623" y="518" class="f" font-size="9"   fill="rgba(255,255,255,0.65)">/fsp-rag-init   ·   @rag-implementor · @rag-reviewer   ·   v0.8.0</text>
 
-  <!-- pilot-rag -->
-  <rect x="555" y="410" width="525" height="55" rx="8" fill="#15803d"/>
-  <text x="566" y="428" class="f" font-size="12.5" font-weight="700" fill="#fff">pilot-rag</text>
-  <rect x="646" y="416" width="84"  height="16" rx="8" fill="rgba(0,0,0,0.2)"/>
-  <text x="688" y="428" class="f" text-anchor="middle" font-size="9" fill="#bbf7d0">8 skills · 2 agents</text>
-  <rect x="738" y="416" width="122" height="16" rx="8" fill="rgba(0,0,0,0.2)"/>
-  <text x="799" y="428" class="f" text-anchor="middle" font-size="9" fill="#bbf7d0">defaultEnabled: false</text>
-  <text x="566" y="444" class="f" font-size="10"  fill="#86efac">self-hosted RAG over your codebase · Qdrant · Ollama ↔ Azure OpenAI swap · /ask SSE endpoint + citations</text>
-  <line x1="566" y1="453" x2="1070" y2="453" stroke="rgba(255,255,255,0.15)"/>
-  <text x="566" y="461" class="f" font-size="9.5" fill="rgba(255,255,255,0.65)">/fsp-rag-init   ·   @rag-implementor · @rag-reviewer</text>
+  <!-- ═══════════════════════════════════════════════════════════════════════════
+       SECTION: COMMAND PIPELINE  (6 animated steps)
+  ═══════════════════════════════════════════════════════════════════════════ -->
+  <text x="24" y="542" class="f" font-size="9.5" font-weight="700" letter-spacing="0.1em" fill="#94a3b8">COMMAND PIPELINE</text>
+  <line x1="208" y1="538" x2="1176" y2="538" stroke="#e2e8f0"/>
 
-  <!-- ── COMMAND PIPELINE ───────────────────────────────────────────────────── -->
-  <text x="20" y="481" class="f" font-size="10" font-weight="600" letter-spacing="0.08em" fill="#94a3b8">COMMAND PIPELINE</text>
+  <!-- 6 boxes: width=183, gap=8  · total=(6×183)+(5×8)=1098+40=1138, start=24+1=25, end=25+1138=1163 -->
+  <!-- adjust: total avail=1152, 6 boxes, 5 gaps=40 → box=(1152-40)/6=185.33 → use 185, adjust last -->
 
-  <!-- 6 boxes, y=487, h=55, width=168, gap=10 — x: 20, 198, 376, 554, 732, 910 (910+168=1078) -->
-
-  <g class="s1">
-    <rect x="20"  y="487" width="168" height="55" rx="6" fill="#1e293b"/>
-    <text x="104" y="507" class="m" text-anchor="middle" font-size="11"   font-weight="600" fill="#38bdf8">/fsp-init</text>
-    <text x="104" y="522" class="f" text-anchor="middle" font-size="9"    fill="#94a3b8">detect stack · write</text>
-    <text x="104" y="533" class="f" text-anchor="middle" font-size="9"    fill="#94a3b8">stack-profile.json</text>
+  <!-- /fsp-init -->
+  <g class="p1">
+    <rect x="24"  y="546" width="184" height="60" rx="7" fill="url(#pipeGrad)" stroke="#1e3a5f" stroke-width="1"/>
+    <text x="116" y="568" class="m" text-anchor="middle" font-size="11.5" font-weight="700" fill="#38bdf8">/fsp-init</text>
+    <text x="116" y="583" class="f" text-anchor="middle" font-size="9"    fill="#94a3b8">detect stack</text>
+    <text x="116" y="596" class="f" text-anchor="middle" font-size="9"    fill="#94a3b8">stack-profile.json</text>
   </g>
-  <line x1="188" y1="514" x2="198" y2="514" stroke="#64748b" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="208" y1="576" x2="216" y2="576" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
 
-  <g class="s2">
-    <rect x="198" y="487" width="168" height="55" rx="6" fill="#1e293b"/>
-    <text x="282" y="507" class="m" text-anchor="middle" font-size="10.5" font-weight="600" fill="#38bdf8">/fsp-bootstrap</text>
-    <text x="282" y="522" class="f" text-anchor="middle" font-size="9"    fill="#94a3b8">scaffold missing</text>
-    <text x="282" y="533" class="f" text-anchor="middle" font-size="9"    fill="#94a3b8">baseline modules</text>
+  <!-- /fsp-bootstrap -->
+  <g class="p2">
+    <rect x="216" y="546" width="184" height="60" rx="7" fill="url(#pipeGrad)" stroke="#1e3a5f" stroke-width="1"/>
+    <text x="308" y="568" class="m" text-anchor="middle" font-size="10"   font-weight="700" fill="#38bdf8">/fsp-bootstrap</text>
+    <text x="308" y="583" class="f" text-anchor="middle" font-size="9"    fill="#94a3b8">scaffold missing</text>
+    <text x="308" y="596" class="f" text-anchor="middle" font-size="9"    fill="#94a3b8">baseline modules</text>
   </g>
-  <line x1="366" y1="514" x2="376" y2="514" stroke="#64748b" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="400" y1="576" x2="408" y2="576" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
 
-  <g class="s3">
-    <rect x="376" y="487" width="168" height="55" rx="6" fill="#1e293b"/>
-    <text x="460" y="507" class="m" text-anchor="middle" font-size="11"   font-weight="600" fill="#38bdf8">/fsp-audit</text>
-    <text x="460" y="522" class="f" text-anchor="middle" font-size="9"    fill="#94a3b8">scan + Claude review</text>
-    <text x="460" y="533" class="f" text-anchor="middle" font-size="9"    fill="#94a3b8">→ AUDIT-REPORT.md</text>
+  <!-- /fsp-audit -->
+  <g class="p3">
+    <rect x="408" y="546" width="184" height="60" rx="7" fill="url(#pipeGrad)" stroke="#1e3a5f" stroke-width="1"/>
+    <text x="500" y="568" class="m" text-anchor="middle" font-size="11.5" font-weight="700" fill="#38bdf8">/fsp-audit</text>
+    <text x="500" y="583" class="f" text-anchor="middle" font-size="9"    fill="#94a3b8">scan + Claude review</text>
+    <text x="500" y="596" class="f" text-anchor="middle" font-size="9"    fill="#94a3b8">→ AUDIT-REPORT.md</text>
   </g>
-  <line x1="544" y1="514" x2="554" y2="514" stroke="#64748b" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="592" y1="576" x2="600" y2="576" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
 
-  <g class="s4">
-    <rect x="554" y="487" width="168" height="55" rx="6" fill="#1e293b"/>
-    <text x="638" y="507" class="m" text-anchor="middle" font-size="11"   font-weight="600" fill="#38bdf8">/fsp-fix</text>
-    <text x="638" y="522" class="f" text-anchor="middle" font-size="9"    fill="#94a3b8">safe branch · apply</text>
-    <text x="638" y="533" class="f" text-anchor="middle" font-size="9"    fill="#94a3b8">fixes by severity</text>
+  <!-- /fsp-fix -->
+  <g class="p4">
+    <rect x="600" y="546" width="184" height="60" rx="7" fill="url(#pipeGrad)" stroke="#1e3a5f" stroke-width="1"/>
+    <text x="692" y="568" class="m" text-anchor="middle" font-size="11.5" font-weight="700" fill="#38bdf8">/fsp-fix</text>
+    <text x="692" y="583" class="f" text-anchor="middle" font-size="9"    fill="#94a3b8">safe branch · apply</text>
+    <text x="692" y="596" class="f" text-anchor="middle" font-size="9"    fill="#94a3b8">fixes by severity</text>
   </g>
-  <line x1="722" y1="514" x2="732" y2="514" stroke="#64748b" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="784" y1="576" x2="792" y2="576" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
 
-  <g class="s5">
-    <rect x="732" y="487" width="168" height="55" rx="6" fill="#1e293b"/>
-    <text x="816" y="507" class="m" text-anchor="middle" font-size="10.5" font-weight="600" fill="#38bdf8">/fsp-architect</text>
-    <text x="816" y="522" class="f" text-anchor="middle" font-size="9"    fill="#94a3b8">assess gaps · write</text>
-    <text x="816" y="533" class="f" text-anchor="middle" font-size="9"    fill="#94a3b8">enhancement plans</text>
+  <!-- /fsp-architect -->
+  <g class="p5">
+    <rect x="792" y="546" width="184" height="60" rx="7" fill="url(#pipeGrad)" stroke="#1e3a5f" stroke-width="1"/>
+    <text x="884" y="568" class="m" text-anchor="middle" font-size="10"   font-weight="700" fill="#38bdf8">/fsp-architect</text>
+    <text x="884" y="583" class="f" text-anchor="middle" font-size="9"    fill="#94a3b8">assess gaps · write</text>
+    <text x="884" y="596" class="f" text-anchor="middle" font-size="9"    fill="#94a3b8">enhancement plans</text>
   </g>
-  <line x1="900" y1="514" x2="910" y2="514" stroke="#64748b" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="976" y1="576" x2="984" y2="576" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
 
-  <g class="s6">
-    <rect x="910" y="487" width="168" height="55" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
-    <text x="994" y="507" class="m" text-anchor="middle" font-size="11"   font-weight="600" fill="#38bdf8">/fsp-build</text>
-    <text x="994" y="522" class="f" text-anchor="middle" font-size="9"    fill="#94a3b8">spec → plan → impl</text>
-    <text x="994" y="533" class="f" text-anchor="middle" font-size="9"    fill="#94a3b8">→ review → QA · verify</text>
+  <!-- /fsp-build  (highlighted as final step) -->
+  <g class="p6">
+    <rect x="984" y="546" width="192" height="60" rx="7" fill="#0c1829" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="1080" y="568" class="m" text-anchor="middle" font-size="11.5" font-weight="700" fill="#38bdf8">/fsp-build</text>
+    <text x="1080" y="583" class="f" text-anchor="middle" font-size="9"    fill="#94a3b8">spec → plan → impl</text>
+    <text x="1080" y="596" class="f" text-anchor="middle" font-size="9"    fill="#94a3b8">→ review → QA · verify</text>
   </g>
 
-  <!-- ── FOOTER ─────────────────────────────────────────────────────────────── -->
-  <line x1="20" y1="549" x2="1080" y2="549" stroke="#e2e8f0"/>
-  <text x="550" y="563" class="f" text-anchor="middle" font-size="10.5" fill="#94a3b8">226 skills · 34 agents · 18 hook scripts · model-tiered (haiku → sonnet → opus) · MIT License</text>
-  <text x="550" y="572" class="f" text-anchor="middle" font-size="9.5" fill="#cbd5e1">github.com/AgenticPawan/FullStack-Pilot</text>
+  <!-- ═══════════════════════════════════════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════════════════════════════════════ -->
+  <line x1="24" y1="618" x2="1176" y2="618" stroke="#e2e8f0"/>
+  <!-- stats bar -->
+  <rect x="24" y="624" width="1152" height="20" rx="5" fill="#f1f5f9"/>
+  <!-- skill count -->
+  <text x="128" y="638" class="f" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">241</text>
+  <text x="175" y="638" class="f" text-anchor="middle" font-size="9.5" fill="#64748b">skills</text>
+  <line x1="210" y1="627" x2="210" y2="641" stroke="#e2e8f0"/>
+  <!-- agent count -->
+  <text x="260" y="638" class="f" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">37</text>
+  <text x="300" y="638" class="f" text-anchor="middle" font-size="9.5" fill="#64748b">agents</text>
+  <line x1="338" y1="627" x2="338" y2="641" stroke="#e2e8f0"/>
+  <!-- hooks count -->
+  <text x="385" y="638" class="f" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">19</text>
+  <text x="427" y="638" class="f" text-anchor="middle" font-size="9.5" fill="#64748b">hook scripts</text>
+  <line x1="470" y1="627" x2="470" y2="641" stroke="#e2e8f0"/>
+  <!-- plugins -->
+  <text x="516" y="638" class="f" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">10</text>
+  <text x="558" y="638" class="f" text-anchor="middle" font-size="9.5" fill="#64748b">plugins</text>
+  <line x1="596" y1="627" x2="596" y2="641" stroke="#e2e8f0"/>
+  <!-- model tiers -->
+  <text x="750" y="638" class="f" text-anchor="middle" font-size="9.5" fill="#64748b">model-tiered:  haiku (scout) · sonnet (reviewer/support) · opus (architect)</text>
+  <line x1="910" y1="627" x2="910" y2="641" stroke="#e2e8f0"/>
+  <!-- license + link -->
+  <text x="1050" y="638" class="f" text-anchor="middle" font-size="9.5" fill="#64748b">MIT · github.com/AgenticPawan/FullStack-Pilot</text>
+
+  <!-- version watermark -->
+  <text x="1176" y="672" class="f" text-anchor="end" font-size="9" fill="#cbd5e1">v1.4.0</text>
 </svg>
