@@ -1,3 +1,7 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
 # FullStack Pilot — Developer Guide
 
 ## Purpose
@@ -7,6 +11,20 @@ It ships codebase-governance skills, agents, and hooks for Angular, .NET, SQL Se
 and Azure projects. Hosted publicly at `AgenticPawan/FullStack-Pilot`; installed via:
 
     /plugin marketplace add AgenticPawan/FullStack-Pilot
+
+## Common commands
+
+```shell
+npm test                  # full suite: validate.mjs + 118 hook tests + 30 routing tests + 13 gate E2E
+npm run lint              # validate.mjs only (schema + frontmatter + CI checks)
+npm run test:hooks        # hook unit tests only
+npm run test:routing      # skill-routing assertion tests only
+npm run test:gate         # hook-gate E2E tests (no API key required)
+npm run count:check       # verify docs/COUNTS.json matches the file tree
+node scripts/validate.mjs # same as npm run lint (direct, no package.json needed)
+```
+
+A single test suite can be run directly: `node tests/hooks/run-tests.mjs` or `node tests/routing/run-routing-tests.mjs`.
 
 ## Repository layout
 
